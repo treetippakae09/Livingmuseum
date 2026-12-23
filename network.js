@@ -52,12 +52,23 @@ async function checkin(form,guest=false){
  mode=m;visitor=v;save();wardrobe()
 }
 function admin(){
- openBox('ผู้ดูแลพิพิธภัณฑ์','<form id="login"><p class="muted">'+(SETTINGS.sheetsURL?'ใช้กุญแจผู้ดูแลจากการติดตั้งครั้งแรก ร่วมกับบัญชีผู้ดูแล':'โหมดทดลอง • เฉพาะผู้ลงทะเบียนทดสอบในเบราว์เซอร์นี้')+'</p><label>ชื่อผู้ใช้<input name="user" autocomplete="username" required></label><label>รหัสผ่าน<input name="pass" type="password" autocomplete="current-password" required></label>'+(SETTINGS.sheetsURL?'<label>กุญแจผู้ดูแล<input name="key" type="password" autocomplete="off" required></label>':'')+'<button class="main">เข้าสู่ระบบ</button></form>')
- $('#login').onsubmit=async e=>{e.preventDefault();let f=Object.fromEntries(new FormData(e.target))
- try{let rows,metrics;if(SETTINGS.sheetsURL){let result=await api({op:'list',...f});rows=result.rows;metrics=result.metrics}
- else{if(f.user!=='admin'||f.pass!=='admin')throw Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง');rows=db.get('ledger',[]).slice().reverse();metrics=localMetrics()}
- if($('#login'))dashboard(rows,metrics)
- }catch(e){notify(e.message)}}
+ openBox('ผู้ดูแลพิพิธภัณฑ์','<form id="login">'+(SETTINGS.sheetsURL?'':'<p class="muted">โหมดทดลอง • เฉพาะผู้ลงทะเบียนทดสอบในเบราว์เซอร์นี้</p>')+'<label>ชื่อผู้ใช้<input name="user" autocomplete="username" autocapitalize="none" spellcheck="false" required></label><label>รหัสผ่าน<input name="pass" type="password" autocomplete="current-password" required></label><button class="main" type="submit">เข้าสู่ระบบ</button></form>')
+ let login=$('#login')
+ login.onsubmit=async e=>{
+  e.preventDefault()
+  let {user,pass}=Object.fromEntries(new FormData(login))
+  try{
+   let rows,metrics
+   if(SETTINGS.sheetsURL){
+    let result=await api({op:'list',user,pass})
+    rows=result.rows;metrics=result.metrics
+   }else{
+    if(user!=='admin'||pass!=='admin')throw Error('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')
+    rows=db.get('ledger',[]).slice().reverse();metrics=localMetrics()
+   }
+   if($('#login')===login)dashboard(rows,metrics)
+  }catch(err){if($('#login')===login)notify(err.message)}
+ }
 }
 function dashboard(rows,metrics){
  let headers=['เวลาเข้า','ชื่อผู้ใช้','องค์กร','ประเภท','โซน 1','โซน 2','โซน 3'],visible=[]
