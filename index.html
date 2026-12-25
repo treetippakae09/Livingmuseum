@@ -816,6 +816,26 @@ button,.label,.joy{touch-action:manipulation}#walk,#shopWalk canvas,canvas#walk{
 dialog .pickWay{justify-content:flex-start}
 #desk.realArt{position:relative;background:none}
 
+/* ---------- แถบคำอธิบายเหนือภาพ ไม่ทับงานที่ทำ ---------- */
+#coachBar{display:flex;align-items:center;gap:10px;min-height:44px;margin-top:6px}#coachText{flex:1;min-width:0;display:flex;align-items:center;gap:14px}
+#coachBar #deskCount{position:static;flex:none;margin-left:auto}
+#coachBar.on #coachText{background:#fffaf0;border:2px solid #e0912b;border-radius:14px;padding:7px 15px;text-align:left}
+#coachText>div{flex:1;min-width:0}#coachText p{margin:0;font-size:16.5px;line-height:1.45;color:#3b1c0c}#coachText p::before{content:"👉 "}#coachBar.big p::before{content:none}
+#coachText b{display:block;color:#8b2a1c;font-size:18.5px;line-height:1.35}#coachText p b{display:inline;font-size:inherit}#coachText button{flex:none;min-height:42px;padding:6px 16px}
+.coachRing.frame{margin:0;border-radius:13px;animation:coachFrame 1.2s ease-in-out infinite}@keyframes coachFrame{50%{box-shadow:0 0 0 7px #ff8a1e55}}
+#coachBar:has(~#deskStage.reading){display:none}
+@media(max-width:700px){#coachBar{gap:6px;min-height:38px}#coachText{gap:8px;flex-wrap:wrap}#coachBar.on #coachText{padding:5px 11px}#coachText p{font-size:14.5px;line-height:1.4}#coachText b{font-size:16px}#coachText>div{flex:1 1 170px}#coachText button{min-height:38px;padding:4px 14px}}
+/* ---------- ป้ายซื้อแล้ว และซื้อไม่ได้ ---------- */
+.ownTag{background:none!important;border:0;color:#0a5230!important;font-size:18px;font-weight:800;padding:0;white-space:nowrap}
+.poorTag{display:grid;justify-items:center;background:#d9d3cb;border:2px solid #a89d92;border-radius:12px;padding:3px 12px;line-height:1.3;cursor:not-allowed}
+.shelfItem .poorTag b,.gearCard .poorTag b{color:#5f5650;font-size:15px}.shelfItem .poorTag small,.gearCard .poorTag small{color:#a3170c!important;font-weight:700;font-size:14px;white-space:nowrap}
+.shelfItem.poor,.gearCard.poor{background:linear-gradient(#ece8e2,#d8d1c8);border-color:#ada297}.shelfItem.poor img,.gearCard.poor>i,.shelfItem.poor>i{filter:grayscale(.85) opacity(.7)}
+.shelfItem.poor .cowrie,.gearCard.poor .cowrie{background:#e9d3cd;border-color:#b5483a}.shelfItem.poor .cowrie b,.gearCard.poor .cowrie b,.shelfItem.poor .cowrie,.gearCard.poor .cowrie{color:#a3170c!important}
+.shelfItem.own,.gearCard.own{border-color:#2c7a5c}
+/* จอเตี้ย: ย่อภาพตามสัดส่วน ให้เห็นคำอธิบาย ภาพ และปุ่มครบในหน้าเดียว */
+#deskStage:has(>svg.deskArt):not(.reading){max-width:calc(56svh*600/340);margin-inline:auto}
+@media(max-height:720px) and (min-width:741px){#deskStage:has(>svg.deskArt):not(.reading){max-width:calc(47svh*600/340)}#playmat{padding-top:14px;padding-bottom:12px}#playmat .matGoal,#playmat .matHead+*{margin-block:2px}}
+
 </style></head>
 <body>
 <div id="sky"></div><div id="sparkles" aria-hidden="true"></div>
@@ -2686,11 +2706,7 @@ function studio(w){
  for(let j of [-1,1]){let u=group(structure,j*3.67,0,-4.84);workDesk(u,j<0?1:2);person(group(u,1.14,0,0),false,ivory)}
  for(let j of [-1,1]){let u=group(structure,j*4.12,0,-11.37);cyl(u,verm,0,2.61,0,.133,5.22);for(let h of [.42,4.36])cyl(u,G,0,h,0,.227,.195)}
  box(structure,0x922f28,0,.001,-11.22,8,.022,5.56);box(structure,0xd7a863,0,.016,-11.22,7.75,.013,5.33)
- let hills=group(s)
- for(let i=0;i<60;i++){let a=group(hills,(i%2?1:-1)*(10.5+i%4),0,-16-i*.39);cyl(a,[0x698760,0x407061,0x96ac73][i%3],0,1,0,0,4+i%5,2.72,5)}
- for(let k=-6;k<=6;k++)cyl(hills,[0x82935b,0x458178,0xacc68b][(k+6)%3],k*2.3,1,-41+(k%2)*1.23,0,5+Math.abs(k%3)*2.14,3.86,5)
- box(hills,0x46837c,0,-.5,-26,36,.43,30)
- batch(hills)
+ Dio.backdrop(s)
  let trail=group(s)
  for(let j=0;j<21;j++){let path=group(trail,0,.017,-16-j);box(path,ivory,0,0,0,2.97,.035,.998);box(path,G,0,.024,.46,2.98,.014,.037)}
  batch(trail);batch(structure);w.structure=structure
@@ -3162,12 +3178,12 @@ const P={
  if(this.active){
  if(w.sitting){w.sitting=false;motionState(w)}
  $('#pins').hidden=true;w.path.visible=false
- let dist=intro?3.78:i<2?4.77:i===2?5.65:5.54,spacing=intro?.89:i<2?1.85:i===2?2.46:2.59
- let zz=z+(intro?2.36:i<2?1.77:i===2?1.72:1.33)
+ let dist=intro?3.78:i<2?4.77:i===2?5.65:5.54,spacing=intro?.89:i<2?1.85:i===2?2.46:2.98
+ let zz=z+(intro?2.36:i<2?1.77:i===2?1.72:.35)
  w.x=x+spacing;w.z=zz;w.angle=0
  a.position.set(-4.3,0,6.6);a.rotation.y=intro?.11:.87;v.position.set(w.x,0,zz);v.rotation.y=-.72
- let aimX=x+(this.aim==='cat'?.68:0),aimZ=intro?zz:z+(i===2?.54:.46),h=intro?.94:this.aim==='cat'?1.36:i<2?.77:i===2?.54:.81
- let far=dist*this.zoom*Math.max(1,1.39/c.aspect),pitch=(intro?.21:i===2?.31:.49)+this.tilt
+ let aimX=x+(this.aim==='cat'?.68:0),aimZ=intro?zz:z+(i===2?.54:.46),h=intro?.94:this.aim==='cat'?1.36:i<2?.77:i===2?.54:.72
+ let far=dist*this.zoom*Math.max(1,1.39/c.aspect),pitch=(intro?.21:i===2?.31:i>2?.47:.49)+this.tilt
  if(this.fixed)pitch=.44
  c.position.set(aimX+Math.sin(this.yaw)*far,h+Math.tan(pitch)*far,aimZ+Math.cos(this.yaw)*far);if(i<3){
  c.position.x=Math.min(6.38,Math.max(-6.38,c.position.x));c.position.y=Math.min(4.87,c.position.y)
@@ -3433,8 +3449,7 @@ function promenade(s,plaza,rig){
  for(let k of [-1,0,1]){let t=group(rig,15.4+k*2.3,0,-19.8);cyl(t,D,0,.75,-.1,.07,1.5,.07,6);for(let [r,c,z] of [[.75,0xfff2d8,0],[.55,0xc6402e,.03],[.36,0xfff2d8,.06],[.17,0xe5ae54,.09]]){cyl(t,c,0,1.5,z,r,.05,r,24).rotation.x=PI/2}solids.push([15.4+k*2.3,-19.8,.9])}
  for(let k=0;k<6;k++)box(rig,0xc79a54,11.8+k*1.45,.35,-21.2,1.4,.7,.4)
  // แปลงเกษตร
- let plot=group(rig,-18.6,0,-34.4);box(plot,0x7b4a2b,0,.05,0,6,.16,5);for(let i=0;i<5;i++)box(plot,0x94602f,0,.16,i*.95-1.9,5.6,.1,.42)
- for(let i=0;i<5;i++)for(let j=0;j<6;j++){let c=(i+j)%3;ball(plot,[0x5f9345,0xf2a532,0x86b04f][c],j*.95-2.4,.32,i*.95-1.9,.2,.24,.2)}
+ let plot=group(rig,-18.6,0,-34.4);box(plot,0x7b4a2b,0,.05,0,6,.16,5);
  solids.push([-20.2,-34.4,1.9],[-17,-34.4,1.9],[-18.6,-33.4,1.9],[-18.6,-35.6,1.9])
  benches.forEach(([x,z,a])=>{let q=group(props,x,0,z);q.rotation.y=a;box(q,0xa25d33,0,.47,0,1.9,.1,.6);box(q,0xa25d33,0,.86,-.3,1.9,.34,.08);for(let h of [-1,1]){box(q,D,h*.75,.23,0,.12,.46,.5);box(q,G,h*.75,.8,-.3,.1,.6,.1)}solids.push([x,z,.62])})
  pavilions.forEach(([x,z,h])=>bower(x,z,h))
@@ -4779,7 +4794,7 @@ const Desk={
  run(o){
   if(modal.open)closeBox();if(Mat.opened)Mat.close();leaveStory()
   o.st??={};this.o=o;Coach.reset();act=o.k>=0&&o.k<8&&zone>=0?o.k:-1;Mat.task=null
-  Mat.shell(o.title,o.goal||'','<div id="deskSay" class="srOnly" role="status" aria-live="polite"></div><div id="deskStage">'+(o.html?'<div id="desk" class="deskHtml" tabindex="-1"></div>':'<svg id="desk" class="deskArt" viewBox="0 0 600 340" tabindex="-1" role="group" aria-label="'+esc(o.title)+'"></svg>')+'<span id="deskCount" hidden></span><div id="coach" hidden></div></div><small class="deskKeys">'+(o.keysText||'คลิกหรือแตะลงบนชิ้นงาน • ติดขัดตรงไหน กดขอคำใบ้ได้')+'</small>',o.tip)
+  Mat.shell(o.title,o.goal||'','<div id="deskSay" class="srOnly" role="status" aria-live="polite"></div><div id="coachBar"><div id="coachText" role="status"></div><span id="deskCount" hidden></span></div><div id="deskStage">'+(o.html?'<div id="desk" class="deskHtml" tabindex="-1"></div>':'<svg id="desk" class="deskArt" viewBox="0 0 600 340" tabindex="-1" role="group" aria-label="'+esc(o.title)+'"></svg>')+'<div id="coach" hidden></div></div><small class="deskKeys">'+(o.keysText||'คลิกหรือแตะลงบนชิ้นงาน • ติดขัดตรงไหน กดขอคำใบ้ได้')+'</small>',o.tip)
   let el=$('#desk'),at=e=>{if(o.html)return [0,0];let m=el.getScreenCTM();if(!m)return [0,0];let p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());return [p.x,p.y]}
   el.onpointerdown=e=>{if(e.button>0)return;let p=at(e),h=e.target.closest('[data-h]');o.down?.(...p,o.st);if(h)this.hit(h.dataset.h,p);else o.miss?.(...p,o.st)}
   el.onpointermove=e=>{if(o.move){o.move(...at(e),o.st,e);if(!o.tick)this.draw()}}
@@ -4824,10 +4839,10 @@ const Hands=(()=>{
   Desk.run({...o,st,badge:s=>s.on.length+'/'+o.phases[s.p].spots.length,
    coach:s=>{let f=o.phases[s.p],i=f.spots.findIndex((_,j)=>!s.on.includes(j));return i<0?null:{key:o.title+s.p,text:f.say,at:f.spots[i],sig:s.on.length}},
    say:s=>'<b>ขั้นที่ '+(s.p+1)+'/'+o.phases.length+'</b> '+o.phases[s.p].say+' <em>'+s.on.length+'/'+o.phases[s.p].spots.length+'</em>',
-   draw:s=>{let out=o.bg(s);o.phases.forEach((f,p)=>{if(p>s.p||p<s.p&&f.keep===false)return
-     f.spots.forEach(([x,y],i)=>{let on=p<s.p||s.on.includes(i);out+=f.art(x,y,on,i,s);if(p===s.p&&!on){let first=i===f.spots.findIndex((_,j)=>!s.on.includes(j));out+=Q(i,s.show?halo(x,y,f.r||24):C(x,y,f.r||24,'#ffffff44','stroke="#8b6a48" stroke-width="2.5" stroke-dasharray="5 5"'),first&&(s.show||!f.wrong))}})
-     if(p===s.p)(f.wrong||[]).forEach(([x,y],i)=>out+=Q('w'+i,C(x,y,f.r||24,'#ffffff44','stroke="#8b6a48" stroke-width="2.5" stroke-dasharray="5 5"'),false))})
-    return out+(o.front?.(s)||'')},
+   draw:s=>{let out=o.real?'':o.bg(s);o.phases.forEach((f,p)=>{if(p>s.p||p<s.p&&f.keep===false)return
+     f.spots.forEach(([x,y],i)=>{let on=p<s.p||s.on.includes(i);if(!o.real)out+=f.art(x,y,on,i,s);if(p===s.p&&!on){let first=i===f.spots.findIndex((_,j)=>!s.on.includes(j));out+=Q(i,s.show?halo(x,y,f.r||24):C(x,y,f.r||24,o.real?'#ffffff1c':'#ffffff44',o.real?'stroke="#fff6d8" stroke-width="2.5" stroke-dasharray="5 5" style="filter:drop-shadow(0 0 1.5px #3b1c0c)"':'stroke="#8b6a48" stroke-width="2.5" stroke-dasharray="5 5"'),first&&(s.show||!f.wrong))}})
+     if(p===s.p)(f.wrong||[]).forEach(([x,y],i)=>out+=Q('w'+i,C(x,y,f.r||24,o.real?'#ffffff1c':'#ffffff44',o.real?'stroke="#fff6d8" stroke-width="2.5" stroke-dasharray="5 5" style="filter:drop-shadow(0 0 1.5px #3b1c0c)"':'stroke="#8b6a48" stroke-width="2.5" stroke-dasharray="5 5"'),false))})
+    return out+(!o.real&&o.front?.(s)||'')},
    hit:(id,s)=>{let f=o.phases[s.p];if(id[0]==='w')return Desk.oops(f.wrong[+id.slice(1)][2]);let i=+id;if(!f.spots[i]||s.on.includes(i))return
     s.on.push(i);f.hz?tone(f.hz+i*30,.2,.12):Desk.good(null,480+i*35)
     Mat.msg(f.each?.[i]||f.each?.at?.(-1)||'')
@@ -5060,13 +5075,13 @@ const Hands=(()=>{
   ()=>fold({k:12,title:'พับเครื่องบินฝนหลวง',goal:'ช่างจำลองเครื่องบินฝนหลวงไว้ในเครื่องกระดาษ พับให้เสร็จ แล้วพาไปบินเหนือไร่ที่แห้งแล้ง',paper:['#fffdf4','#7fb7c9'],steps:folds.plane,bg:sky(),done:rain}),
   ()=>{let hub=[300,166],slots=range(6).map(i=>[300+Math.sin(i*PI/3)*78,166-Math.cos(i*PI/3)*78]);taps({k:13,title:'ประกอบกังหันน้ำชัยพัฒนา',goal:'น้ำในบ่อเน่าเสียเพราะออกซิเจนน้อย ติดซองตักน้ำให้ครบ แล้วไปหมุนกังหัน',real:'water',bg:()=>'',
    phases:[{say:'ติดซองตักน้ำรอบวงล้อ',spots:slots,art:()=>''}],wait:900,done:spin})},
-  ()=>taps({k:14,title:'เรียงฝายชะลอน้ำ',goal:'ต้นน้ำบนเขาชัน น้ำไหลแรงพาดินไปหมด เรียงหินขวางลำห้วยเพื่อชะลอน้ำและดักตะกอน',tip:'ฝายต้องวางขวางทางน้ำ ไม่ใช่วางตามแนวตลิ่ง',bg:s=>R(0,0,600,340,'#7fae69')+L('M210 0Q250 90 220 180Q200 260 240 340H380Q350 260 372 180Q400 90 360 0Z','#5fb2cc')+range(s.p?4:9).map(i=>L('M'+(250+i%3*40)+' '+(20+i*36)+'q8 14 0 28','none','#dff5fa',4)).join('')+range(14).map(i=>{let x=i%2?60+i*9:430+i*10,y=30+(i*67)%280;return L('M'+x+' '+(y-36)+'L'+(x-17)+' '+y+'H'+(x+17)+'Z','#3f7a4a','#2c5a36',2)}).join(''),
+  ()=>taps({k:14,real:'dam',title:'เรียงฝายชะลอน้ำ',goal:'ต้นน้ำบนเขาชัน น้ำไหลแรงพาดินไปหมด เรียงหินขวางลำห้วยเพื่อชะลอน้ำและดักตะกอน',tip:'ฝายต้องวางขวางทางน้ำ ไม่ใช่วางตามแนวตลิ่ง',bg:s=>R(0,0,600,340,'#7fae69')+L('M210 0Q250 90 220 180Q200 260 240 340H380Q350 260 372 180Q400 90 360 0Z','#5fb2cc')+range(s.p?4:9).map(i=>L('M'+(250+i%3*40)+' '+(20+i*36)+'q8 14 0 28','none','#dff5fa',4)).join('')+range(14).map(i=>{let x=i%2?60+i*9:430+i*10,y=30+(i*67)%280;return L('M'+x+' '+(y-36)+'L'+(x-17)+' '+y+'H'+(x+17)+'Z','#3f7a4a','#2c5a36',2)}).join(''),
    phases:[{say:'วางหินก้อนใหญ่เป็นฐานขวางลำห้วย',spots:[[232,196],[266,198],[300,199],[334,198],[366,196]],wrong:[[190,110,'ตรงนี้คือตลิ่ง น้ำยังไหลผ่านไปแรงเหมือนเดิม'],[404,270,'วางตามแนวน้ำจะไม่ช่วยชะลอ ต้องวางขวาง']],hz:180,art:(x,y,on)=>on?E(x,y,22,17,'#8d8378','stroke="#5c534a" stroke-width="2"'):''},{say:'วางหินชั้นบน',spots:[[250,172],[284,173],[318,173],[350,172]],hz:220,art:(x,y,on)=>on?E(x,y,20,15,'#a59a8d','stroke="#5c534a" stroke-width="2"'):''},{say:'ดูตะกอนที่ถูกดักไว้เหนือฝาย',spots:[[300,130]],r:34,art:(x,y,on)=>on?E(x,y+10,66,16,'#a8743f99')+X(x,y-20,'ตะกอนดินอยู่ตรงนี้',17,'#fff'):''}],done:farmDone(2)}),
-  ()=>taps({k:15,title:'เปลี่ยนไร่บนดอย',goal:'พ.ศ. ๒๕๑๒ โครงการหลวงชวนชาวเขาปลูกพืชเมืองหนาวแทนฝิ่น ลงมือปลูกในแปลงเดิม ไม่ถางป่าเพิ่ม',bg:()=>sky('#cfe6ee','#7fa866',150)+L('M0 160L120 60L230 160ZM180 160L330 40L480 160ZM420 160L530 80L600 140V160Z','#5f8f72','#4a7560',2)+range(3).map(i=>R(70,186+i*46,370,30,'#8a5632','rx="8"')).join('')+L('M478 250H568L556 312H490Z','#c18b4b','#7a5226',3)+X(523,336,'ตะกร้าผลผลิต',14,'#fff'),
+  ()=>taps({k:15,real:'hill',title:'เปลี่ยนไร่บนดอย',goal:'พ.ศ. ๒๕๑๒ โครงการหลวงชวนชาวเขาปลูกพืชเมืองหนาวแทนฝิ่น ลงมือปลูกในแปลงเดิม ไม่ถางป่าเพิ่ม',bg:()=>sky('#cfe6ee','#7fa866',150)+L('M0 160L120 60L230 160ZM180 160L330 40L480 160ZM420 160L530 80L600 140V160Z','#5f8f72','#4a7560',2)+range(3).map(i=>R(70,186+i*46,370,30,'#8a5632','rx="8"')).join('')+L('M478 250H568L556 312H490Z','#c18b4b','#7a5226',3)+X(523,336,'ตะกร้าผลผลิต',14,'#fff'),
    phases:[{say:'ถอนต้นฝิ่นออกจากแปลง',keep:false,spots:[[120,198],[230,198],[340,198],[120,244],[230,244],[340,244]],art:(x,y,on)=>on?'':L('M'+x+' '+(y+10)+'V'+(y-14),'none','#5b7f45',4)+C(x,y-19,8,'#c9546c')},{say:'ปลูกผักเมืองหนาวในแปลงเดิม',keep:false,spots:[[120,198],[230,198],[340,198],[120,244],[230,244],[340,244]],wrong:[[290,104,'ตรงนี้คือป่าต้นน้ำ ใช้แปลงเดิมดีกว่าถางป่าเพิ่ม']],art:(x,y,on)=>on?veg(x,y):''},{say:'เก็บผลผลิตส่งร้านโครงการหลวง',spots:[[120,198],[230,198],[340,198],[120,244],[230,244],[340,244]],art:(x,y,on,i)=>on?veg(496+(i%3)*26,252-Math.floor(i/3)*16):veg(x,y)}],done:farmDone(3)}),
-  ()=>taps({k:16,title:'ผลิตไบโอดีเซล',goal:'น้ำมันปิโตรเลียมมีวันหมดและราคาแพง ลองเปลี่ยนน้ำมันจากพืชเป็นเชื้อเพลิงให้รถไถ',bg:s=>sky('#d7ecd9','#9cbf78',250)+L('M80 250Q74 190 84 140','none','#8a5a35',14)+range(7).map(i=>at(84,140,L('M0 0Q36 -34 74 -8Q36 -16 0 0Z','#4f9150','#35693a',1.5),i*51)).join('')+R(230,166,96,84,'#7f8f98','rx="8" stroke="#46555c" stroke-width="3"')+R(218,150,120,18,'#46555c','rx="5"')+L('M326 226H380','none','#46555c',9)+R(380,150,70,100,'#e9f3f0aa','rx="12" stroke="#46555c" stroke-width="3"')+R(384,s.p>1?172:246,62,s.p>1?74:2,s.p>2?'#f3c33e':'#e58b2a')+at(530,244,R(-36,-40,60,34,'#c23b22','rx="5"')+R(-10,-66,32,28,'#c23b22')+C(-22,0,14,'#2f2f2f')+C(16,-3,20,'#2f2f2f')),
+  ()=>taps({k:16,real:'fuel',title:'ผลิตไบโอดีเซล',goal:'น้ำมันปิโตรเลียมมีวันหมดและราคาแพง ลองเปลี่ยนน้ำมันจากพืชเป็นเชื้อเพลิงให้รถไถ',bg:s=>sky('#d7ecd9','#9cbf78',250)+L('M80 250Q74 190 84 140','none','#8a5a35',14)+range(7).map(i=>at(84,140,L('M0 0Q36 -34 74 -8Q36 -16 0 0Z','#4f9150','#35693a',1.5),i*51)).join('')+R(230,166,96,84,'#7f8f98','rx="8" stroke="#46555c" stroke-width="3"')+R(218,150,120,18,'#46555c','rx="5"')+L('M326 226H380','none','#46555c',9)+R(380,150,70,100,'#e9f3f0aa','rx="12" stroke="#46555c" stroke-width="3"')+R(384,s.p>1?172:246,62,s.p>1?74:2,s.p>2?'#f3c33e':'#e58b2a')+at(530,244,R(-36,-40,60,34,'#c23b22','rx="5"')+R(-10,-66,32,28,'#c23b22')+C(-22,0,14,'#2f2f2f')+C(16,-3,20,'#2f2f2f')),
    phases:[{say:'เก็บผลปาล์มลงเครื่อง',spots:[[66,158],[100,164],[84,186]],wrong:[[180,296,'ก้อนหินไม่มีน้ำมัน เลือกผลปาล์ม']],art:(x,y,on,i)=>on?C(256+i*22,142,9,'#c2501f'):C(x,y,11,'#c2501f','stroke="#7d2f12"')},{say:'หมุนเครื่องบีบน้ำมัน',spots:[[250,206],[278,206],[306,206]],r:18,hz:160,art:(x,y,on)=>C(x,y,12,on?'#e58b2a':'#dfe6e9')},{say:'เติมสารทำปฏิกิริยา ให้น้ำมันพืชกลายเป็นไบโอดีเซล',spots:[[415,130]],hz:620,art:(x,y,on)=>on?range(5).map(i=>C(396+i*10,190+(i%3)*16,4,'#fff8')).join(''):L('M'+(x-10)+' '+(y-34)+'H'+(x+10)+'L'+(x+5)+' '+(y-4)+'H'+(x-5)+'Z','#8fc6d6','#46555c',2)},{say:'เติมเชื้อเพลิงให้รถไถ',spots:[[530,196]],hz:200,art:(x,y,on)=>on?X(x-10,y-34,'บรื๊น!',20,'#c23b22'):''}],done:farmDone(4)}),
-  ()=>taps({k:17,title:'ปลูกหญ้าแฝกกันดินพัง',goal:'ฝนตกแต่ละครั้งดินบนเนินไหลลงมา ปลูกหญ้าแฝกเป็นแถวขวางทางลาดให้รากช่วยยึดดิน',tip:'น้ำไหลจากบนลงล่าง แถวหญ้าต้องเรียงขวาง',bg:s=>R(0,0,600,340,'#bcdce8')+L('M0 60L600 190V340H0Z','#a86a3a')+L('M0 60L600 190V206L0 76Z','#7fae5a')+(s.p>1?range(26).map(i=>L('M'+(i*24+8)+' '+(i*37)%90+'l-5 16','none','#5b9bc4',3)).join(''):''),
+  ()=>taps({k:17,real:'slope',title:'ปลูกหญ้าแฝกกันดินพัง',goal:'ฝนตกแต่ละครั้งดินบนเนินไหลลงมา ปลูกหญ้าแฝกเป็นแถวขวางทางลาดให้รากช่วยยึดดิน',tip:'น้ำไหลจากบนลงล่าง แถวหญ้าต้องเรียงขวาง',bg:s=>R(0,0,600,340,'#bcdce8')+L('M0 60L600 190V340H0Z','#a86a3a')+L('M0 60L600 190V206L0 76Z','#7fae5a')+(s.p>1?range(26).map(i=>L('M'+(i*24+8)+' '+(i*37)%90+'l-5 16','none','#5b9bc4',3)).join(''):''),
    phases:[{say:'ขุดหลุมเป็นแนวเดียวกันกลางเนิน',spots:[[210,117],[250,126],[290,135],[330,144],[370,152]],wrong:[[60,86,'บนยอดเนินต้นเดียวยังกันดินทั้งลาดไม่ได้'],[540,190,'น้ำไหลพ้นเนินไปแล้ว ปลูกกลางลาดดีกว่า']],hz:170,r:20,art:(x,y,on)=>on?E(x,y,12,5,'#5a3317'):''},{say:'ปักหญ้าแฝกลงหลุม',spots:[[210,117],[250,126],[290,135],[330,144],[370,152]],r:20,art:(x,y,on)=>on?range(5).map(i=>L('M'+x+' '+y+'Q'+(x+(i-2)*8)+' '+(y-26)+' '+(x+(i-2)*13)+' '+(y-44),'none',i%2?'#4f8f3f':'#82b552',4)).join(''):''},{say:'ฝนมาแล้ว แตะดูรากใต้ดิน',spots:[[290,220]],r:36,art:(x,y,on)=>on?[210,250,290,330,370].map((a,i)=>range(3).map(k=>L('M'+a+' '+(120+i*8.5)+'Q'+(a+(k-1)*18)+' '+(190+i*6)+' '+(a+(k-1)*12)+' '+(268+i*6),'none','#ffe9c4',3)).join('')).join('')+X(450,306,'รากลึกยึดดินไว้',19,'#fff'):''}],done:farmDone(5)}),
   ()=>taps({k:18,title:'หัวมันบนตาชั่ง',goal:'หัวมันเทศที่วางไว้บนตาชั่งในพระตำหนักงอกได้เอง จึงเป็นที่มาของชื่อโครงการชั่งหัวมัน ลองทำให้มันงอกและนำไปปลูก',real:'yam',bg:()=>X(486,322,'แปลงบ้านไร่',16,'#fff4d6','stroke="#3b1c0c" stroke-width="4" paint-order="stroke"'),
    phases:[{say:'วางหัวมันบนตาชั่ง',spots:[[255,152]],r:30,art:()=>''},{say:'รอเวลาผ่านไปสามวัน แตะดวงอาทิตย์วันละครั้ง',spots:[[430,60],[480,60],[530,60]],art:(x,y,on,i)=>X(x,y+38,'วันที่ '+(i+1),12,'#fff','stroke="#3b2412" stroke-width="3.5" paint-order="stroke"')},{say:'นำหน่อไปปลูกในแปลง',spots:[[446,256],[486,256],[526,256]],art:()=>''}],done:farmDone(6)})
@@ -5121,15 +5136,19 @@ const Hands=(()=>{
   function fail(s,t){tone(170,.25);s.life--;Mat.msg(t);if(s.life<0){s.n=0;s.life=lives;Mat.msg('พักหายใจแล้วเริ่มท่าแรกใหม่'+(hasGear('shield')?'':' • โล่หวายจากร้านช่วยให้พลาดได้มากขึ้น'))}fresh(s)}
   function press(i,s){if(s.n>=8)return;s.pose=i;if(i!==s.now)return fail(s,'คู่ซ้อมฟันมาทาง'+dirs[s.now][0]);tone(880,.12,.12,'square');Mat.msg('รับได้พอดี');if(++s.n===8)setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},700);else fresh(s)}
  }
- function garden(done){let sp=[[110,220],[205,220],[300,220],[395,220],[490,220]];taps({title:'ปลูกดาวเรืองริมทาง',goal:'ดอกสีเหลืองเป็นสีวันพระราชสมภพของในหลวงรัชกาลที่ ๙ ช่วยตาปลูกให้เต็มแปลง',bg:()=>sky('#bfe3ec','#8fb56a',170)+R(50,196,500,74,'#8a5632','rx="16"')+C(530,54,28,'#ffd34f'),
+ function garden(done){let sp=[[110,220],[205,220],[300,220],[395,220],[490,220]];taps({real:'flower',wait:3600,title:'ปลูกดาวเรืองริมทาง',goal:'ดอกสีเหลืองเป็นสีวันพระราชสมภพของในหลวงรัชกาลที่ ๙ ช่วยตาปลูกให้เต็มแปลง',bg:()=>sky('#bfe3ec','#8fb56a',170)+R(50,196,500,74,'#8a5632','rx="16"')+C(530,54,28,'#ffd34f'),
   phases:[{say:'ใช้จอบขุดหลุม',spots:sp,hz:170,art:(x,y,on)=>on?E(x,y+8,24,9,'#4f2d16'):''},{say:'วางต้นกล้าลงหลุม',spots:sp,art:(x,y,on)=>on?L('M'+x+' '+(y+8)+'V'+(y-20)+'M'+x+' '+(y-6)+'q-14 -4 -16 -14M'+x+' '+(y-8)+'q14 -4 16 -14','none','#4f8f3f',5):''},{say:'รดน้ำให้ดอกบาน',spots:sp,hz:620,art:(x,y,on)=>on?range(8).map(i=>C(x+Math.sin(i*.785)*13,y-32+Math.cos(i*.785)*13,8,'#f7b62f')).join('')+C(x,y-32,10,'#e58b2a'):''}],done})}
  function fishes(done){
   let st={food:[],n:0,f:range(7).map(i=>({x:80+i*70,y:120+(i*53)%160,c:['#f08a4b','#ffd34f','#fff','#e0563f'][i%4],a:0}))}
-  Desk.run({st,title:'ให้อาหารปลา',goal:'พักเหนื่อยริมสระ โปรยอาหารทีละน้อย รอให้ปลาว่ายมากิน',tip:'แตะผิวน้ำตรงที่อยากโปรย แล้วรอปลา',keysText:'คลิกผิวน้ำเพื่อโปรยอาหาร • หรือกด Space bar',say:s=>'<b>ปลากินแล้ว '+s.n+'/6</b> โปรยทีละน้อย น้ำจะได้ไม่เสีย',
-   draw:s=>R(0,0,600,340,'#3a97a8')+range(9).map(i=>E((i*137)%600,(i*71)%340,34,5,'#ffffff22')).join('')+[[60,60],[540,70],[520,290],[80,300]].map(([x,y])=>E(x,y,42,22,'#4d9a63','stroke="#35733f" stroke-width="2"')+C(x+10,y-6,10,'#f59ab4')).join('')+Q('w',R(0,0,600,340,'#fff0'),false,'ผิวน้ำ')+s.food.map(p=>range(5).map(k=>C(p[0]+Math.sin(k*2)*8,p[1]+Math.cos(k*2)*8,3,'#e9cf98','pointer-events="none"')).join('')).join('')+s.f.map(f=>'<g pointer-events="none">'+at(f.x,f.y,E(0,0,20,9,f.c)+L('M-16 0L-32 -9V9Z',f.c)+C(12,-2,2,'#222'),f.a)+'</g>').join(''),
+  Desk.run({st,real:'pond',title:'ให้อาหารปลา',goal:'พักเหนื่อยริมสระ โปรยอาหารทีละน้อย รอให้ปลาว่ายมากิน',tip:'แตะผิวน้ำตรงที่อยากโปรย แล้วรอปลา',keysText:'คลิกผิวน้ำเพื่อโปรยอาหาร • หรือกด Space bar',say:s=>'<b>ปลากินแล้ว '+s.n+'/6</b> โปรยทีละน้อย น้ำจะได้ไม่เสีย',
+   draw:()=>Q('w',R(0,0,600,340,'#fff0'),false,'ผิวน้ำ'),
    key:s=>{if(s.food.length<3)s.food.push([200+Math.random()*200,110+Math.random()*120])},
    hit:(id,s,p)=>{if(s.food.length>=3)return Mat.msg('รอให้ปลากินหมดก่อน');if(p[0]){s.food.push(p);tone(1000,.08)}},
-   tick:(dt,s)=>{let now=performance.now()*.001;s.f.forEach((f,i)=>{let t=s.food[0]||[300+Math.sin(now*.3+i)*230,170+Math.cos(now*.4+i*2)*110],dx=t[0]-f.x,dy=t[1]-f.y,d=Math.hypot(dx,dy)||1,v=(s.food[0]?120:40)*dt;f.x+=dx/d*Math.min(v,d);f.y+=dy/d*Math.min(v,d);f.a=Math.atan2(dy,dx)*180/PI;if(s.food[0]&&d<14){s.food.shift();s.n++;tone(760,.1);if(s.n===6)setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},700)}})}
+   // ปลาว่ายเข้าหาอาหาร หยุดอ้าปากงับจนหมดกอง แล้วจึงนับหนึ่งครั้ง
+   tick:(dt,s)=>{let now=performance.now()*.001,F=s.food[0],order=F?[...s.f].sort((a,b)=>Math.hypot(a.x-F[0],a.y-F[1])-Math.hypot(b.x-F[0],b.y-F[1])):[]
+    s.f.forEach((f,i)=>{let rank=order.indexOf(f),go=F&&rank<4,q=rank*1.55+.4,t=go?[F[0]+Math.cos(q)*58,F[1]+Math.sin(q)*54]:[300+Math.sin(now*.17+i*.9)*225,170+Math.cos(now*.21+i*2)*112],dx=t[0]-f.x,dy=t[1]-f.y,d=Math.hypot(dx,dy)||1,v=Math.min(d*2.4,go?125:34);f.sp=v;f.near=go&&d<70;f.eat=go&&d<9?1:0
+     f.x+=dx/d*v*dt;f.y+=dy/d*v*dt;let a=f.near?Math.atan2(F[1]-f.y,F[0]-f.x):d>3?Math.atan2(dy,dx):f.a*PI/180;f.a=a*180/PI})
+    if(F){let n=s.f.filter(f=>f.eat).length;F.gone=(F.gone||0)+dt*n*.3;if(n&&(F.snd=(F.snd||0)-dt)<0){F.snd=.24;tone(300+Math.random()*120,.05,.06)}if(F.gone>=1){s.food.shift();s.n++;tone(760,.1);if(s.n===6)setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},1100)}}}
   })
  }
  function mask(done){
@@ -5371,7 +5390,7 @@ function gearShop(c=0){
  let b=purse(),list=gear.filter(g=>g.box===c)
  openBox(gearCases[c],'<div class="waresTop">'+shellMoney(b.coins)+gearCases.map((n,i)=>btn(n.replace('ตู้',''),'gearShop('+i+')',i===c?'sm on':'sm')).join('')+btn('ชุดและเครื่องประดับ','browseStore()','sm')+'</div><div class="gearList">'+list.map(g=>{
   let own=hasGear(g.id),use=errands.filter(q=>q.need.includes(g.id)).map(q=>q.name).join(' / ')
-  return '<div class="gearCard '+(own?'own':'')+(visitor.flags.want&&errands.find(q=>q.id===visitor.flags.want)?.need.includes(g.id)&&!own?' want':'')+'"><i>'+g.icon+'</i><div><b>'+g.name+'</b><small>'+g.desc+'</small>'+(use?'<small class="use">ใช้กับงาน: '+use+'</small>':'')+'</div>'+shellMoney(g.price)+(own?'<strong class="good">มีแล้ว</strong>':b.coins>=g.price?btn('ซื้อ','buyGear(\''+g.id+'\')','main'):'<strong class="short">ขาด '+(g.price-b.coins)+' เบี้ย</strong>')+'</div>'}).join('')+'</div>'+row(btn('หาเบี้ยได้จากไหน','coinHelp()','sm')+btn('เดินดูต่อ','closeBox()')+(world?.boutique?btn('ออกจากร้าน','Boutique.leave()'):'')),true)
+  return '<div class="gearCard '+(own?'own':b.coins<g.price?'poor':'')+(visitor.flags.want&&errands.find(q=>q.id===visitor.flags.want)?.need.includes(g.id)&&!own?' want':'')+'"><i>'+g.icon+'</i><div><b>'+g.name+'</b><small>'+g.desc+'</small>'+(use?'<small class="use">ใช้กับงาน: '+use+'</small>':'')+'</div>'+shellMoney(g.price)+(own?OWN('ซื้อแล้ว'):b.coins>=g.price?btn('ซื้อ','buyGear(\''+g.id+'\')','main'):POOR(g.price-b.coins))+'</div>'}).join('')+'</div>'+row(btn('หาเบี้ยได้จากไหน','coinHelp()','sm')+btn('เดินดูต่อ','closeBox()')+(world?.boutique?btn('ออกจากร้าน','Boutique.leave()'):'')),true)
 }
 function coinHelp(){openBox('วิธีหาเบี้ย',info('ภารกิจหลักในเรือน ได้ 10–30 เบี้ย')+info('ภารกิจระหว่างทาง ได้ 15–25 เบี้ย')+info('เบี้ยหอยที่ส่องประกายอยู่บนถนนในเมือง เดินผ่านแล้วเก็บได้ ชิ้นละ 2 เบี้ย')+info('ขายเครื่องแต่งกายคืนให้แม่ค้าพิกุลได้ครึ่งราคา')+row(btn('เข้าใจแล้ว','closeBox()','main')))}
 function buyGear(id){
@@ -6716,12 +6735,13 @@ const wantGear=()=>{let q=errands.find(q=>q.id===visitor.flags.want);return [q,q
 function openShelf(t=0,text=''){
  let b=purse(),[q,miss]=wantGear(),T0=shelfTabs[t],cards
  if(T0.box!=null)cards=gear.filter(g=>g.box===T0.box).map(g=>{let own=hasGear(g.id),short=g.price-b.coins,use=errands.filter(e=>e.need.includes(g.id)).map(e=>e.who+' • '+e.name).join(', ')
-  return ware(Gems.gear(g.id),g.icon,g.name,g.desc,use?'ใช้กับ '+use:'',g.price,own?'<strong class="good">✓ มีแล้ว</strong>':short>0?'<strong class="short">ขาด '+short+' เบี้ย</strong>':btn('ซื้อ',"shelfBuy('"+g.id+"',"+t+')','main'),miss===g.id)})
+  return ware(Gems.gear(g.id),g.icon,g.name,g.desc,use?'ใช้กับ '+use:'',g.price,own?OWN('ซื้อแล้ว'):short>0?POOR(short):btn('ซื้อ',"shelfBuy('"+g.id+"',"+t+')','main'),miss===g.id,own?'own':short>0?'poor':'')})
  else cards=stock.map(([name,k,v,c],i)=>{if(!T0.slot.includes(k))return '';let own=b.owned.includes(i),on=visitor.look[k]===v,short=c-b.coins
-  return ware(Gems.stock(i),'✦',name,shopDetails[i],'',c,(world?.boutique?btn('ลองสวม','closeBox();Boutique.tryOn('+i+')','sm'):'')+(own?on?'<strong class="good">✓ สวมอยู่</strong>':btn('สวม','shelfWear('+i+','+t+')','main'):short>0?'<strong class="short">ขาด '+short+' เบี้ย</strong>':btn('ซื้อ','shelfBuy('+i+','+t+')','main')))})
+  return ware(Gems.stock(i),'✦',name,shopDetails[i],'',c,(world?.boutique?btn('ลองสวม','closeBox();Boutique.tryOn('+i+')','sm'):'')+(own?on?OWN('สวมอยู่'):btn('สวม','shelfWear('+i+','+t+')','main'):short>0?POOR(short):btn('ซื้อ','shelfBuy('+i+','+t+')','main')),false,own?'own':short>0?'poor':'')})
  openBox('เลือกซื้อของ','<div class="shelfTop">'+shellMoney(b.coins)+'<span role="status">'+(text||(miss?q.who+'ฝากหา <b>'+gearOf(miss).name+'</b> อยู่หมวด'+shelfTabs[gearOf(miss).box].name:'เลือกหมวด แล้วกด “ซื้อ” ที่ชิ้นที่ต้องการ'))+'</span></div><div class="shelfTabs" role="tablist">'+shelfTabs.map((s,i)=>btn(s.name+(miss&&gearOf(miss).box===i?' ❗':''),'openShelf('+i+')',i===t?'on':'','role="tab" aria-selected="'+(i===t)+'"')).join('')+'</div><div class="shelfList">'+cards.join('')+'</div>'+row((q&&!miss?btn('ของครบแล้ว กลับไปหา'+q.who,'backToErrand()','main'):'')+btn('หาเบี้ยได้จากไหน','coinHelp()','sm')+btn('ปิด เดินดูต่อ','closeBox()')),true)
 }
-function ware(pic,icon,name,desc,use,price,act,want){return '<div class="shelfItem'+(want?' want':'')+'">'+(pic?'<img src="'+pic+'" alt="">':'<i>'+icon+'</i>')+'<div><b>'+name+'</b><small>'+desc+'</small>'+(use?'<small class="use">'+use+'</small>':'')+'</div><div class="shelfAct">'+shellMoney(price)+act+'</div></div>'}
+const OWN=t=>'<strong class="ownTag">✓ '+t+'</strong>',POOR=n=>'<strong class="poorTag"><b>🔒 ซื้อไม่ได้</b><small>ขาดอีก '+n+' เบี้ย</small></strong>'
+function ware(pic,icon,name,desc,use,price,act,want,state=''){return '<div class="shelfItem '+state+(want?' want':'')+'">'+(pic?'<img src="'+pic+'" alt="">':'<i>'+icon+'</i>')+'<div><b>'+name+'</b><small>'+desc+'</small>'+(use?'<small class="use">'+use+'</small>':'')+'</div><div class="shelfAct">'+shellMoney(price)+act+'</div></div>'}
 function shelfBuy(id,t){
  let b=purse(),g=typeof id==='string'?gearOf(id):null,c=g?g.price:stock[id]?.[3];if(c==null||b.coins<c||(g?hasGear(id):b.owned.includes(id)))return
  b.coins-=c;if(g)b.gear.push(id);else b.owned.push(id);save();tone(880);setTimeout(()=>tone(1174),120)
@@ -6903,26 +6923,25 @@ const Coach={
   }else if(!c&&this.now&&this.acted)this.learn()
   this.show(box,c)
  },
+ // คำอธิบายอยู่ในแถบเหนือภาพเสมอ บนภาพมีแค่วงชี้จุด จึงไม่บังงานที่ทำ
  show(box,c){
-  if(!c){if(!box.hidden)box.hidden=true;box.dataset.k='';return}
+  let bar=$('#coachText'),wrap=$('#coachBar');if(!bar)return
+  if(!c){if(!box.hidden)box.hidden=true;if(box.dataset.k){box.dataset.k='';bar.innerHTML='';wrap.className=''}return}
   let k=c.key+'|'+c.text+'|'+(c.btn||'')
-  if(box.dataset.k!==k||box.hidden){box.dataset.k=k;box.hidden=false;box.className=c.big?'big':'';box.innerHTML='<span class="coachRing"></span><div class="coachBox" role="status">'+(c.title?'<b>'+c.title+'</b>':'')+'<p>'+c.text+'</p>'+(c.btn?'<button type="button" class="main">'+c.btn+'</button>':'')+'</div><i class="coachTail"></i>';if(c.btn){let f=e=>{e.stopPropagation();c.go()};box.querySelector('button').onclick=f}}
-  let el=$('#desk'),bub=box.children[1],tail=box.children[2],ringEl=box.children[0],rc=el.getBoundingClientRect(),W=rc.width-6,H=rc.height-6,x,y
-  if(c.sel){let q=el.querySelector(c.sel)?.getBoundingClientRect(),m=el.getBoundingClientRect();if(!q)return;x=q.left+q.width/2-m.left;y=q.top+q.height/2-m.top}
-  else if(c.at){x=c.at[0]/600*W;y=c.at[1]/340*H}
-  if(x==null){ringEl.hidden=tail.hidden=true;bub.style.left=(W-bub.offsetWidth)/2+'px';bub.style.top=Math.max(4,(H-bub.offsetHeight)/2)+'px';return}
-  let bw=bub.offsetWidth,bh=bub.offsetHeight,gap=c.sel&&Desk.o.html?26:32,down=y-gap-bh<-14&&(y+gap+bh<H+40||y<H/2),lx=Math.max(4,Math.min(W-bw-4,x-bw/2)),ty=down?y+gap:Math.max(-14,y-gap-bh)
-  ringEl.style.left=x+'px';ringEl.style.top=y+'px'
-  let side=c.big?(x+48+bw<W-4?1:x-48-bw>4?-1:0):0
-  if(side){let sy=Math.max(4,Math.min(H-bh-4,y-bh/2));bub.style.left=(side>0?x+48:x-48-bw)+'px';bub.style.top=sy+'px';tail.className='coachTail '+(side>0?'toL':'toR');tail.style.left=(side>0?x+48:x-48)+'px';tail.style.top=Math.max(sy+22,Math.min(sy+bh-22,y))+'px';return}
-  bub.style.left=lx+'px';bub.style.top=ty+'px'
-  tail.className='coachTail '+(down?'up':'');tail.style.left=Math.max(lx+16,Math.min(lx+bw-16,x))+'px';tail.style.top=(down?ty:ty+bh)+'px'
+  if(box.dataset.k!==k||box.hidden){box.dataset.k=k;box.hidden=false;box.className=c.big?'big':'';box.innerHTML='<span class="coachRing"></span>';wrap.className='on'+(c.big?' big':'');bar.innerHTML='<div>'+(c.title?'<b>'+c.title+'</b>':'')+'<p>'+c.text+'</p></div>'+(c.btn?'<button type="button" class="main">'+c.btn+'</button>':'');if(c.btn)bar.querySelector('button').onclick=e=>{e.stopPropagation();c.go()}}
+  // จองความสูงไว้ ภาพจะได้ไม่ขยับขึ้นลง
+  let h=wrap.offsetHeight,w0=innerWidth;if(this.barW!==w0||this.barO!==Desk.o){this.barW=w0;this.barO=Desk.o;this.barH=0}if(h>this.barH){this.barH=h;wrap.style.minHeight=h+'px'}
+  let el=$('#desk'),ring=box.children[0],m=el.getBoundingClientRect(),W=m.width-6,H=m.height-6,q=c.sel&&el.querySelector(c.sel)?.getBoundingClientRect()
+  ring.className='coachRing'+(q?' frame':'')
+  if(q){Object.assign(ring.style,{left:q.left-m.left-9+'px',top:q.top-m.top-9+'px',width:q.width+12+'px',height:q.height+12+'px'});ring.hidden=false}
+  else if(c.at){Object.assign(ring.style,{left:c.at[0]/600*W+'px',top:c.at[1]/340*H+'px',width:'',height:''});ring.hidden=false}
+  else ring.hidden=true
  }
 }
 // จุดชี้ของแต่ละกิจกรรม: key คือทักษะ ทำสำเร็จครั้งหนึ่งแล้วไม่ขึ้นอีก
 const pt=(key,text,x,y,sig)=>({key,text,at:[x,y],sig}),cutAt=s=>s.c?.pts?pt('cut','กดค้างที่จุดนี้ แล้วลากกรรไกรช้า ๆ ตามรอยประจนรอบ',...s.c.pts[0],s.c.ok?1:0):null
 const coachBook=[
- ['เติมคำในบัตร',s=>s.ok?null:{key:'words',text:'อ่านทั้งประโยค แล้วเลือกคำด้านล่างที่เหมาะกับช่องนี้',sel:'.blank',sig:s.i}],
+ ['เติมคำในบัตร',s=>s.ok?null:{key:'words',text:'อ่านทั้งประโยค แล้วเลือกคำด้านล่างที่เหมาะกับช่องที่มีกรอบส้ม',sel:'.blank',sig:s.i}],
  ['พระเมรุมาศ',s=>s.wait>0||s.drop>=0?null:pt('meru','รอให้ชิ้นงานแกว่งมาตรงเส้นประนี้ แล้วคลิกปล่อย',300,150,s.n)],
  ['ร่วมสงบนิ่ง',s=>pt('faith','กดค้างที่อาคารจนวงแสงเต็ม เพื่อยืนสงบนิ่งร่วมกัน',85,215,s.seen.length)],
  ['พลิกปฏิทิน',s=>pt('cal','ลากหมุดนี้ไปยังจำนวนวันที่ตรงกับชื่อวัน แล้วกดปักหมุด',50+(s.day-1)/99*500,219,s.i)],
@@ -7003,18 +7022,19 @@ const Palace=(()=>{
  function house(){let n=P.d.palace;if(n===2)return Kongtek.riddle();if(n===1)return guess();Hands.fold({k:9,title:'พับพระตำหนักเปี่ยมสุข',goal:'ช่างจำลองพระตำหนักที่วังไกลกังวล หัวหิน ผนังขาว หลังคาแดงเข้ม พับจากกระดาษสองสีหนึ่งแผ่น',paper:['#fff8e8','#a63a2a'],steps:Hands.folds.house,cy:190,finish:'ตัวบ้านตั้งได้แล้ว ต่อไปตัดประตู หน้าต่าง และปล่องไฟ',done:trim})}
  // ตัดทีละส่วน แล้วเลือกที่ติดเอง
  function trim(){
-  let fresh=i=>CutTool.make(parts[i].shape,true),st={i:0,stage:0,c:fresh(0),on:[],place:false}
-  let tools=cutWith(()=>st.place?null:st.c,()=>{st.place=true;Mat.msg('ได้'+parts[st.i].n+'แล้ว ควรติดตรงไหนของบ้าน')},()=>st.c=fresh(st.i))
-  Desk.run({k:9,st,title:'ตัดประตู หน้าต่าง และปล่องไฟ',goal:'บ้านกระดาษยังทึบอยู่ ตัดกระดาษทีละส่วนให้ตรงแบบ แล้วนำไปติดบนพระตำหนัก',...tools,tip:'เส้นตรงให้ลากช้า ๆ หยุดที่มุมแล้วค่อยเปลี่ยนทิศ ยกมือพักได้',keysText:'กดค้างแล้วลากตามรอยประ • แป้นพิมพ์ใช้ลูกศรเลื่อนกรรไกร',
-   say:s=>'<b>ส่วนที่ '+Math.min(4,s.i+1)+'/4</b> '+(s.place?'เลือกตำแหน่งติด'+parts[s.i].n:'ตัด'+parts[s.i].n+' <em>'+Math.round(s.c.i/(s.c.pts.length-1)*100)+'%</em>'),
+  let fresh=i=>CutTool.make(parts[i].shape,true),st={i:0,cut:0,stage:0,c:fresh(0),on:[],place:false}
+  const nm=i=>i===1||i===2?'หน้าต่าง':parts[i].n,left=s=>s.on.includes(1)||s.on.includes(2)?1:2
+  let tools=cutWith(()=>st.place?null:st.c,()=>{st.place=true;Mat.msg(st.i===1?'แบบเดียวใช้ได้สองบาน นำไปติดบนผนังได้ 2 ที่':'ได้'+nm(st.i)+'แล้ว ควรติดตรงไหนของบ้าน')},()=>st.c=fresh(st.i))
+  Desk.run({k:9,st,title:'ตัดประตู หน้าต่าง และปล่องไฟ',goal:'บ้านกระดาษยังทึบอยู่ ตัดกระดาษ 3 แบบให้ตรงรอย แล้วนำไปติดบนพระตำหนัก หน้าต่างตัดครั้งเดียวติดได้ 2 บาน',...tools,tip:'เส้นตรงให้ลากช้า ๆ หยุดที่มุมแล้วค่อยเปลี่ยนทิศ ยกมือพักได้',keysText:'กดค้างแล้วลากตามรอยประ • แป้นพิมพ์ใช้ลูกศรเลื่อนกรรไกร',
+   say:s=>'<b>ส่วนที่ '+(s.cut+1)+'/3</b> '+(s.place?'เลือกตำแหน่งติด'+nm(s.i)+(s.i===1?' <em>เหลือ '+left(s)+' บาน</em>':''):'ตัด'+nm(s.i)+' <em>'+Math.round(s.c.i/(s.c.pts.length-1)*100)+'%</em>'),
    coach:s=>s.done?null:s.place?{key:'stick',text:'ชิ้นนี้ควรอยู่ตรงไหน คลิกช่องประบนบ้านที่คิดว่าใช่',at:[300,150],sig:s.on.length}:cutAt(s),
    draw:s=>{
-    if(!s.place&&!s.done){let p=parts[s.i];return defs+table+R(186,6,228,284,'#fffaf0','stroke="#d9c39a" stroke-width="2"')+at(96,120,R(-76,-70,152,150,'#fff8e4','rx="12" stroke="#c79a5e" stroke-width="2"')+X(0,-46,'กำลังตัด',14,'#8a5a35')+partArt(s.i,0,12,s.i===3?1.15:1)+X(0,70,p.n,16))+range(4).map(i=>C(480+i%2*62,86+Math.floor(i/2)*70,27,s.on.includes(i)?'#d8efdf':'#fff6','stroke="#8a5a35" stroke-width="2"')+(s.on.includes(i)?partArt(i,480+i%2*62,86+Math.floor(i/2)*70,.55):'')).join('')+CutTool.draw(s.c,p.c)}
-    return defs+villa(s.on)+(s.done?'':parts.map((p,i)=>s.on.includes(i)?'':Q('p'+i,R(p.slot[0]-p.box[0]/2-4,p.slot[1]-p.box[1]/2-4,p.box[0]+8,p.box[1]+8,'#ffffff66','rx="6" stroke="#8b2a22" stroke-width="3" stroke-dasharray="7 5"'),false,'ช่องที่ '+(i+1))).join('')+at(70,86,R(-56,-60,112,128,'#fff8e4ee','rx="12" stroke="#c79a5e" stroke-width="2"')+partArt(s.i,0,-6)+X(0,58,parts[s.i].n,14)))},
+    if(!s.place&&!s.done){let p=parts[s.i];return defs+table+R(186,6,228,284,'#fffaf0','stroke="#d9c39a" stroke-width="2"')+at(96,120,R(-76,-70,152,150,'#fff8e4','rx="12" stroke="#c79a5e" stroke-width="2"')+X(0,-46,'กำลังตัด',14,'#8a5a35')+partArt(s.i,0,12,s.i===3?1.15:1)+X(0,70,nm(s.i),16))+range(4).map(i=>C(480+i%2*62,86+Math.floor(i/2)*70,27,s.on.includes(i)?'#d8efdf':'#fff6','stroke="#8a5a35" stroke-width="2"')+(s.on.includes(i)?partArt(i,480+i%2*62,86+Math.floor(i/2)*70,.55):'')).join('')+CutTool.draw(s.c,p.c)}
+    return defs+villa(s.on)+(s.done?'':parts.map((p,i)=>s.on.includes(i)?'':Q('p'+i,R(p.slot[0]-p.box[0]/2-4,p.slot[1]-p.box[1]/2-4,p.box[0]+8,p.box[1]+8,'#ffffff66','rx="6" stroke="#8b2a22" stroke-width="3" stroke-dasharray="7 5"'),false,'ช่องที่ '+(i+1))).join('')+at(70,86,R(-56,-60,112,128,'#fff8e4ee','rx="12" stroke="#c79a5e" stroke-width="2"')+(s.i===1&&left(s)===2?partArt(1,7,-12,.86)+partArt(1,-7,-2,.86):partArt(s.i,0,-6))+X(0,58,nm(s.i)+(s.i===1?' ×'+left(s):''),14)))},
    hit:(id,s)=>{let i=+id[1];if(!s.place||id[0]!=='p')return
-    let twin=x=>x===1||x===2;if(i!==s.i&&!(twin(i)&&twin(s.i)))return Desk.oops(parts[s.i].n+[' ต้องอยู่ติดพื้น คนจึงเดินเข้าได้','ควรอยู่บนผนัง ให้แสงเข้าห้อง','ควรอยู่บนผนัง ให้แสงเข้าห้อง',' ต้องอยู่สูงกว่าหลังคา'][s.i])
-    s.on.push(i);s.i++;if(s.i<4&&s.on.includes(s.i)&&s.i===2)s.swap=true;Desk.good('ติดแล้ว')
-    if(s.on.length===4){s.done=true;s.i=3;Mat.msg('พระตำหนักครบทุกส่วนแล้ว');setTimeout(()=>{if(Desk.o?.st===s){mark(1);Desk.end(guess)}},1400)}else{s.place=false;s.c=fresh(s.i)}}
+    let twin=x=>x===1||x===2;if(i!==s.i&&!(twin(i)&&twin(s.i)))return Desk.oops(nm(s.i)+[' ต้องอยู่ติดพื้น คนจึงเดินเข้าได้','ควรอยู่บนผนัง ให้แสงเข้าห้อง','ควรอยู่บนผนัง ให้แสงเข้าห้อง',' ต้องอยู่สูงกว่าหลังคา'][s.i])
+    s.on.push(i);if(s.i===1&&!(s.on.includes(1)&&s.on.includes(2)))return Desk.good('ติดบานแรกแล้ว หน้าต่างอีกบานควรอยู่ตรงไหน');if(s.on.length<4){s.i=s.i===0?1:3;s.cut++}Desk.good('ติดแล้ว')
+    if(s.on.length===4){s.done=true;Mat.msg('พระตำหนักครบทุกส่วนแล้ว');setTimeout(()=>{if(Desk.o?.st===s){mark(1);Desk.end(guess)}},1400)}else{s.place=false;s.c=fresh(s.i)}}
   })
  }
 
@@ -8415,6 +8435,16 @@ const Real=(()=>{
  const leafMat=()=>std({side:T.DoubleSide,roughness:.55,map:tex(256,256,(g,w,h)=>{let q=g.createRadialGradient(128,210,10,128,130,150);q.addColorStop(0,'#7ea84a');q.addColorStop(.5,'#4f8f38');q.addColorStop(1,'#35702e');g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<500;i++){g.fillStyle='rgba('+(rnd()<.5?'30,70,20':'170,205,110')+',.1)';g.beginPath();g.arc(rnd()*w,rnd()*h,1+rnd()*5,0,7);g.fill()}g.strokeStyle='rgba(206,224,150,.85)';g.lineWidth=3.4;g.beginPath();g.moveTo(128,213);g.lineTo(128,8);g.stroke();g.lineWidth=1.5;for(let i=0;i<6;i++)for(let k of [-1,1]){let y=206-i*30;g.beginPath();g.moveTo(128,y);g.quadraticCurveTo(128+k*40,y-16,128+k*(94-i*9),y-(i?52:4));g.stroke()}})})
  function sprout(leaf,h,n,seed=0){let o=new T.Group();o.userData.leaf=leaf;let stem=std({color:0x7d5a63,roughness:.6}),pts=[0,1,2,3,4].map(i=>new T.Vector3(Math.sin(i*.9+seed)*h*.07,h*i/4,Math.cos(i+seed)*h*.04)),cv=new T.CatmullRomCurve3(pts);add(o,new T.TubeGeometry(cv,18,1.15,8),stem);for(let i=0;i<n;i++){let q=cv.getPoint(.35+.65*i/(n-1||1)),k=i%2?1:-1,s=6+h*.12*(1-i/n*.35);let e=[q.x+k*s*.55,q.y+s*.35,q.z+2];bar(o,stem,[q.x,q.y,q.z],e,.42);leafy(o,...e,s,k*-(.75+.25*Math.sin(i+seed)),-.35,k*.35)}return o}
  function vine(leaf,seed){let o=new T.Group();o.userData.leaf=leaf;let stem=std({color:0x6f4d50,roughness:.7});for(let v=0;v<5;v++){let a=v*TAU/5+seed,pts=[0,1,2,3].map(i=>new T.Vector3(Math.cos(a+i*.25)*i*6,2+Math.sin(i*1.05)*7,Math.sin(a+i*.25)*i*5)),cv=new T.CatmullRomCurve3(pts);add(o,new T.TubeGeometry(cv,16,.6,6),stem);for(let i=1;i<5;i++){let q=cv.getPoint(i/4.2);leafy(o,q.x,q.y+3,q.z+1,7.5+Math.sin(seed*9+i*3+v)*1.7,(rnd()-.5)*2.6,-.5+rnd()*.5,(rnd()-.5)*.8)}}return o}
+ function weigh(){
+  let red=std({color:0xa9281d,roughness:.33,metalness:.18}),steel=std({map:steelTex(),color:0xd7dde0,roughness:.27,metalness:.85}),dark=std({color:0x2b2421,roughness:.5}),brass=std({color:0xc9973a,roughness:.3,metalness:.8})
+  // ตาชั่งจาน
+  let sc=new T.Group();let sh=new T.Shape(),w=57,h0=-74,h1=-15;sh.moveTo(-w,h0+7);sh.quadraticCurveTo(-w,h0,-w+7,h0);sh.lineTo(w-7,h0);sh.quadraticCurveTo(w,h0,w,h0+7);sh.lineTo(w-13,h1-9);sh.quadraticCurveTo(w-15,h1,w-24,h1);sh.lineTo(-w+24,h1);sh.quadraticCurveTo(-w+15,h1,-w+13,h1-9);sh.closePath()
+  add(sc,new T.ExtrudeGeometry(sh,{depth:46,bevelEnabled:true,bevelSize:2.5,bevelThickness:3,bevelSegments:5,curveSegments:10}),red,0,0,-46);for(let k of [-1,1])for(let z of [-40,-4])add(sc,new T.CylinderGeometry(5,6,5,16),dark,k*44,h0-4,z)
+  let face=tex(512,512,(g)=>{g.fillStyle='#fbf8ee';g.fillRect(0,0,512,512);g.translate(256,256);for(let i=0;i<100;i++){let a=i/100*TAU,b=i%10===0,m=i%5===0;g.strokeStyle='#241a16';g.lineWidth=b?6:m?4:2;g.beginPath();g.moveTo(Math.sin(a)*232,-Math.cos(a)*232);g.lineTo(Math.sin(a)*(b?194:m?206:216),-Math.cos(a)*(b?194:m?206:216));g.stroke()}g.fillStyle='#241a16';g.font='bold 46px sans-serif';g.textAlign='center';g.textBaseline='middle';['0','1','2','3','4'].forEach((v,i)=>{let a=i/5*TAU;g.fillText(v,Math.sin(a)*158,-Math.cos(a)*158)});g.fillStyle='#a9281d';g.font='bold 36px sans-serif';g.fillText('กก.',0,72)})
+  add(sc,new T.CircleGeometry(25,48),std({map:face,roughness:.5}),0,-44,3.6);add(sc,new T.TorusGeometry(25.5,2,12,48),steel,0,-44,4);let nd=new T.Group();nd.position.set(0,-44,5);sc.add(nd);let nn=add(nd,new T.ConeGeometry(1.3,21,8),std({color:0xc3271b,roughness:.4}),0,9,0);nn.scale.z=.4;let kn=add(nd,new T.CylinderGeometry(2.6,2.6,2,20),brass);kn.rotation.x=PI/2
+  let gl=add(sc,new T.CircleGeometry(25,40),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.13,roughness:.04,clearcoat:1}),0,-44,7.4);gl.castShadow=false
+  let pan=new T.Group();sc.add(pan);add(pan,new T.CylinderGeometry(6,9,13,24),steel,0,-10,-20);add(pan,new T.LatheGeometry([[0,-4],[40,-3.4],[54,-.5],[60,4.4],[62,4.6],[61,2.6],[55,-2.6],[40,-5.6],[0,-6]].map(v=>new T.Vector2(...v)),64),std({map:steelTex(),color:0xe2e7ea,roughness:.24,metalness:.85,side:T.DoubleSide}),0,1,-20).scale.z=.62
+  return {sc,nd,pan}}
  function yamScene(c){
   let s=c.s,U={map:{value:tex(1500,850,(g,w,h)=>{ // ระเบียงไม้มองออกไปเห็นไร่
    let k=2.5,q=g.createLinearGradient(0,0,0,215*k);q.addColorStop(0,'#7fbde2');q.addColorStop(.7,'#d9ecee');q.addColorStop(1,'#f6ecd4');g.fillStyle=q;g.fillRect(0,0,w,h)
@@ -8428,15 +8458,8 @@ const Real=(()=>{
   sheet(s,U,`uniform sampler2D map;uniform float n,d[3],t;void main(){vec3 c=pow(texture2D(map,vec2(clamp(p.x/600.,0.,1.),1.-clamp(p.y/340.,0.,1.))).rgb,vec3(1./2.2));c=mix(c,c*vec3(.16,.2,.42),n);
    for(int i=0;i<3;i++){float r=length(p-vec2(430.+float(i)*50.,60.)),on=d[i];float core=smoothstep(18.,13.,r);c=mix(c,vec3(1.,.95,.70),core*(.25+.75*on));c+=vec3(1.,.72,.3)*on*(exp(-max(0.,r-15.)*.07)*.26);}
    gl_FragColor=vec4(c,1.);}`,0)
-  let red=std({color:0xa9281d,roughness:.33,metalness:.18}),steel=std({map:steelTex(),color:0xd7dde0,roughness:.27,metalness:.85}),dark=std({color:0x2b2421,roughness:.5}),brass=std({color:0xc9973a,roughness:.3,metalness:.8})
   let floor=add(s,new T.PlaneGeometry(760,240),new T.ShadowMaterial({opacity:.38}),0,Y(272),0);floor.rotation.x=-1.12;floor.castShadow=false
-  // ตาชั่งจาน
-  let sc=new T.Group();sc.position.set(X(255),0,0);sc.rotation.x=.1;s.add(sc);let sh=new T.Shape(),w=57,h0=-74,h1=-15;sh.moveTo(-w,h0+7);sh.quadraticCurveTo(-w,h0,-w+7,h0);sh.lineTo(w-7,h0);sh.quadraticCurveTo(w,h0,w,h0+7);sh.lineTo(w-13,h1-9);sh.quadraticCurveTo(w-15,h1,w-24,h1);sh.lineTo(-w+24,h1);sh.quadraticCurveTo(-w+15,h1,-w+13,h1-9);sh.closePath()
-  add(sc,new T.ExtrudeGeometry(sh,{depth:46,bevelEnabled:true,bevelSize:2.5,bevelThickness:3,bevelSegments:5,curveSegments:10}),red,0,0,-46);for(let k of [-1,1])for(let z of [-40,-4])add(sc,new T.CylinderGeometry(5,6,5,16),dark,k*44,h0-4,z)
-  let face=tex(512,512,(g)=>{g.fillStyle='#fbf8ee';g.fillRect(0,0,512,512);g.translate(256,256);for(let i=0;i<100;i++){let a=i/100*TAU,b=i%10===0,m=i%5===0;g.strokeStyle='#241a16';g.lineWidth=b?6:m?4:2;g.beginPath();g.moveTo(Math.sin(a)*232,-Math.cos(a)*232);g.lineTo(Math.sin(a)*(b?194:m?206:216),-Math.cos(a)*(b?194:m?206:216));g.stroke()}g.fillStyle='#241a16';g.font='bold 46px sans-serif';g.textAlign='center';g.textBaseline='middle';['0','1','2','3','4'].forEach((v,i)=>{let a=i/5*TAU;g.fillText(v,Math.sin(a)*158,-Math.cos(a)*158)});g.fillStyle='#a9281d';g.font='bold 36px sans-serif';g.fillText('กก.',0,72)})
-  add(sc,new T.CircleGeometry(25,48),std({map:face,roughness:.5}),0,-44,3.6);add(sc,new T.TorusGeometry(25.5,2,12,48),steel,0,-44,4);let nd=new T.Group();nd.position.set(0,-44,5);sc.add(nd);let nn=add(nd,new T.ConeGeometry(1.3,21,8),std({color:0xc3271b,roughness:.4}),0,9,0);nn.scale.z=.4;let kn=add(nd,new T.CylinderGeometry(2.6,2.6,2,20),brass);kn.rotation.x=PI/2
-  let gl=add(sc,new T.CircleGeometry(25,40),new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.13,roughness:.04,clearcoat:1}),0,-44,7.4);gl.castShadow=false
-  let pan=new T.Group();sc.add(pan);add(pan,new T.CylinderGeometry(6,9,13,24),steel,0,-10,-20);add(pan,new T.LatheGeometry([[0,-4],[40,-3.4],[54,-.5],[60,4.4],[62,4.6],[61,2.6],[55,-2.6],[40,-5.6],[0,-6]].map(v=>new T.Vector2(...v)),64),std({map:steelTex(),color:0xe2e7ea,roughness:.24,metalness:.85,side:T.DoubleSide}),0,1,-20).scale.z=.62
+  let {sc,nd,pan}=weigh();sc.position.set(X(255),0,0);sc.rotation.x=.1;s.add(sc)
   // หัวมันและหน่อ
   let y=yam();s.add(y);let leaf=leafMat(),SP=[[-15,34,3],[1,46,4],[17,58,5]].map(([x,h,n],i)=>{let o=sprout(leaf,h,n,i*2);o.position.set(x,14+(i===1?2:0),2);o.scale.setScalar(.001);y.add(o);return o})
   // แปลงปลูกขอบไม้
@@ -8494,7 +8517,520 @@ const Real=(()=>{
    g.fillStyle='#3c211c';g.beginPath();g.moveTo(-2.6,-17.6);g.quadraticCurveTo(0,-18.8,2.6,-17.6);g.quadraticCurveTo(1.8,-15,0,-14.6);g.quadraticCurveTo(-1.8,-15,-2.6,-17.6);g.fill();g.fillStyle='rgba(230,180,170,.45)';g.beginPath();g.ellipse(-.5,-17.4,1.2,.4,0,0,7);g.fill();g.strokeStyle='rgba(14,6,4,.9)';g.lineWidth=.5;g.beginPath();g.moveTo(0,-14.6);g.lineTo(0,-12.6);g.quadraticCurveTo(-2,-10.6,-4.8,-11.6);g.moveTo(0,-12.6);g.quadraticCurveTo(2,-10.6,4.8,-11.6);g.stroke()
    for(let s of [-1,1]){for(let i=0;i<6;i++){g.fillStyle='rgba(10,5,4,.8)';g.beginPath();g.arc(s*(3.5+i%3*1.4),-14+Math.floor(i/3)*1.7,.24,0,7);g.fill()}for(let i=0;i<6;i++){g.strokeStyle='rgba(250,244,236,.85)';g.lineWidth=.24;g.beginPath();g.moveTo(s*4.5,-14+i*.5);g.quadraticCurveTo(s*17,-18+i*2.1,s*(27+i%2*4),-17+i*3.5);g.stroke()}for(let i=0;i<3;i++){g.strokeStyle='rgba(240,232,222,.6)';g.lineWidth=.2;g.beginPath();g.moveTo(s*(8+i),-31);g.quadraticCurveTo(s*(11+i),-37,s*(15+i*2),-40);g.stroke()}}
   }).toDataURL();return tito}
- return {cat:()=>'<image href="'+cat()+'" x="-48" y="-64" width="112" height="112"/>',stop,get cur(){return cur}}
+ return {scenes,WHY,plane,wheel,yam,weigh,sheet,fishTex,sprout,leafMat,cat:()=>'<image href="'+cat()+'" x="-48" y="-64" width="112" height="112"/>',stop,get cur(){return cur}}
+})()
+
+</script><script>/* props.js */
+// แบบจำลองละเอียดที่ใช้ร่วมกันทั้งฉากภารกิจ โต๊ะจำลอง และแปลงดอกไม้ในเมือง
+// พืชทุกต้นปั้นทีละกลีบทีละใบ สูงราว ๑ หน่วย แล้วค่อยย่อขยายตามฉาก
+const Prop=(()=>{
+ const TAU=Math.PI*2,GA=2.39996,rnd=(n=>()=>(n=Math.imul(n^n>>>15,n|1)+0x6D2B79F5|0,(n>>>0)/4294967296))(41),mix=(a,b,t)=>a+(b-a)*t,clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),sm=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)}
+ const A=new T.Color(),B=new T.Color(),tint=(a,b,t)=>A.set(a).lerp(B.set(b),clamp(t))
+ const n3=(x,y,z)=>Math.sin(x*1.7+y*2.3+.5)*Math.cos(z*2.1-x*1.3)*.5+Math.sin(x*4.1-z*3.7+1)*Math.cos(y*4.4+z)*.27+Math.sin(x*9.3+y*7.1)*Math.cos(z*8.7-y*3)*.13
+ const mx=(x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1)=>new T.Matrix4().compose(new T.Vector3(x,y,z),new T.Quaternion().setFromEuler(new T.Euler(rx,ry,rz,'YXZ')),s.length?new T.Vector3(...s):new T.Vector3(s,s,s))
+ // แผ่นผิวจากสูตร fn(u,v) → [x,y,z]
+ function surf(nu,nv,fn,closed){
+  let p=[],uv=[],ix=[];for(let j=0;j<=nv;j++)for(let i=0;i<=nu;i++){p.push(...fn(i/nu,j/nv));uv.push(i/nu,j/nv)}
+  for(let j=0;j<nv;j++)for(let i=0;i<nu;i++){let a=j*(nu+1)+i,b=a+nu+1;ix.push(a,a+1,b,b,a+1,b+1)}
+  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals()
+  if(closed){let n=g.attributes.normal;for(let j=0;j<=nv;j++){let a=j*(nu+1),b=a+nu,x=n.getX(a)+n.getX(b),y=n.getY(a)+n.getY(b),z=n.getZ(a)+n.getZ(b),l=Math.hypot(x,y,z)||1;n.setXYZ(a,x/l,y/l,z/l);n.setXYZ(b,x/l,y/l,z/l)}}
+  return g}
+ function tube(pts,r0,r1=r0,ns=6,nl=8){let cv=new T.CatmullRomCurve3(pts.map(p=>new T.Vector3(...p))),f=cv.computeFrenetFrames(nl);return surf(ns,nl,(u,v)=>{let k=Math.round(v*nl),c=cv.getPoint(v),a=-u*TAU,r=mix(r0,r1,v),n=f.normals[k],b=f.binormals[k];return [c.x+(n.x*Math.cos(a)+b.x*Math.sin(a))*r,c.y+(n.y*Math.cos(a)+b.y*Math.sin(a))*r,c.z+(n.z*Math.cos(a)+b.z*Math.sin(a))*r]},true)}
+ // ใบ: เริ่มที่จุดกำเนิด ชี้ขึ้น แล้วโค้งไปทาง +z
+ const blade=(len,w,bend,{fold=.25,lob=0,nu=2,nv=6,base=.35,wave=0}={})=>surf(nu,nv,(u,v)=>{let s=u*2-1,a=bend*v,b=Math.abs(bend)<.01?.01*Math.sign(bend||1):bend,W=w*Math.pow(Math.sin(Math.PI*mix(base*.5,1,v)),.8)*(1+lob*Math.sin(v*21)*Math.abs(s)),e=fold*Math.abs(s)*W+wave*Math.sin(v*17+s*2)*Math.abs(s)*w;return [s*W,len*Math.sin(b*v)/b+Math.sin(a)*e,len*(1-Math.cos(b*v))/b-Math.cos(a)*e]})
+ function mold(){let P=[],N=[],C=[],U=[],q={
+  add(g,col,m){let k=g.index?g.toNonIndexed():g.clone();if(m)k.applyMatrix4(m);let p=k.attributes.position,n=k.attributes.normal,u=k.attributes.uv,f=typeof col==='function';if(!f)A.set(col)
+   for(let i=0;i<p.count;i++){if(f){let c=col(p.getX(i),p.getY(i),p.getZ(i),u.getX(i),u.getY(i));if(c!==A)A.set(c)}C.push(A.r,A.g,A.b)}for(let [d,a] of [[P,p],[N,n],[U,u]])for(let i=0;i<a.array.length;i++)d.push(a.array[i]);k.dispose();return q},
+  done(){let g=new T.BufferGeometry();for(let [k,a,n] of [['position',P,3],['normal',N,3],['color',C,3],['uv',U,2]])g.setAttribute(k,new T.Float32BufferAttribute(a,n));return g}};return q}
+ const store={},keep=(k,f)=>store[k]??=f()
+ const skin=(o={})=>new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.72,...o})
+ const canvas=(w,h,fn)=>{let c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return c}
+ const tex=(w,h,fn,srgb=true,rx=0,ry=rx)=>{let t=new T.CanvasTexture(canvas(w,h,fn));if(srgb)t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;if(rx){t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(rx,ry)}return t}
+ const blob=(g,x,y,r,c,a)=>{let q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,'rgba('+c+','+a+')');q.addColorStop(1,'rgba('+c+',0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}
+
+ // ---------- ฝิ่น: กลีบบางสี่กลีบโคนม่วงเข้ม ใบเขียวนวลขอบหยัก ฝักกลมมีมงกุฎ ----------
+ function pod(m,M,k=1){let G=a=>M.clone().multiply(a)
+  m.add(surf(20,10,(u,v)=>{let a=-u*TAU,r=.062*k*Math.pow(Math.sin(Math.PI*mix(.06,.93,v)),.62)*(1+.035*Math.cos(a*10));return [Math.sin(a)*r,v*.135*k,Math.cos(a)*r]},true),(x,y,z,u,v)=>tint(0x6f9279,0xa9c4a0,.35+.4*Math.cos(u*TAU*10)+v*.25),M)
+  m.add(surf(40,2,(u,v)=>{let a=-u*TAU,r=v*.058*k*(1+.2*Math.cos(a*10));return [Math.sin(a)*r,(.138+.012*(1-v)-.006*v)*k,Math.cos(a)*r]},true),(x,y,z,u,v)=>tint(0x5b4a2a,0xb9a565,v*(.55+.45*Math.cos(u*TAU*10))),M)
+  m.add(new T.CylinderGeometry(.026*k,.02*k,.02*k,10),0x8ea586,G(mx(0,-.003,0)))}
+ function bloom(m,M,[a,b,c]){
+  for(let k=0;k<4;k++){let q=[0,Math.PI,Math.PI/2,-Math.PI/2][k],inn=k>1?1:0
+   m.add(surf(14,8,(u,v)=>{let t=(u-.5)*2.35,s=Math.abs(u*2-1),r=(.022+v*(.215-inn*.018))*(1-.13*v*Math.pow(s,5))*(1+.03*Math.sin(u*19+k)),h=(.05+inn*.03)*v+.11*v*v*(1+.25*inn)+Math.sin(u*31+k*2)*.013*v*v+Math.sin(u*12+k)*.012*v;return [Math.sin(q+t)*r,h,Math.cos(q+t)*r]}),(x,y,z,u,v)=>v<.3?tint(c,a,sm(.12,.3,v)):tint(a,b,sm(.4,1,v)*.8+.18*Math.sin(u*70)),M)}
+  for(let i=0;i<34;i++){let t=i*GA,r=.026+.02*(i%3)/2,h=.055+.014*(i%4);m.add(blade(h,.0022,.5,{nv:2,nu:1,fold:0}),0xf2e6b8,M.clone().multiply(mx(Math.sin(t)*r*.6,.012,Math.cos(t)*r*.6,.55,t)));m.add(new T.OctahedronGeometry(.0062),0xe0b23a,M.clone().multiply(mx(Math.sin(t)*(r+.02),h*.9+.01,Math.cos(t)*(r+.02))))}
+  pod(m,M.clone().multiply(mx(0,.004,0,0,0,0,.6)))}
+ const HUE=[[0xc93b78,0xf3a3c4,0x3a0d2b],[0xe9dcee,0xffffff,0x6b3a78],[0xa04cae,0xdcb0e6,0x32103e],[0xd22a2e,0xf4664f,0x230a12]]
+ const poppy=(v=0)=>keep('poppy'+v,()=>{let m=mold(),R=v*1.7
+  let stem=(h,dx,dz,bow=0)=>{let p=[[0,0,0],[dx*.25,h*.35,dz*.2],[dx*.75,h*.72,dz*.7],[dx,h,dz]];if(bow)p=[...p,[dx+.05,h+.05,dz],[dx+.1,h-.02,dz]];m.add(tube(p,.013,.008,6,12),(x,y,z,u,w)=>tint(0x6d8f66,0x9ab58c,w));return p.at(-1)}
+  for(let i=0;i<9;i++){let a=i*GA+R,h=.04+i*.062,l=.36-i*.018;m.add(blade(l,.082-i*.003,1.25,{lob:.42,nu:4,nv:12,fold:.3,wave:.12}),(x,y,z,u,w)=>Math.abs(u-.5)<.05?A.set(0xc6dabd):tint(0x5d8a72,0x92b59c,.3+.5*w+.2*Math.sin(w*40)),mx(0,h,0,.62,a))}
+  let t=stem(1,.05*Math.sin(R),.04);bloom(m,mx(...t,.32,R,.05),HUE[v%4])
+  t=stem(.8,-.17,.07);bloom(m,mx(...t,.55,-.5,-.15,.86),HUE[v%4]);t=stem(.86,.17,-.05);pod(m,mx(...t,0,0,-.08,1.12));t=stem(.66,.12,.14);pod(m,mx(...t,.1,0,-.1,.9))
+  t=stem(.6,-.1,-.12,1);m.add(surf(10,6,(u,w)=>{let a=-u*TAU,r=.032*Math.sin(Math.PI*w);return [Math.sin(a)*r,-w*.085,Math.cos(a)*r]},true),(x,y,z,u)=>tint(0x6f9168,0xa8c090,.5+.5*Math.cos(u*TAU*2)),mx(...t));return m.done()})
+
+ // ---------- ดาวเรือง: กลีบหยักซ้อนแน่นเป็นพุ่มกลม ----------
+ const marigold=(N=90,v=0)=>keep('mari'+N+v,()=>{let m=mold(),deep=v?0xf09a00:0xf4ae00,tip=v?0xffd400:0xffe81a
+  m.add(new T.SphereGeometry(.62,14,10),deep,mx(0,.12,0,0,0,0,[1,.78,1]))
+  for(let i=0;i<N;i++){let t=(i+.5)/N,ph=Math.acos(1-t*1.32),a=i*GA,L=mix(.42,.62,t),w=mix(.2,.36,Math.sqrt(t))*Math.sqrt(90/N),j=rnd()
+   let M=mx(Math.sin(a)*Math.sin(ph)*.5,Math.cos(ph)*.42+.1,Math.cos(a)*Math.sin(ph)*.5,ph+(j-.5)*.24,a,(j-.5)*.5)
+   m.add(surf(4,3,(u,q)=>{let s=u*2-1;return [s*w*(.45+.55*Math.sin(q*1.9)),q*L-.07*q*Math.abs(Math.sin(s*4.4)),.10*Math.sin(s*7+j*6)*q+.12*q*q*(t>.4?1:-.6)]}),(x,y,z,u,q)=>tint(deep,tip,.12+q*.95+(j-.5)*.24-.12*Math.abs(Math.sin(u*9))),M)}
+  m.add(new T.ConeGeometry(.3,.5,10,1,true),0x6f9a43,mx(0,-.42,0,Math.PI));return m.done()})
+ const petalSkin=()=>skin({roughness:.6,emissive:0xffb400,emissiveIntensity:.2})
+ const pinnate=(m,M,len,n,c1,c2)=>{m.add(blade(len,.008,.9,{nv:4,nu:1,fold:0}),c1,M);for(let i=1;i<=n;i++)for(let s of [-1,1]){let v=i/(n+.6),b=.9,y=len*Math.sin(b*v)/b,z=len*(1-Math.cos(b*v))/b,l=len*(.36-.2*Math.abs(v-.5));m.add(blade(l,l*.17,.35,{nv:3,nu:2,fold:.2}),(x,yy,zz,u,w)=>tint(c1,c2,w*.8+.2*u),M.clone().multiply(mx(0,y,z,b*v,0,-s*1.05)))}}
+ const marigoldLeaves=(n=24)=>keep('mleaf'+n,()=>{let m=mold();m.add(tube([[0,0,0],[.02,.3,.01],[0,.66,0]],.022,.014,6,5),0x6f9a43);for(let i=0;i<n;i++){let a=i*GA,h=.05+.5*(i/n);pinnate(m,mx(0,h,0,mix(1.1,.5,i/n),a,0,1),mix(.36,.26,i/n),6,0x2f6b2b,0x6da53e)}for(let [x,y,z] of [[.2,.55,.12],[-.19,.52,.14]])m.add(tube([[0,.24,0],[x*.7,y*.75,z*.7],[x,y,z]],.014,.01,5,5),0x6f9a43);return m.done()})
+ const HEADS=[[0,.76,0,.17],[.2,.62,.12,.145],[-.19,.6,.14,.14]]
+ const seedling=()=>keep('seedl',()=>{let m=mold();m.add(tube([[0,0,0],[.01,.2,.01],[0,.42,0]],.018,.012,6,5),0x86a94d);for(let i=0;i<7;i++)pinnate(m,mx(0,.12+i*.045,0,.8-i*.05,i*GA,0),.26-i*.012,5,0x3f8232,0x86bd4c);return m.done()})
+
+ // ---------- ผักเมืองหนาว ----------
+ const wrap=(m,n,{r0,r1,h,ruf,c,seg=10})=>{for(let i=0;i<n;i++){let t=i/(n-1),a=i*GA,R=mix(r1,r0,t),H=mix(h*.62,h,t);m.add(surf(seg,7,(u,v)=>{let s=u*2-1,q=a+s*mix(.75,1.15,t)*(.55+.45*v),open=mix(1,.35,t),r=R*(.18+Math.sin(v*1.75)*.86)*(1-.12*s*s*v)+(1-open)*-.06*v*v,y=H*v*mix(.95,1.12,t)-open*.16*v*v*v+Math.sin(s*13+i)*ruf*v*v;return [Math.sin(q)*(r+Math.sin(s*17+i*2)*ruf*.6*v),y,Math.cos(q)*(r+Math.cos(s*15+i)*ruf*.6*v)]}),(x,y,z,u,v)=>{let vein=Math.abs(u-.5)<.045*(1.3-v)||Math.abs(Math.sin((u-.5)*16-Math.sign(u-.5)*v*5))<.1?.5:0;return tint(c[0],c[1],clamp(t*.75+vein+(1-v)*.25))},mx(0,.01+t*.015,0))}}
+ const cabbage=()=>keep('cabb',()=>{let m=mold();wrap(m,15,{r0:.24,r1:.5,h:.42,ruf:.018,c:[0x4d8a4a,0xc3dd92]});m.add(new T.SphereGeometry(.26,16,12),(x,y)=>tint(0x8fbb66,0xd6eba9,y*2.4),mx(0,.24,0,0,0,0,[1,.92,1]));return m.done()})
+ const lettuce=()=>keep('lett',()=>{let m=mold();wrap(m,17,{r0:.16,r1:.46,h:.46,ruf:.05,c:[0x6fa92f,0xd5ea7a],seg:18});return m.done()})
+ const berry=()=>keep('berry',()=>{let m=mold();m.add(surf(16,12,(u,v)=>{let a=-u*TAU,r=.075*Math.pow(Math.sin(Math.PI*mix(.08,1,v)),.7)*(1.18-.5*v);return [Math.sin(a)*r,-v*.17,Math.cos(a)*r]},true),(x,y,z,u,v)=>Math.sin(u*TAU*9+Math.round(v*9)*2)*Math.sin(v*40)>.72?A.set(0xf6d774):tint(0xe32222,0xa80d17,v*.8));for(let i=0;i<7;i++)m.add(blade(.07,.018,1.4,{nv:3}),0x4f9a38,mx(0,0,0,1.15,i*TAU/7));return m.done()})
+ const strawberry=()=>keep('straw',()=>{let m=mold();for(let i=0;i<12;i++){let a=i*GA,r=.1+.17*Math.sqrt(i/12),h=.2+.14*(1-i/12),p=[Math.sin(a)*r*1.3,h,Math.cos(a)*r*1.3];m.add(tube([[0,0,0],[p[0]*.5,h*.7,p[2]*.5],p],.008,.006,5,4),0x7fa64c);for(let k of [-1,0,1])m.add(blade(.17,.072,.5,{lob:.16,nu:4,nv:8,fold:.22}),(x,y,z,u,v)=>Math.abs(u-.5)<.05?A.set(0x9cc765):tint(0x2c6e2b,0x5aa03d,v*.7+.25*Math.sin(v*30)),mx(...p,1.2,a+k*1.15))}
+  for(let i=0;i<5;i++){let a=i*1.26+.3,p=[Math.sin(a)*.37,.17,Math.cos(a)*.37];m.add(tube([[0,.05,0],[p[0]*.6,.26,p[2]*.6],p],.006,.005,5,5),0x9ab85c);let b=berry().clone();b.applyMatrix4(mx(...p,.25,a));let k=b.attributes.color,j=0;m.add(b,()=>A.setRGB(k.getX(j),k.getY(j),k.getZ(j++)))}return m.done()})
+ // ---------- ข้าว หญ้าแฝก ราก ต้นไม้ ----------
+ const rice=(dry=0)=>keep('rice'+dry,()=>{let m=mold();for(let i=0;i<13;i++){let a=i*GA,l=.75+.3*rnd();m.add(blade(l,.022,.55+rnd()*.9,{nv:5,nu:1,fold:0}),(x,y,z,u,v)=>dry?tint(0xa88b4c,0xd9c07a,v):tint(0x3e8a2c,0xa9d254,v),mx(Math.sin(a)*.05,0,Math.cos(a)*.05,.1+rnd()*.22,a))}return m.done()})
+ const vetiver=(n=80)=>keep('vet'+n,()=>{let m=mold();for(let i=0;i<n;i++){let a=i*GA,r=.1*Math.sqrt(i/n),l=.75+.38*rnd(),k=rnd();m.add(blade(l,.013,.35+k*1.25,{nv:7,nu:1,fold:0}),(x,y,z,u,v)=>tint(v<.12?0x8a7a4a:0x47802f,k>.86?0xcdb868:0x9cc652,v),mx(Math.sin(a)*r,0,Math.cos(a)*r,.05+r*2.2,a))}return m.done()})
+ const roots=(n=30)=>keep('root'+n,()=>{let m=mold();for(let i=0;i<n;i++){let a=i*GA,l=.6+.4*rnd(),s=.09+.12*rnd(),p=[[0,0,0]];for(let j=1;j<7;j++)p.push([Math.sin(a)*s*Math.sqrt(j/6)+(rnd()-.5)*.035,-l*j/6,Math.cos(a)*s*.5*Math.sqrt(j/6)]);m.add(tube(p,.0075,.0022,4,12),(x,y,z,u,v)=>tint(0xead2a0,0xc39a62,v));for(let j=0;j<4;j++){let q=p[2+j],e=[q[0]+(rnd()-.5)*.14,q[1]-.06-rnd()*.08,q[2]];m.add(tube([q,[mix(q[0],e[0],.6),mix(q[1],e[1],.35),q[2]],e],.0032,.0012,3,3),0xdcbf8b)}}return m.done()})
+ const tree=(v=0,n=520)=>keep('tree'+v+n,()=>{let m=mold(),bark=(x,y,z,u)=>tint(0x4a3524,0x86684a,.5+.5*Math.sin(u*40+y*30)),cl=[[0,.78,0,.25],[.2,.64,.06,.2],[-.21,.66,-.02,.2],[.05,.62,.2,.19],[-.04,.63,-.2,.19],[.1,.9,-.05,.15]]
+  m.add(tube([[0,0,0],[.02,.22,0],[-.01,.45,.01],[0,.75,0]],.045,.014,9,8),bark);cl.slice(1,5).forEach(c=>m.add(tube([[0,.32,0],[c[0]*.5,.5,c[2]*.5],[c[0],c[1],c[2]]],.02,.006,5,5),bark))
+  for(let i=0;i<n;i++){let c=cl[i%6],z=rnd()*2-1,a=rnd()*TAU,q=Math.sqrt(1-z*z),r=c[3]*(.72+.34*rnd()),d=new T.Vector3(q*Math.cos(a),z*.85,q*Math.sin(a)),k=.55*rnd()+.42*(d.y+.6),s=.05+.03*rnd();let g=blade(s*1.5,s*.5,.5,{nv:2,nu:2});let M=mx(c[0]+d.x*r,c[1]+d.y*r,c[2]+d.z*r,rnd()*2.2,rnd()*TAU,rnd()*2);g.applyMatrix4(M);let nn=g.attributes.normal;for(let j=0;j<nn.count;j++)nn.setXYZ(j,d.x,d.y,d.z);m.add(g,(x,y,zz,u,w)=>tint([0x245a24,0x2f5d2c,0x3c6b24][v%3],[0x7db24a,0x8bb558,0xa8c04e][v%3],k+w*.12))}
+  return m.done()})
+ const pine=()=>keep('pine',()=>{let m=mold();m.add(tube([[0,0,0],[.01,.5,0],[0,1,0]],.032,.006,7,6),(x,y,z,u)=>tint(0x4e3524,0x8a6242,.5+.5*Math.sin(u*30+y*50)));for(let l=0;l<11;l++){let h=.2+l*.073,R=.3*(1-l/11.6);for(let i=0;i<9;i++){let a=i*TAU/9+l*.7;for(let j=0;j<6;j++){let r=R*(.25+j*.15);for(let s of [-1,1])m.add(blade(.11,.026,.4,{nv:2,nu:1,fold:0}),(x,y,z,u,v)=>tint(0x173f2a,0x4f8a4e,.35*v+.5*r/R),mx(Math.sin(a)*r,h-r*.28,Math.cos(a)*r,1.45,a+s*.75))}}}return m.done()})
+ const palm=()=>keep('palm',()=>{let m=mold()
+  m.add(surf(18,40,(u,v)=>{let a=-u*TAU,d=.5+.5*Math.cos(u*TAU*6+Math.floor(v*20)*2.4),r=.058-.008*v+.016*d*(1-(v*20)%1);return [Math.sin(a)*r+Math.sin(v*2)*.012,v*.62,Math.cos(a)*r]},true),(x,y,z,u,v)=>tint(0x3f2b1c,0x94714c,.25+.75*((v*20)%1)*(.5+.5*Math.cos(u*TAU*6+Math.floor(v*20)*2.4))))
+  for(let i=0;i<20;i++){let t=i/20,a=i*GA,b=mix(1.9,.9,t),l=mix(.6,.5,t),M=mx(Math.sin(a)*.03,.6+t*.04,Math.cos(a)*.03,mix(.72,.1,t),a);m.add(blade(l,.011,b,{nv:9,nu:2}),0x9cad4c,M);for(let j=2;j<21;j++)for(let s of [-1,1]){let v=j/21.5,y=l*Math.sin(b*v)/b,z=l*(1-Math.cos(b*v))/b,L=.19*Math.sin(Math.PI*mix(.16,.95,v));m.add(blade(L,.008,.75,{nv:3,nu:1,fold:0}),(x,yy,zz,u,w)=>tint(0x2f6a2a,0x86b545,w*.7+t*.3),M.clone().multiply(mx(0,y,z,b*v+.12,0,-s*1.12)))}}return m.done()})
+ const fruitBunch=()=>keep('bunch',()=>{let m=mold();for(let i=0;i<110;i++){let t=(i+.5)/110,ph=Math.acos(1-2*t),a=i*GA,d=[Math.sin(a)*Math.sin(ph),Math.cos(ph)*1.15,Math.cos(a)*Math.sin(ph)];m.add(new T.SphereGeometry(.17,8,7),(x,y,z,u,v)=>tint(0xe0561b,0x4a0f12,sm(.55,.98,v)),mx(d[0]*.78,d[1]*.78,d[2]*.78,ph,a,0,[.8,1.2,.8]))}for(let i=0;i<46;i++){let a=i*GA,ph=Math.acos(1-2*(i+.5)/46);m.add(new T.ConeGeometry(.025,.5,4),0x6d5a22,mx(Math.sin(a)*Math.sin(ph)*.9,Math.cos(ph)*1.02,Math.cos(a)*Math.sin(ph)*.9,ph,a))}return m.done()})
+ // ---------- หินแม่น้ำ ----------
+ const rock=(v=0)=>keep('rock'+v,()=>{let s=v*7.3,f=(x,y,z)=>{let r=1+n3(x*1.1+s,y*1.2,z*1.1)*.36+n3(x*3+s,y*3,z*3)*.07;for(let [a,b,c,d] of [[.8,.5,.34,.86],[-.6,.72,.34,.84],[.1,-.9,.4,.8],[-.3,.2,.93,.88]]){let k=x*a+y*b+z*c;if(k*r>d)r=mix(r,d/k,.72)}return r},pos=(u,w)=>{let a=-u*TAU,p=w*Math.PI,x=Math.sin(a)*Math.sin(p),y=-Math.cos(p),z=Math.cos(a)*Math.sin(p),r=f(x,y,z);return [x*r,y*r*.8,z*r*.85]}
+  let g=surf(40,26,pos,true),m=mold();m.add(g,(x,y,z)=>{let k=.5+n3(x*4+s,y*5,z*4)*.8;tint([0x8d8980,0x9a8c7a,0x7d8688,0xa19684][v%4],[0xe0dace,0xe6d6bd,0xcdd5d3,0xf0e6d2][v%4],k);let moss=sm(.3,.62,y+n3(x*5,z*5,s)*.4)*(v%3===0?.75:.28);A.lerp(B.set(0x5d7d35),moss);return A.multiplyScalar(mix(.42,1,sm(-.62,-.1,y)))});return m.done()})
+ const rockTex=()=>tex(512,512,(g,w,h)=>{g.fillStyle='#e9e7e2';g.fillRect(0,0,w,h);for(let i=0;i<90;i++)blob(g,rnd()*w,rnd()*h,20+rnd()*60,rnd()<.5?'255,255,255':'110,104,96',.24);for(let i=0;i<5200;i++){let v=rnd()<.55?60:255;g.fillStyle='rgba('+v+','+v+','+(v-6)+','+rnd()*.34+')';g.beginPath();g.arc(rnd()*w,rnd()*h,.5+rnd()*1.7,0,7);g.fill()}for(let i=0;i<16;i++){let x=rnd()*w,y=rnd()*h;g.strokeStyle='rgba(50,44,38,.4)';g.lineWidth=.7+rnd()*1.3;g.beginPath();g.moveTo(x,y);for(let j=0;j<6;j++){x+=(rnd()-.4)*40;y+=(rnd()-.5)*30;g.lineTo(x,y)}g.stroke()}},true,4,2)
+ const soilTex=(rx=3,ry=1.5)=>tex(512,512,(g,w,h)=>{g.fillStyle='#d9c4ae';g.fillRect(0,0,w,h);for(let i=0;i<120;i++)blob(g,rnd()*w,rnd()*h,14+rnd()*40,rnd()<.5?'255,240,220':'96,62,38',.26);for(let i=0;i<4200;i++){let r=.8+rnd()*rnd()*7,x=rnd()*w,y=rnd()*h;g.fillStyle='rgba(50,28,14,'+(.12+rnd()*.3)+')';g.beginPath();g.ellipse(x+1,y+1.4,r*1.1,r*.85,0,0,7);g.fill();g.fillStyle='rgba('+(rnd()<.5?'255,238,214':'176,134,98')+','+(.2+rnd()*.5)+')';g.beginPath();g.ellipse(x,y,r,r*.75,rnd()*3,0,7);g.fill()}for(let i=0;i<160;i++){g.strokeStyle='rgba(230,205,150,.5)';g.lineWidth=.8;let x=rnd()*w,y=rnd()*h;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*26,y+(rnd()-.5)*16);g.stroke()}},true,rx,ry)
+ // แปลงดินยกร่อง ผิวขรุขระมีก้อนดิน
+ function bed(w,d,h,{nx=110,nz=22,col=[0x3e2514,0x8a5a35]}={}){let g=surf(nx,nz,(u,v)=>{let x=(u-.5)*w,z=(v-.5)*d,e=Math.min(1,Math.sin(v*Math.PI)*1.7)*Math.min(1,Math.sin(u*Math.PI)*14*d/w+.02),cl=n3(x*.35,z*.35,1)*.16+n3(x*.9,z*.9,4)*.1+(rnd()-.5)*.09;return [x,h*(Math.pow(e,.75)+cl*(e>.05?1:.3)),z]}),m=mold();m.add(g,(x,y,z)=>tint(col[0],col[1],clamp(y/h*.62+n3(x*.5,z*.5,2)*.35+.1)));return m.done()}
+
+ // ---------- ตะกร้าไม้ไผ่สาน ----------
+ function weave(bump){return tex(512,256,(g,w,h)=>{g.fillStyle=bump?'#000':'#4a2f12';g.fillRect(0,0,w,h);let n=16,k=w/n,r=8,q=h/r;for(let j=0;j<r;j++)for(let i=0;i<n;i++){let x=i*k,y=j*q,over=(i+j)%2;let bar=(X,Y,W,H,hor)=>{let e=hor?g.createLinearGradient(0,Y,0,Y+H):g.createLinearGradient(X,0,X+W,0),c=bump?['#555','#fff','#555']:[['#a9762f','#efcf87','#a2702c'],['#97662a','#dcb468','#8f5f26']][hor?0:1];c.forEach((v,t)=>e.addColorStop(t/2,v));g.fillStyle=e;g.fillRect(X,Y,W,H);if(!bump)for(let t=0;t<6;t++){g.strokeStyle='rgba(110,70,20,'+rnd()*.35+')';g.lineWidth=1;g.beginPath();if(hor){let a=Y+rnd()*H;g.moveTo(X,a);g.lineTo(X+W,a+rnd()*2-1)}else{let a=X+rnd()*W;g.moveTo(a,Y);g.lineTo(a,Y+H)}g.stroke()}let s=hor?g.createLinearGradient(X,0,X+W,0):g.createLinearGradient(0,Y,0,Y+H);s.addColorStop(0,'rgba(20,10,0,.65)');s.addColorStop(.2,'rgba(0,0,0,0)');s.addColorStop(.8,'rgba(0,0,0,0)');s.addColorStop(1,'rgba(20,10,0,.65)');g.fillStyle=s;g.fillRect(X,Y,W,H)};if(over){bar(x+3,y,k-6,q,false);}else{bar(x,y+3,k,q-6,true)}}},!bump,3,1)}
+ function basket(R=1,h=.8){let g=new T.Group(),map=weave(false),bm=weave(true),side=new T.Mesh(new T.LatheGeometry([[.72,0],[.8,.12],[.92,.45],[1,.8]].map(([r,y])=>new T.Vector2(r*R,y/.8*h)),56),new T.MeshStandardMaterial({map,bumpMap:bm,bumpScale:3,roughness:.68,side:T.DoubleSide}));g.add(side)
+  let cane=new T.MeshStandardMaterial({color:0xc9964a,roughness:.55}),dark=new T.MeshStandardMaterial({color:0x8a5a24,roughness:.6}),r=(q,y,w,m)=>{let o=new T.Mesh(new T.TorusGeometry(q*R,w*R,8,64),m);o.rotation.x=Math.PI/2;o.position.y=y*h;g.add(o)}
+  r(1.01,1,.05,cane);r(1.03,.92,.034,dark);r(.74,.02,.05,cane);for(let i=0;i<44;i++){let a=i*TAU/44,b=new T.Mesh(new T.TorusGeometry(.062*R,.014*R,5,8),dark);b.position.set(Math.sin(a)*1.01*R,.97*h,Math.cos(a)*1.01*R);b.rotation.y=a+Math.PI/2+.3;g.add(b)}
+  let fl=new T.Mesh(new T.CircleGeometry(.74*R,40),new T.MeshStandardMaterial({map,roughness:.8,side:T.DoubleSide}));fl.rotation.x=-Math.PI/2;fl.position.y=.06*h;g.add(fl)
+  for(let s of [-.045,.045]){let o=new T.Mesh(tube([[-1.0*R,h*.9,s*R],[-.93*R,h*1.65,s*R*1.6],[0,h*2.15,s*R*.4],[.93*R,h*1.65,-s*R*1.6],[1.0*R,h*.9,-s*R]],.035*R,.035*R,8,40),cane);g.add(o)}
+  g.traverse(o=>{o.castShadow=o.receiveShadow=true});return g}
+
+ // ---------- เครื่องจักร ----------
+ const std=o=>new T.MeshStandardMaterial(o)
+ const put=(p,g,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{let o=new T.Mesh(g,m);o.position.set(x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+ const rbox=(w,h,d,r=1.5)=>{let s=new T.Shape(),a=w/2-r,b=h/2-r,k=Math.min(r,a,b)*.9;s.moveTo(-a,-b-k);s.lineTo(a,-b-k);s.quadraticCurveTo(a+k,-b-k,a+k,-b);s.lineTo(a+k,b);s.quadraticCurveTo(a+k,b+k,a,b+k);s.lineTo(-a,b+k);s.quadraticCurveTo(-a-k,b+k,-a-k,b);s.lineTo(-a-k,-b);s.quadraticCurveTo(-a-k,-b-k,-a,-b-k);let e=r*.5,g=new T.ExtrudeGeometry(s,{depth:Math.max(.1,d-e*2),bevelEnabled:true,bevelSize:e*.4,bevelThickness:e,bevelSegments:3,curveSegments:5});g.translate(0,0,-(d-e*2)/2);return g}
+ const steelMap=()=>tex(256,256,(g,w,h)=>{g.fillStyle='#e6eaec';g.fillRect(0,0,w,h);for(let i=0;i<800;i++){let v=rnd()<.5?90:255;g.strokeStyle='rgba('+v+','+v+','+(v+6)+','+rnd()*.13+')';g.lineWidth=.6;let y=rnd()*h,x=rnd()*w;g.beginPath();g.moveTo(x,y);g.lineTo(x+40+rnd()*90,y);g.stroke()}})
+ function mats(){let sm=steelMap();return {steel:std({map:sm,color:0xd2dadd,metalness:.72,roughness:.3}),iron:std({color:0x3b454b,metalness:.6,roughness:.45}),red:std({color:0xb9231a,roughness:.3,metalness:.12}),green:std({color:0x1f6b4c,roughness:.42,metalness:.15}),blue:std({color:0x2b6b9b,roughness:.38,metalness:.25}),rubber:std({color:0x1d1d1f,roughness:.92}),yellow:std({color:0xe5a81f,roughness:.4}),dark:std({color:0x24292d,roughness:.5,metalness:.3}),glass:new T.MeshPhysicalMaterial({color:0xe8fbff,transparent:true,opacity:.24,roughness:.05,clearcoat:1,depthWrite:false}),wood:std({color:0x8f6136,roughness:.85})}}
+ // รถไถ หันหน้าไปทาง −x จุดกำเนิดอยู่ระดับเพลาล้อหน้า ยาวราว ๘๐
+ function tractor(M){let g=new T.Group(),wheels=[]
+  let wheel=(x,y,z,R,W)=>{let w=new T.Group();w.position.set(x,y,z);g.add(w);put(w,new T.TorusGeometry(R*.76,R*.25,12,36),M.rubber).scale.z=W/(R*.5);let n=R>16?20:16;for(let i=0;i<n;i++)for(let s of [-1,1]){let a=i*TAU/n+(s>0?.16:0),b=put(w,new T.BoxGeometry(R*.15,R*.13,W*.62),M.rubber,Math.cos(a)*R*1.0,Math.sin(a)*R*1.0,s*W*.24);b.rotation.set(0,0,a);b.rotateX(s*.5)}
+   put(w,new T.CylinderGeometry(R*.56,R*.56,W*.5,28),M.yellow,0,0,0,Math.PI/2);put(w,new T.CylinderGeometry(R*.4,R*.46,W*.72,24),M.yellow,0,0,0,Math.PI/2);put(w,new T.CylinderGeometry(R*.17,R*.17,W*1.0,16),M.iron,0,0,0,Math.PI/2);for(let i=0;i<6;i++){let a=i*TAU/6;put(w,new T.CylinderGeometry(R*.045,R*.045,W*.86,6),M.iron,Math.cos(a)*R*.3,Math.sin(a)*R*.3,0,Math.PI/2)}wheels.push([w,R]);return w}
+  for(let z of [-15,15])wheel(16,4,z,20,10);for(let z of [-13,13])wheel(-29,-4,z,12,7)
+  put(g,rbox(40,17,16,4),M.red,-20,19,0);put(g,rbox(38,4,17,1.6),M.red,-20,28.5,0);put(g,rbox(34,9,12,2),M.iron,-14,7,0);put(g,rbox(26,14,14,2),M.iron,12,10,0)
+  put(g,rbox(2,14,14,.8),M.dark,-40.6,18,0);for(let i=0;i<6;i++)put(g,new T.BoxGeometry(.7,.9,13),M.steel,-42,13+i*2.1,0);for(let z of [-5.6,5.6]){put(g,new T.CylinderGeometry(2.3,2.3,1.8,18),M.steel,-42,25.5,z,0,0,Math.PI/2);put(g,new T.SphereGeometry(1.9,14,10),std({color:0xfff4cf,emissive:0x6b5520,roughness:.2}),-42.8,25.5,z).scale.x=.4}
+  for(let z of [-8.4,8.4])for(let i=0;i<5;i++)put(g,new T.BoxGeometry(7,.9,.5),M.dark,-27,15+i*2.1,z);for(let z of [-8.6,8.6])put(g,rbox(27,2.2,.5,.4),M.yellow,-18,25,z)
+  put(g,new T.CylinderGeometry(1.5,1.5,21,14),M.iron,-28,40,4);put(g,new T.CylinderGeometry(2.5,2.5,8,14),M.iron,-28,37,4);put(g,new T.CylinderGeometry(1.2,1.6,4,12),M.iron,-29,51.5,4,0,0,.5)
+  put(g,rbox(34,2.5,30,1),M.iron,12,17,0);for(let z of [-15,15]){let s=new T.Shape();s.absarc(0,0,25.5,-.05,Math.PI*.92,false);s.absarc(0,0,23,Math.PI*.92,-.05,true);put(g,new T.ExtrudeGeometry(s,{depth:12,bevelEnabled:true,bevelSize:.4,bevelThickness:.4,bevelSegments:2,curveSegments:24}),M.red,16,4,z-6)}
+  put(g,rbox(13,4,15,1.6),M.dark,17,30,0);put(g,rbox(3.6,14,15,1.6),M.dark,24,37,0,0,0,-.14);put(g,new T.CylinderGeometry(1,1,15,10),M.iron,1,34,0,0,0,.5);put(g,new T.TorusGeometry(5.4,.8,8,28),M.dark,-2.6,40.5,0,0,Math.PI/2,0).rotation.set(Math.PI/2-.0,.5,0)
+  for(let z of [-13,13])for(let x of [5,27])put(g,new T.CylinderGeometry(.9,.9,42,8),M.dark,x,47,z);put(g,rbox(31,2.6,34,1.2),M.red,15,69,0);put(g,rbox(9,1.6,8,.6),M.iron,-1,8,17);put(g,new T.CylinderGeometry(3,3,1.2,16),M.steel,-10,31,0)
+  return {g,wheels}}
+ // ถังปฏิกรณ์สแตนเลส มีช่องกระจกเห็นน้ำมัน สูงราว ๑๓๐
+ function reactor(M){let g=new T.Group();put(g,new T.CylinderGeometry(33,33,72,48,1,false,.62,TAU-1.24),M.steel,0,58,0);put(g,new T.SphereGeometry(33,48,16,0,TAU,0,Math.PI/2),M.steel,0,94,0).scale.y=.42;put(g,new T.CylinderGeometry(33,7,22,48,1,true),M.steel,0,11,0)
+  for(let y of [24,92])put(g,new T.TorusGeometry(33.4,1.5,8,56),M.iron,0,y,0,Math.PI/2);for(let i=0;i<4;i++){let a=i*TAU/4+.78;put(g,new T.CylinderGeometry(2,2,40,12),M.iron,Math.sin(a)*29,6,Math.cos(a)*29);put(g,new T.CylinderGeometry(4.4,4.4,1.6,16),M.iron,Math.sin(a)*29,-14,Math.cos(a)*29)}
+  let back=put(g,new T.CylinderGeometry(30,30,68,32,1,true),std({color:0x59656a,roughness:.6,side:T.BackSide}),0,58,0);back.castShadow=false
+  let oil=new T.MeshPhysicalMaterial({color:0xe07a18,roughness:.16,clearcoat:.7,emissive:0x5a2602,emissiveIntensity:.5}),liquid=put(g,new T.CylinderGeometry(29,29,1,36),oil,0,24,0);let gl=put(g,new T.CylinderGeometry(33.2,33.2,68,32,1,true,-.62,1.24),M.glass,0,58,0);gl.castShadow=false
+  for(let a of [-.63,.63])put(g,new T.CylinderGeometry(1.3,1.3,72,8),M.iron,Math.sin(a)*33.3,58,Math.cos(a)*33.3);for(let i=0;i<14;i++){let y=26+i*5;put(g,new T.BoxGeometry(i%3?3:5.4,.6,.5),M.dark,Math.sin(.5)*33.6,y,Math.cos(.5)*33.6,0,.5)}
+  put(g,new T.CylinderGeometry(6,6,9,20),M.iron,0,110,0);put(g,new T.CylinderGeometry(8,8,2,20),M.iron,0,106,0);let motor=put(g,new T.CylinderGeometry(5,5,12,20),M.blue,-17,109,0);put(g,new T.TorusGeometry(4.5,1,8,24),M.red,20,-3,18);put(g,tube([[0,2,0],[0,-6,4],[10,-8,16],[26,-8,20]],2.4,2.4,10,16),M.steel)
+  let gauge=put(g,new T.CylinderGeometry(6,6,2,28),std({color:0xfbf8ee,roughness:.4}),17,104,18,Math.PI/2-.3);put(g,new T.TorusGeometry(6,1,8,28),M.iron,17,104.3,19,-.3);put(g,new T.BoxGeometry(.8,5,.4),M.red,17,106,20,-.3,0,.6)
+  let shaft=put(g,new T.CylinderGeometry(1.2,1.2,70,10),M.iron,0,58,0),pad=new T.Group();g.add(pad);pad.position.y=46;for(let a of [0,Math.PI/2])put(pad,new T.BoxGeometry(40,7,1),M.steel,0,0,0,.5,a)
+  return {g,oil,pad,level(k,c){liquid.scale.y=Math.max(.1,66*k);liquid.position.y=25+33*k;if(c!=null)oil.color.lerp(B.set(c),.08)}}}
+ // เครื่องหีบน้ำมัน กว้างราว ๑๐๐ สูง ๑๐๐ มีล้อหมุนสามล้อ
+ function press(M){let g=new T.Group(),gears=[];put(g,rbox(96,8,40,2),M.green,0,4,0);for(let x of [-38,38])for(let z of [-14,14])put(g,rbox(7,26,7,1.4),M.green,x,20,z);put(g,rbox(100,34,30,4),M.green,0,46,0)
+  let hop=put(g,new T.CylinderGeometry(33,12,26,4,1,true),new T.MeshStandardMaterial({map:M.steel.map,color:0xcbd4d8,metalness:.65,roughness:.35,side:T.DoubleSide}),0,78,0,0,Math.PI/4);hop.scale.set(1.25,1,.72);for(let i=0;i<10;i++)put(g,new T.CylinderGeometry(1,1,1.4,6),M.iron,-46+i*10.2,60,15.6,Math.PI/2)
+  for(let x of [-28,0,28]){let q=new T.Group();q.position.set(x,44,18);g.add(q);put(q,new T.TorusGeometry(10.5,1.7,10,32),M.red);for(let i=0;i<4;i++)put(q,new T.BoxGeometry(20,2,1.6),M.red,0,0,0,0,0,i*Math.PI/4);put(q,new T.CylinderGeometry(3,3,5,18),M.steel,0,0,1,Math.PI/2);put(q,new T.CylinderGeometry(1.4,1.7,8,12),M.dark,8.4,5,5,Math.PI/2);gears.push(q)}
+  put(g,tube([[50,40,0],[66,40,0],[72,30,0],[74,20,0]],3.6,3.6,12,14),M.steel);put(g,new T.CylinderGeometry(9,9,24,24),M.blue,-62,18,0,0,0,Math.PI/2);for(let i=0;i<6;i++)put(g,new T.TorusGeometry(9.2,.7,6,24),M.dark,-71+i*3.6,18,0,0,Math.PI/2);put(g,rbox(16,5,12,1),M.dark,-62,7,0);return {g,gears,hop}}
+ // ---------- เมฆแผ่นเรียบ ----------
+ const cloud=(seed=0,dark=0)=>tex(512,320,(g,w,h)=>{let p=[];for(let i=0;i<64;i++){let t=rnd()*2-1,q=Math.sqrt(Math.max(0,1-t*t));p.push([w/2+t*190,h*.66-rnd()*q*150,26+rnd()*46*(.5+.5*q)])}p.sort((a,b)=>a[1]-b[1]).reverse();let L=(a,b)=>a+(b-a)*(1-dark);for(let [x,y,r] of p){blob(g,x,y+r*.3,r*1.2,[L(98,178),L(108,192),L(122,210)].map(Math.round).join(),.34);blob(g,x-r*.18,y-r*.26,r,[L(182,255),L(190,255),L(202,253)].map(Math.round).join(),.55)}g.globalCompositeOperation='source-atop';let q=g.createLinearGradient(0,h*.4,0,h*.82);q.addColorStop(0,'rgba(90,104,124,0)');q.addColorStop(1,'rgba(70,84,106,'+(.32+dark*.4)+')');g.fillStyle=q;g.fillRect(0,0,w,h)})
+ return {surf,tube,blade,mold,mx,skin,tex,canvas,blob,n3,mix,clamp,sm,rnd,tint,GA,TAU,std,put,rbox,mats,poppy,marigold,petalSkin,marigoldLeaves,HEADS,seedling,cabbage,lettuce,strawberry,berry,rice,vetiver,roots,tree,pine,palm,fruitBunch,rock,rockTex,soilTex,bed,basket,tractor,reactor,press,cloud,pod}
+})()
+
+</script><script>/* real2.js */
+// ฉากสมจริงชุดที่สอง: ฝาย ไร่บนดอย ไบโอดีเซล หญ้าแฝก บ่อปลา และแปลงดาวเรือง
+// น้ำ ฟ้า และป่าไกลเป็นภาพเรียบเคลื่อนไหว ของที่ผู้เล่นลงมือทำเป็น 3 มิติ
+{
+const P3=Prop,{mix,clamp,rnd,tex,blob,TAU,GA,surf,tube,mold,mx,sm}=P3,X=x=>x-300,Y=y=>170-y
+const mesh3=(p,g,m,x=0,y=0,z=0,s=1)=>{let o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.setScalar(s);o.castShadow=o.receiveShadow=true;p.add(o);return o}
+const inst=(p,g,m,list)=>{let o=new T.InstancedMesh(g,m,list.length),d=new T.Object3D();list.forEach(([x,y,z,s,r=0,tilt=0],i)=>{d.position.set(x,y,z);d.scale.setScalar(s);d.rotation.set(tilt,r,0);d.updateMatrix();o.setMatrixAt(i,d.matrix)});o.castShadow=o.receiveShadow=true;o.frustumCulled=false;p.add(o);return o}
+const ease=(a,b,dt,k=4)=>still?b:a+(b-a)*(1-Math.exp(-dt*k)),pop=k=>k<=0?.001:k>=1?1:1+Math.sin(k*Math.PI*1.5)*(1-k)*.45-(1-k)*(1-k)*1
+const treeWall=(g,w,h,y0,rows)=>{rows.forEach(([dy,dr,r0,r1,ca,cb,n],L)=>{for(let i=0;i<n;i++){let x=rnd()*w,y=y0+dy-rnd()*dr,r=r0+rnd()*(r1-r0);for(let j=0;j<16;j++){let a=rnd()*TAU,q=Math.sqrt(rnd());blob(g,x+Math.cos(a)*q*r,y+Math.sin(a)*q*r*.8,r*(.22+rnd()*.3),j<8?ca:cb,.5)}for(let j=0;j<26;j++){let a=rnd()*TAU,q=Math.sqrt(rnd());g.fillStyle='rgba('+(j%3?cb:'214,226,150')+','+(.25+rnd()*.35)+')';g.beginPath();g.ellipse(x+Math.cos(a)*q*r,y-r*.1+Math.sin(a)*q*r*.75,2+rnd()*3.4,1+rnd()*1.6,rnd()*3,0,7);g.fill()}}})}
+const skyFill=(g,w,h,stops)=>{let q=g.createLinearGradient(0,0,0,h);stops.forEach(([a,c])=>q.addColorStop(a,c));g.fillStyle=q;g.fillRect(0,0,w,h)}
+const softClouds=(g,w,n,y0,y1)=>{for(let i=0;i<n;i++){let x=rnd()*w,y=y0+rnd()*(y1-y0);for(let j=0;j<30;j++){let a=(j/29-.5)*2;blob(g,x+a*150,y-rnd()*40*(1-a*a),20+rnd()*38*(1-a*a),'255,255,255',.15)}}}
+const grassStrokes=(g,x0,x1,y0,y1,n,l0,l1,h0=70,h1=112)=>{for(let i=0;i<n;i++){let y=mix(y0,y1,Math.sqrt(i/n)),x=mix(x0,x1,rnd()),l=mix(l0,l1,(y-y0)/(y1-y0||1))*(.6+rnd()*.8);g.strokeStyle='hsl('+(h0+rnd()*(h1-h0))+','+(34+rnd()*26)+'%,'+(20+rnd()*32)+'%)';g.lineWidth=.8+rnd()*1.7;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+(rnd()-.5)*l*.3,y-l*.6,x+(rnd()-.5)*l*.9,y-l);g.stroke()}}
+const picture=(s,map,order=0)=>Real.sheet(s,{map:{value:map}},'uniform sampler2D map;void main(){gl_FragColor=vec4(pow(texture2D(map,vec2(clamp(p.x/600.,0.,1.),1.-clamp(p.y/340.,0.,1.))).rgb,vec3(1./2.2)),1.);}',order)
+
+// ---------- ฝายชะลอน้ำ ----------
+Real.scenes.dam=c=>{
+ let s=c.s,bank=tex(1500,850,(g,w,h)=>{let k=2.5
+  g.fillStyle='#4a4a2a';g.fillRect(0,0,w,h);for(let i=0;i<420;i++)blob(g,rnd()*w,rnd()*h,30+rnd()*90,['86,104,48','60,78,36','104,84,50','70,58,34'][i%4],.34)
+  // พื้นป่า: ใบไม้แห้ง กรวด มอส
+  for(let i=0;i<5200;i++){let y=90+rnd()*(h-90),x=rnd()*w,z=.5+y/h,r=(2+rnd()*5)*z;g.save();g.translate(x,y);g.rotate(rnd()*6.3);g.fillStyle='rgba(20,14,6,.35)';g.beginPath();g.ellipse(1,1.5,r*1.3,r*.6,0,0,7);g.fill();g.fillStyle='hsl('+[34,26,44,30,84][i%5]+','+(26+rnd()*30)+'%,'+(24+rnd()*30)+'%)';g.beginPath();g.ellipse(0,0,r*1.2,r*.5,0,0,7);g.fill();g.restore()}
+  skyFill(g,w,0,[[0,'#cfe5e6'],[1,'#cfe5e6']]);let q=g.createLinearGradient(0,0,0,150);q.addColorStop(0,'#b9d6cf');q.addColorStop(1,'#6f9468');g.fillStyle=q;g.fillRect(0,0,w,130)
+  treeWall(g,w,h,150,[[-40,110,30,64,'104,142,112','142,176,130',46],[-6,80,34,70,'52,92,56','98,140,72',50]])
+  for(let i=0;i<26;i++){let x=rnd()*w,a=8+rnd()*12;if(Math.abs(x-w/2)<150)continue;let q=g.createLinearGradient(x-a,0,x+a,0);q.addColorStop(0,'#2e2318');q.addColorStop(.4,'#8a7050');q.addColorStop(1,'#2a1f14');g.fillStyle=q;g.beginPath();g.moveTo(x-a*.7,-5);g.lineTo(x+a*.7,-5);g.lineTo(x+a*1.3,150+rnd()*34);g.lineTo(x-a*1.3,150+rnd()*34);g.fill()}
+  for(let i=0;i<9;i++){g.save();g.globalCompositeOperation='lighter';g.translate(rnd()*w,-20);g.rotate(.35);let q=g.createLinearGradient(0,0,0,420);q.addColorStop(0,'rgba(255,246,196,.2)');q.addColorStop(1,'rgba(255,246,196,0)');g.fillStyle=q;g.fillRect(0,0,24+rnd()*46,460);g.restore()}
+  grassStrokes(g,0,w,160,h,1500,12,30,66,96)})
+ let U={t:{value:0},b:{value:0},r1:{value:0},silt:{value:0},bank:{value:bank}}
+ Real.sheet(s,U,`uniform float t,b,r1,silt;uniform sampler2D bank;
+ float cx(float y){return 300.+9.*sin(y*.018+.6)+4.*sin(y*.047);}
+ float hw(float y){float k=clamp(y/340.,0.,1.);return mix(30.,86.,pow(k,.62))+b*20.*exp(-pow((y-160.)/34.,2.));}
+ void main(){vec3 col=pow(texture2D(bank,vec2(clamp(p.x/600.,0.,1.),1.-clamp(p.y/340.,0.,1.))).rgb,vec3(1./2.2));
+  float top=56.,w=hw(p.y)+7.*(vn(p*.07)-.5)+4.*(vn(p*.21)-.5),d=abs(p.x-cx(p.y))-w;
+  float shore=smoothstep(16.,0.,d)*smoothstep(top-8.,top+6.,p.y);vec3 mud=mix(vec3(.33,.24,.15),vec3(.52,.42,.29),fbm(p*.12));float ce=cell(p*vec2(.13,.17));mud=mix(mud,mix(vec3(.42,.40,.36),vec3(.70,.67,.60),h1(floor(p*vec2(.13,.17))))*(1.2-ce),.55);col=mix(col,mud*(.72+.28*smoothstep(-2.,9.,d)),shore*.95);
+  if(d<0.&&p.y>top){float k=(p.y-top)/(340.-top),persp=mix(2.6,.85,k),up=smoothstep(188.,168.,p.y),calm=up*b,low=smoothstep(200.,214.,p.y);
+   vec2 q=vec2((p.x-cx(p.y))*persp,p.y*persp*.42);float sp=mix(1.,.24,calm);
+   float bed=cell(q*vec2(.075,.12)+vec2(0.,0.));vec3 stone=mix(vec3(.30,.27,.21),vec3(.62,.56,.44),h1(floor(q*vec2(.075,.12))))*(1.25-bed);
+   float turb=mix(.62,.30,b)*mix(1.,.55,low*b);vec3 clear=mix(vec3(.10,.33,.34),vec3(.22,.52,.50),k),muddy=vec3(.50,.36,.21);vec3 wat=mix(clear,muddy,turb);
+   float depth=clamp(-d/26.,0.,1.);col=mix(stone*mix(vec3(.72,.62,.46),vec3(.78,.86,.74),b),wat,.28+.5*depth);
+   float n=fbm(vec2(q.x*.075+.6*sin(q.y*.05),q.y*.10-t*1.25*sp)),n2=fbm(vec2(q.x*.19,q.y*.075-t*2.1*sp)+4.);
+   vec3 refl=mix(vec3(.16,.27,.15),vec3(.80,.90,.86),smoothstep(.38,.72,n));col=mix(col,refl,.30+.16*calm);
+   col+=smoothstep(.62,.80,n2)*vec3(.55,.60,.56)*mix(.75,.12,calm);
+   float ca=pow(1.-abs(cell(q*.09+vec2(t*.2,t*.12))-cell(q*.09-vec2(t*.15,3.))),10.);col+=ca*.20*mix(.4,1.,calm);
+   // เกล็ดน้ำแรงก่อนมีฝาย
+   float wild=(1.-b)*smoothstep(.55,.74,fbm(vec2(q.x*.12,q.y*.2-t*3.)))*smoothstep(80.,150.,p.y);col=mix(col,vec3(.93,.95,.92),wild*.62);
+   // น้ำลอดช่องหินเป็นฟองขาวใต้ฝาย
+   float fo=b*smoothstep(206.,216.,p.y)*smoothstep(262.,222.,p.y)*smoothstep(.40,.66,fbm(vec2(p.x*.16,p.y*.10-t*2.6)));col=mix(col,vec3(.96,.98,.97),fo*.85);
+   // สันดอนตะกอนที่ตกอยู่เหนือฝาย
+   vec2 sq=vec2((p.x-cx(p.y))/(w*.86),(p.y-148.)/33.);float sb=1.-dot(sq,sq)+(fbm(p*.07)-.5)*.9;sb=smoothstep(.02,.34,sb*silt);
+   vec3 sand=mix(vec3(.47,.31,.17),vec3(.77,.59,.38),fbm(p*.10+3.));sand*=.80+.34*vn(p*1.5);float rp=sin(p.y*.72+4.*vn(p*.05)+sin(p.x*.05)*2.);sand*=.92+.12*rp;sand=mix(sand,vec3(.55,.52,.47),step(.93,h1(floor(p*.55)))*.6);float wetE=smoothstep(.95,.35,sb);col=mix(col,mix(sand,sand*vec3(.56,.52,.46),wetE),sb*.96);
+   col=mix(col,vec3(.95,.97,.95),smoothstep(3.5,.5,-d)*.35*(.5+vn(vec2(p.y*.3-t*2.,2.))));
+  }else if(p.y<top+3.&&abs(p.x-cx(top))<26.&&p.y>10.){float f=smoothstep(26.,20.,abs(p.x-cx(top))+7.*(vn(vec2(p.x*.2,p.y*.05))-.4)-p.y*.05);float n=fbm(vec2(p.x*.30,p.y*.055-t*1.7));vec3 fall=mix(vec3(.45,.60,.58),vec3(.97,.99,.98),smoothstep(.32,.62,n));col=mix(col,fall,f*smoothstep(10.,24.,p.y)*.95);}
+  gl_FragColor=vec4(col,1.);}`,0)
+ let map=P3.rockTex(),stone=P3.skin({map,bumpMap:map,bumpScale:2.4,roughness:.68,side:T.FrontSide}),plant=P3.skin({roughness:.8})
+ let put=(x,y,r,v,sq=.78,z=0,ry=0)=>{let o=mesh3(s,P3.rock(v%6),stone,X(x),Y(y),z);o.scale.set(r,r*sq,r*.9);o.rotation.set(.35,ry||v*1.9,(v*.7%.5)-.25);return o}
+ // หินริมตลิ่ง
+ ;[[206,96,9],[216,82,7],[389,92,9],[398,112,11],[196,128,12],[413,146,12],[186,160,11],[184,232,16],[416,238,15],[196,262,11],[430,268,21],[170,288,25],[205,318,17],[404,316,16],[446,316,27],[140,322,22],[338,94,6],[262,88,5],[270,286,8],[338,262,7],[318,312,10],[248,250,6]].forEach(([x,y,r],i)=>put(x,y,r,i+1,.72,-4))
+ // เฟิร์นและกอหญ้าริมน้ำ
+ let fern=(()=>{let m=mold();for(let i=0;i<13;i++){let a=i*GA,l=.8+.35*rnd(),b=1.35,M=mx(0,0,0,.35+rnd()*.4,a);m.add(P3.blade(l,.008,b,{nv:7,nu:1,fold:0}),0x5b7a30,M);for(let j=2;j<17;j++)for(let k of [-1,1]){let v=j/17.5,y=l*Math.sin(b*v)/b,z=l*(1-Math.cos(b*v))/b;m.add(P3.blade(.2*Math.sin(Math.PI*mix(.2,1,v)),.022,.5,{nv:2,nu:2}),(x,yy,zz,u,w)=>P3.tint(0x2c6426,0x8fc24a,w*.6+v*.35),M.clone().multiply(mx(0,y,z,b*v,0,-k*1.3)))}}return m.done()})()
+ ;[[60,250,46],[118,214,34],[36,170,30],[548,220,42],[498,176,30],[566,306,54],[492,300,40],[90,318,50],[150,150,24],[452,130,22],[560,136,26],[24,320,46]].forEach(([x,y,r],i)=>{let o=mesh3(s,fern,plant,X(x),Y(y+8),8,r);o.rotation.set(.35,i*1.7,0)})
+ ;[[172,206,30],[428,206,28],[160,262,34],[460,262,34],[178,122,20],[420,100,18],[230,330,26],[388,332,28]].forEach(([x,y,r],i)=>{let o=mesh3(s,P3.vetiver(60),plant,X(x),Y(y+6),6,r);o.rotation.y=i})
+ // หินที่ผู้เล่นวาง: ฐานห้าก้อน ชั้นบนสี่ก้อน
+ let lay=[[232,196,25],[266,198,24],[300,199,26],[334,198,24],[366,196,25]].map(([x,y,r],i)=>put(x,y,r,[0,1,3,2,4][i],.8,12,i*1.3+.4)),up=[[250,172,22],[284,173,22],[318,173,23],[350,172,21]].map(([x,y,r],i)=>put(x,y,r,[3,5,1,0][i],.82,24,i*2.1+.2)),K=[...lay,...up].map(()=>0),base=[...lay,...up].map(o=>o.position.y)
+ // กิ่งไม้และใบไม้ที่ไหลมากับน้ำ
+ let bits=Array.from({length:quality?30:14},(_,i)=>{let o=mesh3(s,P3.blade(1,.32,.3,{nv:3}),new T.MeshStandardMaterial({color:[0x9a5c24,0xb98a34,0x6d7a30][i%3],side:T.DoubleSide,roughness:.8}),0,0,4,5+rnd()*4);o.userData={y:60+rnd()*280,o:(rnd()-.5)*1.4,r:rnd()*6};return o})
+ let splash=(()=>{let N=quality?90:40,pos=new Float32Array(N*3),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(pos,3));let m=new T.Points(g,new T.PointsMaterial({size:7,map:tex(32,32,q=>blob(q,16,16,16,'255,255,255',.9)),transparent:true,opacity:.75,depthWrite:false}));m.frustumCulled=false;s.add(m);let d=Array.from({length:N},()=>({l:0}));return (dt,on)=>{d.forEach((q,i)=>{if(q.l<=0&&rnd()<on*.2){q.l=.4+rnd()*.4;q.x=X(224+rnd()*152);q.y=Y(212);q.vx=(rnd()-.5)*26;q.vy=18+rnd()*34}if(q.l>0){q.l-=dt;q.vy-=120*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;pos.set([q.x,q.y,36],i*3)}else pos[i*3+1]=9999});g.attributes.position.needsUpdate=true}})()
+ let cxy=y=>300+9*Math.sin(y*.018+.6)+4*Math.sin(y*.047),hwy=y=>mix(30,86,Math.pow(clamp(y/340),.62))
+ return (st,dt,t)=>{let a=c.o.after,p=a?3:st.p||0,on=st.on||[],n=i=>i<5?(p>0||on.includes(i)):(p>1||p===1&&on.includes(i-5));let placed=0
+  K.forEach((k,i)=>{let q=n(i)?1:0;placed+=q;K[i]=a?1:q?Math.min(1,k+(still?1:dt*2.6)):0;let o=i<5?lay[i]:up[i-5];o.visible=K[i]>0;o.position.y=base[i]+(1-Math.min(1,K[i]*1.25))*70*(K[i]<.8?1:0)+Math.sin(K[i]*Math.PI)*3;if(K[i]!==k)c.shadow=true})
+  U.t.value=still?1:t;U.b.value=ease(U.b.value,placed/9,a?9:dt,1.4);U.silt.value=ease(U.silt.value,a||p>1?(p>2||on.length||a?1:.55):placed/9*.25,a?9:dt,1)
+  splash(dt,still?0:U.b.value);bits.forEach(o=>{let q=o.userData,b=U.b.value,near=q.y>120&&q.y<184;q.y+=dt*(near?mix(70,7,b):mix(70,46,b));if(q.y>344||near&&b>.8&&q.y>168&&rnd()<dt*.25)q.y=58;let k=q.y;o.position.set(X(cxy(k)+q.o*.6*hwy(k)),Y(k),4);o.rotation.set(1.2,0,q.r+Math.sin(t+q.r)*.7);o.scale.setScalar((3+k*.02)*1.2)})}
+}
+
+// ---------- ไร่บนดอย ----------
+Real.scenes.hill=c=>{
+ let s=c.s;picture(s,tex(1500,850,(g,w,h)=>{let k=2.5
+  skyFill(g,w,430,[[0,'#8fc3e2'],[.6,'#d8ebee'],[1,'#f4ecd8']]);softClouds(g,w,7,50,170)
+  // ทิวดอยซ้อนหมอก
+  let ridge=(y,a,f,ph,c0,c1,det)=>{let q=g.createLinearGradient(0,y-a,0,y+170);q.addColorStop(0,c0);q.addColorStop(1,c1);g.fillStyle=q;g.beginPath();g.moveTo(0,h);let hh=x=>y-a*(.55+.45*Math.sin(x*f+ph))-a*.4*Math.sin(x*f*2.3+ph*2)-a*.12*Math.sin(x*f*7+ph)-rnd()*3;for(let x=0;x<=w;x+=4)g.lineTo(x,hh(x));g.lineTo(w,h);g.fill();if(det)for(let i=0;i<det;i++){let x=rnd()*w,y1=hh(x)+rnd()*190,r=7+rnd()*13;for(let j=0;j<4;j++)blob(g,x+(rnd()-.5)*r,y1+(rnd()-.5)*r*.7,r*(.6+rnd()*.5),j%2?'92,136,80':'38,78,52',.42)}}
+  ridge(200,90,.0052,1,'#8fb0c4','#c9dbdc',0);ridge(262,80,.0066,3.1,'#5f8c8c','#a5c4b4',500);ridge(330,96,.0058,5,'#38694c','#6f9a60',1500)
+  for(let i=0;i<34;i++)blob(g,rnd()*w,250+rnd()*120,70+rnd()*120,'255,255,255',.1)
+  // ลาดไร่
+  let q=g.createLinearGradient(0,400,0,h);q.addColorStop(0,'#7fa04c');q.addColorStop(1,'#4f7430');g.fillStyle=q;g.beginPath();g.moveTo(0,410);for(let x=0;x<=w;x+=30)g.lineTo(x,404+Math.sin(x*.006)*14);g.lineTo(w,h);g.lineTo(0,h);g.fill();for(let i=0;i<150;i++)blob(g,rnd()*w,430+rnd()*420,30+rnd()*70,i%2?'150,170,80':'50,84,34',.24)
+  for(let i=0;i<9;i++){let y=412+i*5;g.strokeStyle='rgba(98,64,34,.45)';g.lineWidth=2;g.beginPath();for(let x=0;x<=w;x+=20)g.lineTo(x,y+Math.sin(x*.006)*12);g.stroke()}
+  grassStrokes(g,0,w,430,h+8,6200,8,30,66,104)}))
+ let soilMap=P3.soilTex(5,1.1),soil=P3.skin({map:soilMap,bumpMap:soilMap,bumpScale:3,roughness:1}),plant=P3.skin({roughness:.62}),field=new T.Group();s.add(field)
+ let beds=[[232,206],[232,254]].map(([x,y],i)=>{let o=mesh3(field,P3.bed(396,46,13,{nx:quality?170:90,nz:quality?30:18}),soil,X(x),Y(y),i*14-10);o.rotation.x=.62;return o})
+ // ร่องน้ำและเศษฟางระหว่างแปลง
+ let straw=new T.MeshStandardMaterial({color:0xcfae67,roughness:.9});for(let i=0;i<70;i++){let b=i%2,o=mesh3(field,new T.CylinderGeometry(.35,.35,6+rnd()*7,4),straw,X(44+rnd()*380),Y([199,247][b]+rnd()*16),b*14+6);o.rotation.set(rnd(),rnd()*3,1.2+rnd()*.7)}
+ // ป่าต้นน้ำที่ต้องรักษา
+ let leafy=P3.skin({roughness:.85});[[40,176,64,1],[92,172,50,0],[150,170,44,2],[205,170,54,1],[262,168,60,0],[318,168,56,2],[372,170,46,0],[430,172,56,1],[486,172,64,2],[548,176,72,0]].forEach(([x,y,r,v],i)=>{let o=i%3===2?mesh3(s,P3.pine(),leafy,X(x),Y(y),-50,r*1.1):mesh3(s,P3.tree(v,quality?520:260),leafy,X(x),Y(y),-50,r*1.05);o.rotation.y=i})
+ let sp=[[120,198],[230,198],[340,198],[120,244],[230,244],[340,244]],pp=sp.map(([x,y],i)=>{let g=new T.Group();g.position.set(X(x),Y(y+5),i>2?22:4);s.add(g);[[0,0,1],[-28,2,.86],[27,1,.9]].forEach(([d,z,k],j)=>{let o=mesh3(g,P3.poppy([0,1,3,2,0,1][i]+(j?j:0)&3),plant,d,-2,z*4,49*k);o.rotation.set(.16,j*2+i,0)});return g})
+ let kinds=[P3.cabbage(),P3.lettuce(),P3.strawberry()],vg=sp.map(([x,y],i)=>{let g=new T.Group();g.position.set(X(x),Y(y+7),i>2?24:6);s.add(g);for(let d of [-33,0,33]){let o=mesh3(g,kinds[i%3],plant,d,0,0,i%3===2?40:35);o.rotation.set(.42,d+i,0)}return g})
+ let hole=sp.map(([x,y],i)=>{let o=mesh3(s,new T.CircleGeometry(12,24),new T.MeshStandardMaterial({color:0x241208,roughness:1,transparent:true,opacity:.8}),X(x),Y(y+4),i>2?18:0);o.rotation.x=-.9;o.castShadow=false;return o})
+ // ตะกร้าไม้ไผ่
+ let bk=P3.basket(44,38);bk.position.set(X(523),Y(306),46);bk.rotation.x=.42;s.add(bk);let got=sp.map((_,i)=>{let a=i*1.05,o=mesh3(bk,kinds[i%3],plant,Math.sin(a)*(i<3?14:20),30+i*3.4,Math.cos(a)*12-2,i%3===2?34:29);o.rotation.set(.3,a,(i%2-.5)*.5);return o});let fb=[];for(let i=0;i<16;i++){let o=mesh3(bk,P3.berry(),plant,(rnd()-.5)*52,43+rnd()*4,12+rnd()*16,60);o.rotation.set(rnd(),rnd()*6,rnd()*2);fb.push(o)}
+ let K=sp.map(()=>[1,0,0]),fly=sp.map(()=>0)
+ return (st,dt,t)=>{let a=c.o.after,p=a?3:st.p||0,on=st.on||[]
+  sp.forEach((_,i)=>{let k=K[i],pull=p>0||on.includes(i),veg=a||p===2&&!on.includes(i)||p===1&&on.includes(i),har=a||p===2&&on.includes(i),old=k.join();k[0]=a?0:clamp(k[0]-(pull?dt*(still?99:2.2):0));k[1]=a?1:clamp(k[1]+(veg?1:-1)*dt*(still?99:veg?2.2:3.5));k[2]=a?1:clamp(k[2]+(har?dt*(still?99:2):0));if(old!==k.join())c.shadow=true
+   pp[i].visible=k[0]>0;pp[i].position.y=Y(sp[i][1]+5)+(1-k[0])*46;pp[i].rotation.z=(1-k[0])*.5+Math.sin(t*1.2+i)*.022;pp[i].scale.setScalar(Math.min(1,k[0]*2.2+.001));hole[i].visible=pull&&k[1]<.4;vg[i].visible=k[1]>0;vg[i].scale.setScalar(Math.max(.001,pop(k[1])));got[i].visible=k[2]>0;got[i].position.y=30+i*3.4+(1-k[2])*50})
+  fb.forEach((o,i)=>o.visible=K[2+(i%2)*3][2]>.9)}
+}
+
+// ---------- ไบโอดีเซลจากปาล์ม ----------
+Real.scenes.fuel=c=>{
+ let s=c.s;picture(s,tex(1500,850,(g,w,h)=>{
+  skyFill(g,w,620,[[0,'#7db9e0'],[.6,'#d0e8ec'],[1,'#f3ecd6']]);softClouds(g,w,8,50,220)
+  // สวนปาล์มไกล ๆ
+  for(let L=0;L<3;L++)for(let i=0;i<60;i++){let x=(i+rnd())*w/60,y=[470,520,574][L],k=[.5,.75,1.1][L],hh=(70+rnd()*34)*k;g.strokeStyle=['#8a9a7c','#6d6a4c','#54452c'][L];g.lineWidth=6*k;g.beginPath();g.moveTo(x,y);g.lineTo(x+(rnd()-.5)*6,y-hh);g.stroke();for(let j=0;j<16;j++){let a=-Math.PI/2+(j/15-.5)*4,l=(34+rnd()*20)*k,ex=x+Math.cos(a)*l,ey=y-hh+Math.sin(a)*l*.7+l*.3;g.strokeStyle=['rgba(118,156,112,.8)',j%2?'rgba(82,130,64,.9)':'rgba(120,160,82,.9)',j%2?'rgba(44,98,40,.95)':'rgba(98,148,58,.95)'][L];g.lineWidth=(4+rnd()*3)*k;g.beginPath();g.moveTo(x,y-hh);g.quadraticCurveTo(x+Math.cos(a)*l*.6,y-hh+Math.sin(a)*l*.8,ex,ey);g.stroke()}}
+  // ลานปูนและหญ้า
+  let q=g.createLinearGradient(0,590,0,h);q.addColorStop(0,'#8fae5c');q.addColorStop(1,'#567a34');g.fillStyle=q;g.fillRect(0,574,w,h);grassStrokes(g,0,w,590,650,1800,6,16);q=g.createLinearGradient(0,640,0,h);q.addColorStop(0,'#c3bba8');q.addColorStop(1,'#8f8674');g.fillStyle=q;g.beginPath();g.moveTo(420,640);g.lineTo(w,630);g.lineTo(w,h);g.lineTo(300,h);g.fill();for(let i=0;i<4200;i++){g.fillStyle='rgba('+(rnd()<.5?'60,54,44':'255,250,236')+','+rnd()*.2+')';let y=640+rnd()*210;g.fillRect(380+rnd()*1120,y,2+rnd()*3,1+rnd()*2)}for(let i=0;i<5;i++){g.strokeStyle='rgba(60,54,46,.4)';g.lineWidth=2;let x=420+i*260;g.beginPath();g.moveTo(x,640);g.lineTo(x+(x-w*.55)*.35,h);g.stroke()}
+  grassStrokes(g,0,430,640,h+8,2800,14,38)}))
+ let shade=new T.Mesh(new T.PlaneGeometry(900,300),new T.ShadowMaterial({opacity:.34}));shade.position.set(0,Y(268),0);shade.rotation.x=-1.05;shade.receiveShadow=true;s.add(shade)
+ let M=P3.mats(),plant=P3.skin({roughness:.7}),fruit=P3.skin({roughness:.34})
+ let pl=mesh3(s,P3.palm(),plant,X(84),Y(266),-20,196);pl.rotation.y=.6
+ let bn=[[66,158],[100,164],[84,186]].map(([x,y],i)=>{let o=mesh3(s,P3.fruitBunch(),fruit,X(x),Y(y),26,12.5);o.rotation.set(.3,i*2,i-1);return o})
+ let heap=[];for(let i=0;i<3;i++){let o=mesh3(s,P3.fruitBunch(),fruit,X(140+i*22),Y(272+i%2*9),30,13);o.rotation.set(1,i,.4);heap.push(o)}
+ let pr=P3.press(M);pr.g.position.set(X(278),Y(250),0);pr.g.rotation.x=.12;s.add(pr.g);let inh=[256,278,300].map((x,i)=>{let o=mesh3(s,P3.fruitBunch(),fruit,X(x),Y(162),-2,12);o.rotation.set(i,i*2,1);return o})
+ let rc=P3.reactor(M);rc.g.position.set(X(415),Y(258),0);rc.g.scale.setScalar(.88);rc.g.rotation.x=.07;s.add(rc.g)
+ let pipe=mesh3(s,tube([[X(350),Y(226),0],[X(362),Y(196),0],[X(378),Y(196),0],[X(392),Y(196),0]],3.6,3.6,12,20),M.steel)
+ // ขวดสารเมทานอลที่ฝาถัง
+ let flask=new T.Group();flask.position.set(X(415),Y(133),34);s.add(flask);P3.put(flask,new T.CylinderGeometry(2.6,10,17,28,1),M.glass,0,2,0);P3.put(flask,new T.CylinderGeometry(5.4,9.4,9,28),new T.MeshPhysicalMaterial({color:0x58b9e0,transparent:true,opacity:.8,roughness:.1}),0,-2,0);P3.put(flask,new T.CylinderGeometry(2.8,2.8,6,18),M.glass,0,13,0);P3.put(flask,new T.CylinderGeometry(3.1,2.5,4,14),new T.MeshStandardMaterial({color:0xb98a55,roughness:.9}),0,18,0)
+ let tr=P3.tractor(M);tr.g.position.set(X(532),Y(258),6);tr.g.scale.setScalar(.94);tr.g.rotation.set(.1,-.42,0,'YXZ');s.add(tr.g)
+ let can=new T.Group();can.position.set(X(480),Y(272),40);s.add(can);P3.put(can,P3.rbox(19,24,10,2),M.yellow,0,10,0);P3.put(can,new T.CylinderGeometry(2.4,2.4,4,14),M.dark,-6,24,0);P3.put(can,new T.TorusGeometry(4,1.1,8,18,Math.PI),M.yellow,3,22,0)
+ // ฟองในถังและควันท่อไอเสีย
+ let puffs=Array.from({length:16},()=>{let m=new T.Sprite(new T.SpriteMaterial({map:tex(64,64,g=>blob(g,32,32,30,'240,244,244',.8)),transparent:true,opacity:0,depthWrite:false}));s.add(m);return {m,l:0}}),lvl=0,run=0,G=[0,0,0],pz=0
+ return (st,dt,t)=>{let a=c.o.after,p=a?4:st.p||0,on=a?[0]:st.on||[],old=lvl+run
+  bn.forEach((o,i)=>o.visible=!a&&p===0&&!on.includes(i));inh.forEach((o,i)=>{o.visible=p===0?on.includes(i):p===1&&on.length<=i;o.position.y=Y(162)+Math.sin(t*3+i)*.4});heap.forEach(o=>o.visible=true)
+  for(let i=0;i<3;i++){let q=p>1||p===1&&on.includes(i);G[i]=ease(G[i],q?1:0,dt,1.5);pr.gears[i].rotation.z=-G[i]*7-(q&&p<3?t*1.4:0)}
+  let L=p>1?.92:p===1?.12+on.length*.25:.06;lvl=ease(lvl,L,a?9:dt,1.6);let ok=p>2||p===2&&on.length;rc.level(lvl,ok?0xffcf35:0xd86a12);rc.oil.emissive.set(ok?0x7a5200:0x5a2602);rc.pad.rotation.y=t*(ok?2.4:.5);flask.visible=!ok
+  let go=a||p===3&&on.length;run=ease(run,go?1:0,dt,2);tr.wheels.forEach(([w,R])=>w.rotation.z+=dt*run*2.6);tr.g.position.y=Y(258)+(still?0:Math.sin(t*34)*run*.35);can.visible=!go||a
+  pz-=dt;puffs.forEach(q=>{if(q.l<=0&&run>.3&&pz<0&&!still){pz=.16;q.l=1.4;q.m.position.set(X(507),Y(200),16);q.v=(rnd()-.5)*8}if(q.l>0){q.l-=dt;q.m.position.y+=dt*24;q.m.position.x+=dt*(q.v-6);let k=1.4-q.l;q.m.scale.setScalar(7+k*17);q.m.material.opacity=.34*(q.l/1.4)}else q.m.material.opacity=0})
+  c.shadow=!c.seen||p!==c.seen.p||on.length!==c.seen.n;c.seen={p,n:on.length}}
+}
+
+// ---------- หญ้าแฝกบนเนิน ----------
+Real.scenes.slope=c=>{
+ let s=c.s,L=x=>60+x*130/600,cut=tex(1500,850,(g,w,h)=>{let k=2.5
+  skyFill(g,w,h*.6,[[0,'#8fb4c9'],[.5,'#c4d8dc'],[1,'#e4e8dc']]);softClouds(g,w,9,40,190)
+  let far=(y,c1,c2,n)=>{for(let i=0;i<n;i++){let x=rnd()*w,yy=y+x*.15+rnd()*60,r=20+rnd()*36;for(let j=0;j<8;j++)blob(g,x+(rnd()-.5)*r*1.8,yy+(rnd()-.5)*r,r*(.5+rnd()*.5),j%2?c1:c2,.36)}};far(210,'150,180,170','130,164,150',90);far(270,'96,136,92','126,160,104',120)
+  // หน้าตัดดินเป็นชั้น
+  let ln=x=>L(x/k)*k;g.save();g.beginPath();g.moveTo(0,ln(0));g.lineTo(w,ln(w));g.lineTo(w,h);g.lineTo(0,h);g.clip();let bands=[[0,'#3b2414'],[34,'#54331b'],[90,'#7a4a26'],[210,'#9a6234'],[380,'#a9713e'],[620,'#8a6648']];for(let i=0;i<bands.length;i++){let [d,cc]=bands[i];g.fillStyle=cc;g.beginPath();g.moveTo(0,ln(0)+d);for(let x=0;x<=w;x+=14)g.lineTo(x,ln(x)+d+(d?Math.sin(x*.013+i*2)*9+Math.sin(x*.05+i)*5+rnd()*4:0));g.lineTo(w,h+400);g.lineTo(0,h+400);g.fill()}
+  for(let i=0;i<300;i++)blob(g,rnd()*w,rnd()*h,20+rnd()*60,i%2?'40,20,8':'214,160,104',.13)
+  for(let i=0;i<9000;i++){let x=rnd()*w,y=ln(x)+rnd()*(h-ln(x)),r=.7+rnd()*rnd()*5;g.fillStyle='rgba(24,12,4,.4)';g.beginPath();g.ellipse(x+1,y+1.4,r*1.1,r*.8,0,0,7);g.fill();g.fillStyle='rgba('+['196,150,104','120,76,42','228,196,150','86,54,30'][i%4]+',.6)';g.beginPath();g.ellipse(x,y,r,r*.7,rnd()*3,0,7);g.fill()}
+  for(let i=0;i<90;i++){let x=rnd()*w,y=ln(x)+150+rnd()*(h-ln(x)),r=8+rnd()*17;let q=g.createRadialGradient(x-r*.3,y-r*.4,1,x,y,r);q.addColorStop(0,'#c9bca6');q.addColorStop(1,'#5f5444');g.fillStyle='rgba(20,10,4,.5)';g.beginPath();g.ellipse(x+2,y+4,r*1.1,r*.8,.2,0,7);g.fill();g.fillStyle=q;g.beginPath();g.ellipse(x,y,r,r*.72,rnd(),0,7);g.fill()}
+  g.restore();for(let i=0;i<2600;i++){let x=rnd()*w,y=ln(x)+5+rnd()*8,l=8+rnd()*13;g.strokeStyle='hsl('+(48+rnd()*46)+','+(26+rnd()*24)+'%,'+(24+rnd()*30)+'%)';g.lineWidth=1+rnd()*1.4;if(Math.sin(x*.021)+Math.sin(x*.007)<-.3)continue;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+(rnd()-.5)*5,y-l*.6,x+(rnd()-.5)*13,y-l);g.stroke()}})
+ let U={t:{value:0},rain:{value:0},hold:{value:0},map:{value:cut}}
+ Real.sheet(s,U,`uniform sampler2D map;uniform float t,rain,hold;void main(){vec3 col=pow(texture2D(map,vec2(clamp(p.x/600.,0.,1.),1.-clamp(p.y/340.,0.,1.))).rgb,vec3(1./2.2));float L=60.+p.x*.21667,d=p.y-L;
+  if(d<0.)col=mix(col,col*vec3(.62,.68,.76),rain*.75);
+  if(d>0.)col*=mix(1.,.80,rain*smoothstep(130.,0.,d));
+  // น้ำโคลนไหลตามผิวดิน แรงก่อนมีหญ้า ช้าลงหลังแถวหญ้า
+  float flow=smoothstep(8.,2.,abs(d-1.))*(.25+.75*rain);float past=smoothstep(200.,380.,p.x)*hold;float n=fbm(vec2(p.x*.07-t*(2.6-1.9*past),p.y*.25));col=mix(col,mix(vec3(.45,.27,.13),vec3(.72,.56,.38),n),flow*smoothstep(.40,.62,n)*(1.-.75*past));
+  // น้ำซึมลงดินตามแนวราก
+  float soak=hold*rain*smoothstep(170.,215.,p.x)*smoothstep(410.,365.,p.x)*smoothstep(0.,16.,d)*smoothstep(150.,40.,d);col=mix(col,vec3(.24,.30,.36),soak*.32*smoothstep(.4,.7,fbm(vec2(p.x*.12,p.y*.05-t*.5))));
+  for(int k=0;k<3;k++){float kk=float(k),sc=5.+kk*3.,xx=p.x+p.y*.16,cx=floor(xx/sc),h=fract(sin(cx*12.9898+kk*78.2)*43758.5),yy=fract(p.y/(46.+kk*26.)-t*(2.5+h)+h*7.);col=mix(col,vec3(.88,.94,.98),rain*step(d,6.)*smoothstep(.4,.0,abs(fract(xx/sc)-.5)*1.3)*smoothstep(.66,.95,yy)*step(.35,h)*.5);}
+  gl_FragColor=vec4(col,1.);}`,0)
+ let plant=P3.skin({roughness:.75}),rt=P3.skin({roughness:.9}),sp=[210,250,290,330,370],dirt=new T.MeshStandardMaterial({color:0x2a1609,roughness:1}),clod=P3.skin({roughness:1})
+ let holes=sp.map(x=>{let o=mesh3(s,new T.SphereGeometry(12,20,12),dirt,X(x),Y(L(x)+3),0);o.scale.set(1,.62,.8);let r=[];for(let i=0;i<9;i++){let a=i*.7,q=mesh3(s,P3.rock(1+i%4),new T.MeshStandardMaterial({color:0x7a4a26,roughness:1}),X(x+Math.cos(a)*15),Y(L(x+Math.cos(a)*15)-1-rnd()*3),8,2.4+rnd()*2);r.push(q)}return [o,r]})
+ let gr=sp.map((x,i)=>{let g=new T.Group();g.position.set(X(x),Y(L(x)+3),10);s.add(g);let a=mesh3(g,P3.vetiver(quality?90:54),plant,0,0,0,56);a.rotation.y=i;let r=mesh3(g,P3.roots(quality?34:20),rt,0,-1,4,156);r.rotation.y=i*.6;r.castShadow=false;return {g,a,r}})
+ ;[[30,40],[92,26],[438,30],[500,36],[566,34]].forEach(([x,r],i)=>{let o=mesh3(s,P3.vetiver(40),plant,X(x),Y(L(x)+3),4,r*.7);o.rotation.y=i})
+ let tr=mesh3(s,P3.tree(1,quality?520:260),P3.skin({roughness:.85}),X(36),Y(70),-40,84)
+ let fall=Array.from({length:22},(_,i)=>{let o=mesh3(s,P3.rock(i%6),new T.MeshStandardMaterial({color:[0x7a4a26,0x5a3319,0x94613a][i%3],roughness:1}),0,0,14,2.6+rnd()*3.4);o.userData.x=rnd()*600;return o}),K=sp.map(()=>[0,0]),deep=0
+ return (st,dt,t)=>{let a=c.o.after,p=a?3:st.p||0,on=st.on||[],full=a||p===2;U.t.value=still?1:t;U.rain.value=ease(U.rain.value,full?1:0,a?9:dt,2);U.hold.value=ease(U.hold.value,full?1:0,a?9:dt,2);let ch=false
+  sp.forEach((x,i)=>{let h=p>0||on.includes(i),v=a||p>1||p===1&&on.includes(i);holes[i][0].visible=h&&!v;holes[i][1].forEach(o=>o.visible=h);let k=K[i],o=k[0];k[0]=a?1:clamp(k[0]+(v?dt*(still?99:2.4):-1));if(o!==k[0])ch=true;let G=gr[i];G.g.visible=k[0]>0;G.a.scale.setScalar(56*Math.max(.01,pop(k[0])));G.a.rotation.z=(full&&!still?Math.sin(t*3+i)*.05-.05:Math.sin(t*1.1+i)*.02)})
+  deep=ease(deep,a||p===2&&on.length?1:p===2?.35:.16,a?9:dt,1.4);gr.forEach(G=>G.r.scale.set(110+46*deep,156*Math.max(.05,deep),110))
+  fall.forEach((o,i)=>{let q=o.userData;let H=U.hold.value,stop=q.x>184&&q.x<206&&H>.6;q.x+=stop?0:dt*(34+i*2)*(full&&q.x>380?0:1);if(q.x>610)q.x=-10-rnd()*60;o.visible=!(H>.6&&q.x>380);o.position.set(X(q.x),Y(L(q.x)-2),14);if(!stop)o.rotation.z-=dt*4})
+  if(ch)c.shadow=true}
+}
+
+// ---------- ปลาคาร์ปในสระ: มองจากด้านบน ลำตัวโค้งตามการว่าย อ้าปากงับอาหาร ----------
+function koi(kind){
+ let g=new T.Group(),[bg,pt,pt2]=[['#f6f0e6','#e2501f','#e2501f'],['#f0a126','#f7c45a','#e88a14'],['#f7f2ea','#d8341c','#22252b'],['#e4602a','#f08a48','#c64412'],['#d9dde0','#8d9aa6','#3d4a58']][kind]
+ let map=tex(512,1024,(q,w,h)=>{q.translate(0,h);q.scale(1,-1);q.fillStyle=bg;q.fillRect(0,0,w,h) // u รอบตัว (กลางหลัง = .5) v หัวไปหาง
+  let back=q.createLinearGradient(0,0,w,0);back.addColorStop(.12,'rgba(255,250,240,.55)');back.addColorStop(.5,'rgba(120,60,20,.10)');back.addColorStop(.88,'rgba(255,250,240,.55)');q.fillStyle=back;q.fillRect(0,0,w,h)
+  let n=kind===1||kind===3?0:kind===4?10:7;for(let i=0;i<n;i++){let x=w*(.36+rnd()*.28),y=h*(.12+.78*(i+.5)/n);q.fillStyle=kind===2&&i%3===2?pt2:pt;q.beginPath();for(let j=0;j<=20;j++){let a=j/20*TAU,r=(38+rnd()*8)*(1+.32*Math.sin(a*3+i))*(1+.25*Math.sin(a*2+i*2));q.lineTo(x+Math.cos(a)*r*1.5,y+Math.sin(a)*r*1.25)}q.fill()}
+  // เกล็ดซ้อนเป็นตาข่าย
+  for(let y=h*.2,r=0;y<h*.94;y+=12,r++)for(let x=(r%2)*9;x<w;x+=18){q.strokeStyle='rgba(80,30,10,.34)';q.lineWidth=1.6;q.beginPath();q.arc(x,y,10,.15,Math.PI-.15);q.stroke();q.strokeStyle='rgba(255,255,255,.3)';q.lineWidth=1.3;q.beginPath();q.arc(x,y-1.6,9,.4,Math.PI-.4);q.stroke()}
+  // หัวเรียบ แผ่นเหงือก
+  let hd=q.createLinearGradient(0,0,0,h*.23);hd.addColorStop(0,bg);hd.addColorStop(.8,bg);hd.addColorStop(1,'rgba(255,255,255,0)');q.fillStyle=hd;q.fillRect(0,0,w,h*.23);if(kind===0||kind===2){q.fillStyle=pt;q.beginPath();q.ellipse(w*.5,h*.13,40,44,0,0,7);q.fill()}for(let s of [-1,1]){q.strokeStyle='rgba(90,40,20,.6)';q.lineWidth=4;q.beginPath();q.arc(w*(.5+s*.1),h*.165,52,s>0?-.5:2.1,s>0?1.05:3.64);q.stroke();q.fillStyle='rgba(60,30,20,.65)';q.beginPath();q.ellipse(w*(.5+s*.045),h*.06,4,6,0,0,7);q.fill()}})
+ let mat=new T.MeshPhysicalMaterial({map,roughness:.3,clearcoat:.55,clearcoatRoughness:.25}),fin=new T.MeshStandardMaterial({side:T.DoubleSide,transparent:true,depthWrite:false,roughness:.5,map:tex(128,256,(q,w,h)=>{let e=q.createLinearGradient(0,h,0,0);e.addColorStop(0,kind===4?'rgba(150,164,176,.95)':'rgba(244,150,84,.95)');e.addColorStop(1,'rgba(255,240,226,.45)');q.fillStyle=e;q.fillRect(0,0,w,h);for(let i=0;i<16;i++){q.strokeStyle='rgba(150,70,30,.4)';q.lineWidth=1.4;q.beginPath();q.moveTo(w/2+(i-8)*2,h);q.lineTo((i+.5)*w/16,0);q.stroke()}})})
+ // ลำตัวยาวตามแกน x หัวอยู่ +x
+ let W=v=>v<.5?Math.pow(Math.sin(Math.min(1,v/.36)*Math.PI/2),.62):Math.pow(Math.cos((v-.36)/.64*Math.PI/2*.985),.86),nu=22,nv=34,body=surf(nu,nv,(u,v)=>{let a=(.5-u)*TAU,r=.15*Math.max(.03,W(v))+.004;return [.5-v,Math.cos(a)*r*1.02,Math.sin(a)*r]},true),B=mesh3(g,body,mat)
+ let base=body.attributes.position.array.slice(),parts=[B]
+ let F=(geo,x,y,z,rx,ry,rz)=>{let o=mesh3(g,geo,fin,x,y,z);o.rotation.set(rx,ry,rz);o.castShadow=false;return o}
+ let fan=(l,w)=>surf(8,6,(u,v)=>{let s=u*2-1;return [s*w*v*(1.1-.2*v),0,l*v*(1-.22*s*s*v)]}),pec=[-1,1].map(k=>{let o=F(fan(.2,.09),.2,-.03,k*.1,0,k>0?.75-.0:Math.PI-.75,0);return o}),pel=[-1,1].map(k=>F(fan(.11,.05),-.08,-.07,k*.08,0,k>0?-.5:Math.PI+.5,0))
+ let dor=mesh3(g,surf(12,3,(u,v)=>[.12-u*.34,.12+v*.075*Math.pow(Math.sin(Math.PI*mix(.12,1,u)),.5),0]),fin);let tailG=surf(10,8,(u,v)=>{let s=u*2-1;return [-.46-v*(.2+.12*Math.abs(s)),.0+.012*Math.sin(s*9)*v,s*.115*(.22+v)]}),tail=mesh3(g,tailG,fin),tb=tailG.attributes.position.array.slice();dor.castShadow=tail.castShadow=false
+ // ตา ริมฝีปาก หนวด
+ let eye=new T.MeshPhysicalMaterial({color:0x120d0b,roughness:.08,clearcoat:1}),gold=new T.MeshStandardMaterial({color:0xe6b93c,roughness:.3});for(let k of [-1,1]){mesh3(g,new T.SphereGeometry(.017,14,10),gold,.385,.045,k*.095);mesh3(g,new T.SphereGeometry(.0125,14,10),eye,.389,.051,k*.102)}
+ let lip=new T.MeshPhysicalMaterial({color:kind===1?0xf4bc62:kind===3?0xf0946a:0xf4d3c0,roughness:.3,clearcoat:.5}),mouth=new T.Group();mouth.position.set(.487,.022,0);mouth.rotation.z=.62;g.add(mouth);let ring=mesh3(mouth,new T.TorusGeometry(.036,.0125,10,26),lip);ring.rotation.x=Math.PI/2;let gul=mesh3(mouth,new T.CircleGeometry(.034,24),new T.MeshStandardMaterial({color:0x3a0c0a,roughness:.6}),0,-.003,0);gul.rotation.x=-Math.PI/2;for(let k of [-1,1]){let w=mesh3(g,tube([[.47,.0,k*.04],[.5,-.01,k*.075],[.49,-.03,k*.1]],.0045,.0016,5,6),lip);w.castShadow=false}
+ return {g,mouth,pose(ph,amp,open,dt){let q=body.attributes.position,k=(x)=>Math.pow(clamp(.42-x),1.35)*amp;for(let i=0;i<q.count;i++){let x=base[i*3];q.setZ(i,base[i*3+2]+Math.sin(ph+x*6.2)*k(x))}q.needsUpdate=true;let e=tailG.attributes.position;for(let i=0;i<e.count;i++){let x=tb[i*3];e.setZ(i,tb[i*3+2]+Math.sin(ph+x*6.2)*k(x)*1.15)}e.needsUpdate=true;dor.position.z=Math.sin(ph-.3)*k(-.05);pec.forEach((o,i)=>o.rotation.z=(i?1:-1)*(.25+Math.sin(ph*.6)*.22));let s=.42+open*.95;mouth.scale.set(s,1,s*(1+open*.12));mouth.position.x=.482+open*.02}}
+}
+Real.scenes.pond=c=>{
+ let s=c.s,U={t:{value:0},rp:{value:Array.from({length:6},()=>new T.Vector3(0,0,-9))}}
+ Real.sheet(s,U,`uniform float t;void main(){vec2 q=p+3.*vec2(sin(p.y*.05+t),cos(p.x*.045-t*.8));float ce=cell(q*.045),id=h1(floor(q*.045));vec3 st=mix(vec3(.16,.22,.17),vec3(.42,.43,.33),id)*(1.2-ce*.9);st=mix(st,vec3(.13,.24,.15),smoothstep(.35,.7,fbm(q*.02))*.75);float dp=smoothstep(330.,60.,length((p-vec2(300.,170.))*vec2(.9,1.4)));vec3 w=mix(vec3(.12,.36,.30),vec3(.04,.22,.22),dp);vec3 col=mix(st,w,.52+.24*dp);
+  vec2 cq=q*.03+.9*vec2(fbm(q*.02+t*.08),fbm(q*.02-t*.07+3.));float ca=pow(1.-abs(cell(cq+vec2(t*.05,0.))-cell(cq*1.13+4.)),16.);col+=ca*vec3(.26,.34,.22)*.38*smoothstep(.3,.7,fbm(q*.015+t*.03));gl_FragColor=vec4(col,1.);}`,0)
+ let top=Real.sheet(s,U,`uniform float t;uniform vec3 rp[6];void main(){float hx=0.,hh=0.;vec2 q=p*.021;float a=fbm(q+vec2(t*.07,t*.05)),b=fbm(q*1.7-vec2(t*.06,-t*.08)+5.);float sh=a+b;for(int i=0;i<6;i++){float age=t-rp[i].z;if(age<0.||age>3.)continue;float d=length((p-rp[i].xy)),R=age*36.;float r=exp(-pow((d-R)/5.,2.))+.6*exp(-pow((d-R*.62)/4.,2.));hh+=r*(1.-age/3.);}
+  float sk=smoothstep(1.0,1.42,sh);vec3 col=mix(vec3(.20,.46,.42),vec3(.84,.94,.97),sk);float al=.07+sk*.17;al+=hh*.5;col=mix(col,vec3(.95,1.,1.),clamp(hh,0.,1.)*.8);float gl=smoothstep(.80,.9,vn(p*.16+vec2(t*.9,-t*.5))*vn(p*.09-vec2(t*.4,0.))*1.75);col+=gl*.7;al+=gl*.3*sk*sk;gl_FragColor=vec4(col,al);}`,12,true)
+ let group=new T.Group();s.add(group)
+ let fish=Array.from({length:7},(_,i)=>{let k=koi([0,1,2,3,0,4,2][i]),w=new T.Group(),tilt=new T.Group();s.add(w);w.add(tilt);tilt.add(k.g);k.g.rotation.x=Math.PI/2;let z=[108,98,116,92,100,110,94][i];k.g.scale.setScalar(z);return {k,w,tilt,ph:i*1.7,o:0,z}})
+ // ใบบัว ดอกบัว
+ let pad=tex(512,512,(g)=>{let q=g.createRadialGradient(256,256,8,256,256,250);q.addColorStop(0,'#b9d27a');q.addColorStop(.14,'#6fa548');q.addColorStop(.8,'#3f7d38');q.addColorStop(1,'#6d8a3a');g.fillStyle=q;g.fillRect(0,0,512,512);for(let i=0;i<900;i++){g.fillStyle='rgba('+(i%2?'20,60,24':'190,214,120')+',.12)';g.beginPath();g.arc(rnd()*512,rnd()*512,1+rnd()*7,0,7);g.fill()}for(let i=0;i<21;i++){let a=i*TAU/21+.12;g.strokeStyle='rgba(200,222,140,.75)';g.lineWidth=3;g.beginPath();g.moveTo(256,256);let x=256+Math.cos(a)*150,y=256+Math.sin(a)*150;g.lineTo(x,y);g.stroke();for(let k of [-.09,.09]){g.lineWidth=1.8;g.beginPath();g.moveTo(x,y);g.lineTo(256+Math.cos(a+k)*246,256+Math.sin(a+k)*246);g.stroke()}}})
+ let padG=surf(56,8,(u,v)=>{let a=.12+u*(TAU-.24),r=v*(1+.018*Math.sin(a*9));return [Math.sin(a)*r,.05*v*v*Math.sin(a*5)+.09*Math.pow(v,8),Math.cos(a)*r]});{let p=padG.attributes.position,u=padG.attributes.uv;for(let i=0;i<p.count;i++)u.setXY(i,.5+p.getX(i)*.485,.5+p.getZ(i)*.485)}
+ let pm=new T.MeshStandardMaterial({map:pad,side:T.DoubleSide,roughness:.42}),drop=new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.55,roughness:.02,clearcoat:1}),bl=P3.skin({roughness:.5})
+ let lotus=(()=>{let m=mold();for(let l=0;l<4;l++)for(let i=0;i<8;i++){let a=(i+l*.5)*TAU/8,R=.95-l*.13,open=1.25-l*.3;m.add(surf(6,9,(u,v)=>{let e=u*2-1,w=.25*Math.pow(Math.sin(Math.PI*mix(.12,1,v)),.75)*(1-l*.07),th=open*Math.sin(v*1.35),cup=.17*(1-e*e);let r=R*v*Math.sin(th)+cup*.12,y=R*v*Math.cos(th)-cup*.5*Math.sin(v*3);return [Math.sin(a)*r+Math.cos(a)*e*w,y,Math.cos(a)*r-Math.sin(a)*e*w]}),(x,y,z,u,v)=>P3.tint(0xfff3f0,l%2?0xe85f98:0xf078a8,Math.pow(v,1.7)+.1*Math.sin(u*40)*v))}m.add(new T.CylinderGeometry(.17,.1,.2,20),0xf0c63c,mx(0,.2,0));for(let i=0;i<54;i++){let a=i*GA;m.add(new T.CylinderGeometry(.008,.008,.2,4),0xffd34f,mx(Math.sin(a)*.21,.2,Math.cos(a)*.21,.35,a))}for(let i=0;i<13;i++){let a=i*GA,r=.036*Math.sqrt(i);m.add(new T.SphereGeometry(.02,6,5),0x8a9a34,mx(Math.sin(a)*r,.305,Math.cos(a)*r))}return m.done()})()
+ let leafs=[];[[58,58,44],[118,34,27],[24,118,24],[545,66,46],[486,34,26],[582,128,25],[526,292,48],[582,236,26],[458,320,25],[76,300,42],[24,248,24],[138,322,26]].forEach(([x,y,r],i)=>{let g=new T.Group();g.position.set(X(x),Y(y),14);g.rotation.set(Math.PI/2-.16,0,0);s.add(g);let q=mesh3(g,padG,pm,0,0,0,r);q.rotation.y=i*2.1;q.renderOrder=14;for(let j=0;j<4;j++){let d=mesh3(g,new T.SphereGeometry(1.4+rnd()*1.6,12,8),drop,(rnd()-.5)*r,1.6,(rnd()-.5)*r);d.scale.y=.6;d.castShadow=false;d.renderOrder=15}if(i%3===0){let f=mesh3(g,lotus,bl,r*.24,3,-r*.1,24);f.rotation.set(-.3,i,.1);f.renderOrder=16}leafs.push([g,i])})
+ // เม็ดอาหารลอยน้ำ
+ let pel=new T.InstancedMesh(new T.SphereGeometry(1,8,6),new T.MeshStandardMaterial({color:0xa86a2c,roughness:.8}),48),O=new T.Object3D();pel.frustumCulled=false;pel.renderOrder=13;pel.castShadow=true;s.add(pel);let ri=0,seenN=0,seen=0
+ let ripple=(x,y,t)=>{U.rp.value[ri=(ri+1)%6].set(x,y,t)}
+ return (st,dt,t)=>{U.t.value=still?1:t
+  if(st.food.length>seen){let f=st.food.at(-1);ripple(f[0],f[1],t)}seen=st.food.length
+  let k=0;st.food.forEach((f,j)=>{let left=Math.ceil(16*clamp(1-(f.gone||0)));for(let i=0;i<16&&k<48;i++,k++){let a=i*GA,r=3.4*Math.sqrt(i+.4),b=Math.min(1,(f.age=(f.age||0)+dt/16)*4);O.position.set(X(f[0]+Math.sin(a)*r),Y(f[1]+Math.cos(a)*r)+Math.sin(t*2+i)*.4+(1-b)*40,14+(1-b)*70);O.scale.setScalar(i<left?1.9:.001);O.updateMatrix();pel.setMatrixAt(k,O.matrix)}});for(;k<48;k++){O.scale.setScalar(.001);O.updateMatrix();pel.setMatrixAt(k,O.matrix)}pel.instanceMatrix.needsUpdate=true
+  fish.forEach((q,i)=>{let f=st.f[i],eat=f.eat>0,sp=f.sp||30;q.ph+=dt*(3+sp*.085);q.o=ease(q.o,eat?.5+.5*Math.sin(t*15+i):f.near?.75:0,dt,eat?26:7);let a=(q.a??=f.a),d=((f.a-a+540)%360)-180;q.a+=still?d:d*(1-Math.exp(-dt*5));q.k.pose(q.ph,.085+Math.min(.075,sp*.0007),still&&!eat?0:q.o);q.w.position.set(X(f.x),Y(f.y),-14+i*1.5+(eat||f.near?14:0));q.w.rotation.z=-q.a*Math.PI/180;q.tilt.rotation.y=ease(q.tilt.rotation.y,eat||f.near?-.42:0,dt,5);if(eat&&rnd()<dt*4)ripple(f.x+Math.cos(q.a*Math.PI/180)*q.z*.5,f.y+Math.sin(q.a*Math.PI/180)*q.z*.5,t)})
+  leafs.forEach(([g,i])=>{g.position.z=14+Math.sin(t*.8+i)*1;g.rotation.y=Math.sin(t*.5+i)*.05});if((c.tk=(c.tk||0)+1)%3===0)c.shadow=true}
+}
+
+// ---------- แปลงดาวเรือง ----------
+function flowerBed(s,mat,spots,N,gold=mat){ // [x,y,z,s] → พุ่มใบกับดอกแยกกัน ดอกจึงบานทีหลังได้
+ return spots.map(([x,y,z,k],i)=>{let g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(k);g.rotation.set(.2,i*1.9,0);s.add(g);let l=mesh3(g,P3.marigoldLeaves(quality?24:15),mat),h=P3.HEADS.map(([a,b,c,r],j)=>{let o=mesh3(g,P3.marigold(N,(i+j)%3===2?1:0),gold,a,b,c,r);o.rotation.set(.35,j*2,0);return o});return {g,l,h,k,b:0,r:P3.HEADS.map(q=>q[3])}})}
+Real.scenes.flower=c=>{
+ let s=c.s,U={t:{value:0},gold:{value:0},map:{value:tex(1500,850,(g,w,h)=>{
+  skyFill(g,w,470,[[0,'#6fb2de'],[.7,'#cfe7ec'],[1,'#f6edd2']]);softClouds(g,w,8,50,220);treeWall(g,w,h,440,[[-20,70,24,54,'120,156,120','152,180,136',60],[10,50,26,56,'62,106,58','112,152,78',70]])
+  let q=g.createLinearGradient(0,430,0,h);q.addColorStop(0,'#8fb055');q.addColorStop(1,'#567c32');g.fillStyle=q;g.fillRect(0,440,w,h);for(let i=0;i<130;i++)blob(g,rnd()*w,460+rnd()*390,30+rnd()*70,i%2?'164,186,90':'56,92,36',.24);grassStrokes(g,0,w,450,h+8,7000,7,32)})}}
+ Real.sheet(s,U,'uniform sampler2D map;uniform float t,gold;void main(){vec3 c=pow(texture2D(map,vec2(clamp(p.x/600.,0.,1.),1.-clamp(p.y/340.,0.,1.))).rgb,vec3(1./2.2));float r=length(p-vec2(520.,44.));c+=vec3(1.,.86,.5)*(exp(-r*.02)*.42+smoothstep(20.,16.,r)*.6);c=mix(c,c*vec3(1.12,1.03,.78)+vec3(.05,.035,0.),gold*.65);gl_FragColor=vec4(c,1.);}',0)
+ let map=P3.soilTex(6,1.6),soil=P3.skin({map,bumpMap:map,bumpScale:3,roughness:1}),b=mesh3(s,P3.bed(520,92,17,{nx:quality?200:110,nz:quality?40:22}),soil,0,Y(243),0);b.rotation.x=.6
+ let mat=P3.skin({roughness:.6}),gold=P3.petalSkin(),sp=[110,205,300,395,490],hole=sp.map(x=>{let g=new T.Group();g.position.set(X(x),Y(228),16);s.add(g);let o=mesh3(g,new T.SphereGeometry(17,24,14),new T.MeshStandardMaterial({color:0x1f1008,roughness:1}));o.scale.set(1.15,.42,.5);for(let i=0;i<16;i++){let a=i*TAU/16;mesh3(g,P3.rock(i%6),new T.MeshStandardMaterial({color:[0x6b4022,0x4c2b14,0x875632][i%3],roughness:1}),Math.cos(a)*21,Math.sin(a)*9-1,Math.sin(a)*-6+5,2.6+rnd()*2.8)}return g})
+ let seed=sp.map((x,i)=>{let g=new T.Group();g.position.set(X(x),Y(232),20);s.add(g);let o=mesh3(g,P3.seedling(),mat,0,0,0,78);o.rotation.y=i;return g}),main=flowerBed(s,mat,sp.map(x=>[X(x),Y(236),20,74]),quality?90:54,gold)
+ // แถวรอบ ๆ: ยังเป็นพุ่มเขียวตูม แล้วบานเหลืองทั้งแปลงเมื่องานสำเร็จ
+ let more=[];let nx=quality?13:9;for(let i=0;i<nx;i++)more.push([X(52+i*496/(nx-1)),Y(210+i%2*3),-26,50+i%3*5]);for(let i=0;i<nx;i++)more.push([X(46+i*508/(nx-1)),Y(262+i%2*6),40,58+i%3*5]);for(let i=0;i<nx-2;i++)more.push([X(40+i*520/(nx-3)),Y(290+i%2*6),62,66+i%3*5]);let rest=flowerBed(s,mat,more,quality?46:30,gold)
+ let drops=Array.from({length:60},()=>{let o=mesh3(s,new T.SphereGeometry(1.5,8,6),new T.MeshPhysicalMaterial({color:0xbfe8ff,transparent:true,opacity:.8,roughness:.05}),0,9999,40);o.castShadow=false;o.scale.y=1.6;return {o,l:0}})
+ let can=new T.Group();s.add(can);{let M=P3.mats();P3.put(can,new T.CylinderGeometry(15,16,26,32),M.green,0,0,0);P3.put(can,tube([[-14,-6,0],[-30,4,0],[-42,18,0]],3.4,2,12,14),M.green);let r=P3.put(can,new T.CylinderGeometry(7,2.6,5,20),M.yellow,-44,20,0,0,0,.9);P3.put(can,tube([[14,8,0],[30,10,0],[28,-8,0],[15,-10,0]],2,2,10,18),M.green);P3.put(can,new T.TorusGeometry(15,1.2,8,32),M.yellow,0,13,0,Math.PI/2);can.visible=false}
+ let spark=Array.from({length:quality?90:44},(_,i)=>{let o=new T.Sprite(new T.SpriteMaterial({map:tex(64,64,g=>{blob(g,32,32,30,'255,214,80',.7);blob(g,32,32,10,'255,255,240',1)}),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));o.visible=false;s.add(o);return {o,l:0}}),W=0,cw=0,cx=0,ln=0
+ return (st,dt,t)=>{let p=st.p||0,on=st.on||[],end=p===2&&on.length===5;U.t.value=t;U.gold.value=ease(U.gold.value,end?1:0,dt,1.5)
+  sp.forEach((x,i)=>{let h=p>0||on.includes(i),v=p===2||p===1&&on.includes(i),w=p===2&&on.includes(i);hole[i].visible=h&&!v;seed[i].visible=v&&main[i].b<.55;seed[i].scale.setScalar(pop(clamp((seed[i].k=v?(seed[i].k||0)+dt*(still?99:2.4):0))));let m=main[i];m.b=w?Math.min(1,m.b+(still?1:dt*.9)):0;m.g.visible=m.b>.3;m.l.scale.setScalar(sm(.3,.7,m.b)+.001);m.h.forEach((o,j)=>o.scale.setScalar(m.r[j]*Math.max(.001,pop(clamp((m.b-.5-j*.08)/.34)))));m.g.rotation.z=Math.sin(t*1.3+i)*.03})
+  if(end)W+=dt*(still?9:.85);rest.forEach((m,i)=>{let d=Math.abs(m.g.position.x)/300,k=clamp((W-.55-d*.75)*1.7);m.l.scale.setScalar(.62+.38*k);m.h.forEach((o,j)=>{o.scale.setScalar(m.r[j]*Math.max(.24,pop(k)));o.position.y=P3.HEADS[j][1]*(.62+.38*k)});m.g.rotation.z=Math.sin(t*1.2+i*.7)*.03;m.h.forEach(o=>o.material=k>.02?gold:bud)
+   if(k>.05&&k<.5&&!still)for(let q=0;q<1;q++){let f=spark.find(f=>f.l<=0);if(f){f.l=1.2;f.o.position.set(m.g.position.x+(rnd()-.5)*40,m.g.position.y+30,70);f.v=[(rnd()-.5)*40,40+rnd()*50]}}})
+  spark.forEach(f=>{if(f.l>0){f.l-=dt;f.o.visible=true;f.o.position.x+=f.v[0]*dt;f.o.position.y+=f.v[1]*dt;f.v[1]-=30*dt;f.o.scale.setScalar(5+9*Math.sin(clamp(f.l/1.2)*Math.PI));f.o.material.opacity=clamp(f.l*1.6)}else f.o.visible=false})
+  if(p===2&&on.length>ln&&!still){cw=1.1;cx=sp[on.at(-1)]}ln=p===2?on.length:0;cw-=dt;can.visible=cw>0;if(cw>0){can.position.set(X(cx)+48,Y(150),60);can.rotation.z=.5*Math.sin(clamp(1.1-cw,0,.3)/.3*Math.PI/2);let q=drops.find(q=>q.l<=0);if(q&&rnd()<.85){q.l=.5;q.o.position.set(X(cx)-2+(rnd()-.5)*12,Y(148),62);q.vy=-20}}drops.forEach(q=>{if(q.l>0){q.l-=dt;q.vy-=420*dt;q.o.position.y+=q.vy*dt}else q.o.position.y=9999})
+  c.shadow=!still||!c.once;c.once=true}
+}
+const bud=new T.MeshStandardMaterial({vertexColors:true,color:0x9ec46a,roughness:.7,side:T.DoubleSide})
+Object.assign(Real.WHY,{14:'dam',15:'hill',16:'fuel',17:'slope'})
+}
+
+</script><script>/* dio.js */
+// ฉากจำลองก่อนเข้าภารกิจทั้งเจ็ดโครงการ และแปลงดาวเรืองของตาปลูกในเมือง
+// วางบนฐานไม้ ๔.๔ × ๓.๕ เมตร หน้าโต๊ะอยู่ทาง +z
+const Dio=(()=>{
+ const P3=Prop,{mix,clamp,rnd,tex,blob,TAU,GA,surf,tube,mold,mx,sm,n3,tint}=P3,W=4.4,D=3.5,DEP=.32
+ const mesh3=(p,g,m,x=0,y=0,z=0,s=1,ry=0)=>{let o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.setScalar(s);o.rotation.y=ry;o.castShadow=o.receiveShadow=true;p.add(o);return o}
+ const many=(p,g,m,list)=>{let o=new T.InstancedMesh(g,m,list.length),d=new T.Object3D(),c=new T.Color();list.forEach(([x,y,z,s,t],i)=>{d.position.set(x,y,z);d.scale.setScalar(s);d.rotation.set(0,i*2.4,0);d.updateMatrix();o.setMatrixAt(i,d.matrix);o.setColorAt(i,c.setScalar(t??(.82+.36*rnd())))});o.castShadow=o.receiveShadow=true;o.computeBoundingSphere();p.add(o);return o}
+ const NOISE='float h1(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+vec2(1,1)),f.x),f.y);}float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<4;i++){s+=a*vn(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return s;}'
+ const time={value:0}
+ // น้ำไหลเรียบ: c1 น้ำตื้น c2 น้ำลึก flow ทิศการไหล
+ const water=(c1,c2,flow=[0,.3],al=.9,sky=1)=>new T.ShaderMaterial({transparent:true,side:T.DoubleSide,uniforms:{t:time,a:{value:new T.Color(c1).convertLinearToSRGB()},b:{value:new T.Color(c2).convertLinearToSRGB()},f:{value:new T.Vector2(...flow)},al:{value:al},sk:{value:sky}},vertexShader:'varying vec3 w;varying vec2 u;varying vec3 v;void main(){u=uv;w=position;vec4 q=modelViewMatrix*vec4(position,1.);v=normalize(-q.xyz);gl_Position=projectionMatrix*q;}',fragmentShader:'varying vec3 w,v;varying vec2 u;uniform float t,al,sk;uniform vec3 a,b;uniform vec2 f;'+NOISE+`void main(){vec2 q=w.xz*2.2-f*t*2.2;float n=fbm(q*1.6+.5*fbm(q*2.+t*.1)),m=fbm(q*3.7+9.-f*t);vec3 c=mix(b,a,smoothstep(.25,.75,n));float g=smoothstep(.52,.74,m)*sk;c=mix(c,vec3(.84,.94,.98),g*.6);c+=smoothstep(.74,.80,m)*.35*sk;c+=smoothstep(.42,.5,abs(u.x-.5))*.0;gl_FragColor=vec4(c,al);}`})
+ // ผืนดินจากสูตรความสูง พร้อมหน้าตัดดินด้านข้าง
+ function land(p,h,col,mat,n=quality?72:44){
+  let m=mold(),g=surf(n,Math.round(n*.8),(u,v)=>{let x=(u-.5)*W,z=(v-.5)*D;return [x,h(x,z),z]});m.add(g,(x,y,z)=>col(x,y,z))
+  let sk=mold(),edge=(f,k)=>sk.add(surf(k,9,(u,v)=>{let [x,z]=f(u),y=h(x,z);return [x,mix(y,-DEP,v),z]}),(x,y,z)=>{let top=h(clamp(x,-W/2,W/2),clamp(z,-D/2,D/2)),d=top-y+n3(x*3,z*3,y)*.05;return d<.035?tint(0x8fb84e,0x9a7a52,d*28):tint(d<.16?0x9a7450:d<.34?0xd0a070:0xf0c890,0xfff0d8,.25+.5*n3(x*9,y*14,z*9))})
+  edge(u=>[(.5-u)*-W,D/2],60);edge(u=>[(u-.5)*-W,-D/2],60);edge(u=>[W/2,(.5-u)*D],48);edge(u=>[-W/2,(u-.5)*D],48);mesh3(p,sk.done(),P3.skin({map:P3.soilTex(7,1),roughness:1}));return mesh3(p,m.done(),mat)}
+ const tray=(p,M)=>{mesh3(p,P3.rbox(W+.22,.16,D+.22,.05),M.wood,0,-DEP-.04,0);let g=new T.MeshStandardMaterial({color:0xd9a441,roughness:.35,metalness:.55});for(let z of [-1,1])mesh3(p,new T.BoxGeometry(W+.24,.03,.03),g,0,.02-DEP,z*(D/2+.11));for(let x of [-1,1])mesh3(p,new T.BoxGeometry(.03,.03,D+.24),g,x*(W/2+.11),.02-DEP,0)}
+ const tuft=()=>P3.vetiver(22)
+ function grass(p,m,n,ok,s=.12){let l=[];for(let i=0;i<n*4&&l.length<n;i++){let x=(rnd()-.5)*(W-.12),z=(rnd()-.5)*(D-.12),y=ok(x,z);if(y!=null&&y!==false)l.push([x,y-.01,z,s*(.6+rnd()*.7)])}return many(p,tuft(),m,l)}
+ const cloudTex={},cloud=(p,x,y,z,s,k=0,dark=0)=>{let o=new T.Mesh(new T.PlaneGeometry(1.6,1),new T.MeshBasicMaterial({map:P3.cloud(k,dark),transparent:true,depthWrite:false,fog:false}));o.position.set(x,y,z);o.scale.setScalar(s);p.add(o);return o}
+ function label(p,text,x,y,z,w=.9){let map=tex(640,176,(g,W2,h)=>{g.fillStyle='#123f3b';g.beginPath();g.roundRect(6,6,W2-12,h-12,34);g.fill();g.lineWidth=8;g.strokeStyle='#e8bd66';g.stroke();g.fillStyle='#fff3d3';g.textAlign='center';g.textBaseline='middle';let f=78;do g.font='bold '+f+'px "Noto Sans Thai",Sarabun,sans-serif';while(g.measureText(text).width>W2-70&&(f-=4)>20);g.fillText(text,W2/2,h/2+4)}),o=new T.Mesh(new T.PlaneGeometry(w,w*.275),new T.MeshBasicMaterial({map,transparent:true,fog:false,side:T.DoubleSide}));o.position.set(x,y,z);p.add(o);let q=new T.MeshStandardMaterial({color:0x7a5230,roughness:.8});for(let k of [-1,1])mesh3(p,new T.CylinderGeometry(.014,.016,y,8),q,x+k*w*.36,y/2-.02,z-.02);return o}
+ const rainPlane=(p,x,y,z,w,h)=>{let o=new T.Mesh(new T.PlaneGeometry(w,h),new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{t:time},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform float t;void main(){float a=0.;for(int k=0;k<3;k++){float f=float(k),n=26.+f*15.,x=(u.x+u.y*.04)*n,c=floor(x),h=fract(sin(c*12.98+f*78.2)*43758.5);a+=smoothstep(.36,0.,abs(fract(x)-.5))*smoothstep(.7,.95,fract(u.y*(2.+f)+t*(1.5+h)+h*7.))*step(.3,h);}float e=smoothstep(0.,.2,u.x)*smoothstep(1.,.8,u.x)*smoothstep(1.,.85,u.y);gl_FragColor=vec4(.88,.95,1.,a*.55*e);}'}));o.position.set(x,y,z);p.add(o);return o}
+ const bark=()=>new T.MeshStandardMaterial({color:0x7b5838,roughness:.9})
+ // กระท่อมมุงจาก
+ function hut(p,x,z,s,ry,y=0){let g=new T.Group();g.position.set(x,y,z);g.scale.setScalar(s);g.rotation.y=ry;p.add(g);let wd=new T.MeshStandardMaterial({color:0x9a7146,roughness:.85}),m=mold();for(let a of [-1,1])for(let b of [-1,1])mesh3(g,new T.CylinderGeometry(.03,.035,1,8),wd,a*.42,.5,b*.32);for(let i=0;i<9;i++)mesh3(g,new T.BoxGeometry(.09,.03,.76),wd,-.4+i*.1,.34,0)
+  for(let i=0;i<5;i++)mesh3(g,new T.BoxGeometry(.03,.5,.62),wd,-.44,.6,0);for(let k of [-1,1])for(let i=0;i<170;i++){let u=rnd(),v=Math.floor(rnd()*6)/6;m.add(P3.blade(.3,.024,.25,{nv:2,nu:1,fold:0}),()=>tint(0x7a5a2c,0xd6b36c,rnd()),mx((u-.5)*1.24,1.42-v*.46,k*v*.6,k*2.25,0,(rnd()-.5)*.24))}mesh3(g,m.done(),P3.skin({roughness:.95}));let r=mesh3(g,new T.CylinderGeometry(.045,.045,1.26,8),wd,0,1.43,0);r.rotation.z=Math.PI/2;return g}
+
+ // ---------- ฉากแต่ละโครงการ ----------
+ const S=[
+  // ฝนหลวง: ท้องนาเป็นแปลงมีคันนา ก่อนฝนแห้งแตกระแหง หลังฝนเขียวชุ่มน้ำ
+  (p,ph,fx)=>{let wet=ph>1,M=P3.mats(),sk=P3.skin({roughness:.95}),cells=[[-1.55,-1,1.1,1.2],[-.25,-1,1.3,1.2],[1.3,-1,1.5,1.2],[-1.35,.5,1.5,1.45],[.35,.5,1.5,1.45],[1.68,.5,.8,1.45]],inside=(x,z)=>cells.findIndex(([a,b,w,d])=>Math.abs(x-a)<w/2&&Math.abs(z-b)<d/2)
+   let h=(x,z)=>{let e=9;for(let [a,b,w,d] of cells)e=Math.min(e,Math.max(Math.abs(x-a)-w/2,Math.abs(z-b)-d/2));return .075*sm(-.03,.03,e)+n3(x*5,z*5,1)*.012}
+   let crack=(x,z)=>{let k=9;for(let i=-1;i<2;i++)for(let j=-1;j<2;j++){let a=Math.floor(x*6)+i,b=Math.floor(z*6)+j,s=Math.sin(a*127.1+b*311.7)*43758.5,r=Math.sin(a*269.5+b*183.3)*43758.5;let d=Math.hypot(a+s-Math.floor(s)-x*6,b+r-Math.floor(r)-z*6);k=Math.min(k,d)}return k}
+   land(p,h,(x,y,z)=>{let i=inside(x,z);return i<0?tint(0x6b8a3a,0x9db45a,.5+n3(x*7,z*7,2)):wet?tint(0x3d2a18,0x5e4327,.5+n3(x*6,z*6,3)):tint(0xd0a970,0x6d4622,sm(.5,.85,crack(x,z)))},sk,quality?130:64);tray(p,M)
+   if(wet)for(let [a,b,w,d] of cells){let o=mesh3(p,new T.PlaneGeometry(w,d).rotateX(-Math.PI/2),water(0x8fb9b4,0x3f6b58,[.05,.03],.72),a,.032,b);o.castShadow=false}
+   let l=[];cells.forEach(([a,b,w,d])=>{let q=quality?.135:.19;for(let x=-w/2+.09;x<w/2-.05;x+=q)for(let z=-d/2+.09;z<d/2-.05;z+=q*1.05){if(!wet&&rnd()<.5)continue;l.push([a+x+(rnd()-.5)*.03,.0,b+z+(rnd()-.5)*.03,wet?.17+rnd()*.05:.07+rnd()*.05])}});many(p,P3.rice(wet?0:1),P3.skin({roughness:.7}),l)
+   grass(p,P3.skin(),quality?150:60,(x,z)=>inside(x,z)<0?h(x,z):null,.07)
+   let tr=P3.skin({roughness:.85});mesh3(p,P3.tree(0,quality?520:260),tr,-1.98,.05,-1.55,.85,1);mesh3(p,P3.tree(1,quality?520:260),tr,1.95,.05,-1.52,.7,2);let pl=mesh3(p,P3.palm(),tr,1.92,.05,1.32,.95,1);hut(p,-1.9,1.3,.42,.5,.06)
+   let far=cloud(fx,1.35,1.72,-1.5,.85,2);let main=cloud(fx,.35,1.86,-.55,1.5,1,wet?.75:.12),c3=cloud(fx,-1.35,1.95,-1.3,.8,3);let rain=wet?rainPlane(fx,.35,.92,-.35,1.7,1.7):null
+   let G=target3(new T.Group(),'plane');fx.add(G);let q=Real.plane(G);G.scale.setScalar(.0118);G.rotation.set(.16,.5,.06,'YXZ');return t=>{let a=t*.24;G.position.set(ph>1?Math.sin(a)*1.15-.25:-.75+Math.sin(t*.7)*.05,1.42+Math.sin(t*1.1)*.03,.72+(ph>1?Math.cos(a)*.18:0));q.props.forEach(o=>o.rotation.x=t*24);main.position.x=.35+Math.sin(t*.2)*.06;c3.position.x=-1.35+Math.sin(t*.13)*.12}},
+  // กังหันน้ำชัยพัฒนา: สระดินขอบหญ้า บัว กก ปลา และทุ่นกังหันเหล็กตัวจริงย่อส่วน
+  (p,ph,fx)=>{let ok=ph>1,M=P3.mats(),R=(x,z)=>Math.hypot(x/1.86,(z-.12)/1.42)+n3(x*1.6,z*1.6,2)*.07,h=(x,z)=>{let r=R(x,z);return .11-.36*sm(1.04,.8,r)+.05*n3(x*3,z*3,1)*sm(.95,1.2,r)};land(p,h,(x,y,z)=>y<-.02?tint(0x4b3a22,0x7d6a45,.5+n3(x*8,z*8,1)):y<.07?tint(0x5d4527,0x8d7048,.5+n3(x*7,z*7,3)):tint(0x4a7a2c,0x8cb04c,.5+n3(x*4,z*4,2)),P3.skin({roughness:.95}));tray(p,M)
+   let w=mesh3(p,new T.CircleGeometry(1,64).rotateX(-Math.PI/2),ok?water(0x58b6b6,0x1f6a78,[.12,.05],.84):water(0x6f7a3c,0x3c4426,[.02,.02],.95,.45),0,-.03,.12);w.scale.set(2.02,1,1.56);w.castShadow=false
+   grass(p,P3.skin(),quality?360:130,(x,z)=>R(x,z)>1.02?h(x,z):null,.13);let reed=[];for(let i=0;i<34;i++){let a=i*GA,x=Math.cos(a)*1.82,z=.12+Math.sin(a)*1.4;if(z>.7&&Math.abs(x)<1.2)continue;reed.push([x,-.08,z,.42+rnd()*.24])}many(p,P3.vetiver(16),P3.skin(),reed)
+   let st=P3.rockTex(),rm=P3.skin({map:st,side:T.FrontSide});for(let i=0;i<22;i++){let a=i*TAU/22+rnd()*.2;let o=mesh3(p,P3.rock(i%6),rm,Math.cos(a)*1.86,.03,.12+Math.sin(a)*1.44,.06+rnd()*.09,i);o.scale.y*=.7}
+   let tr=P3.skin({roughness:.85});mesh3(p,P3.tree(0,quality?520:260),tr,-1.9,.1,-1.45,1.05,1);mesh3(p,P3.tree(2,quality?520:260),tr,1.85,.1,-1.4,1.2,3);mesh3(p,P3.palm(),tr,.95,.1,-1.52,1.15,1);mesh3(p,P3.tree(1,quality?520:260),tr,-.8,.1,-1.55,.7,1)
+   let g=new T.Group();g.scale.setScalar(.0082);g.position.set(0,.58,.1);fx.add(g);let q=Real.wheel({s:g});q.buckets.forEach((b,i)=>b.visible=ph!==0||i<2);target3(g,'oxygen')
+   // ฟองน้ำและปลา
+   let N=ok?150:0,B=N&&many(fx,new T.SphereGeometry(1,7,6),new T.MeshPhysicalMaterial({color:0xeafcff,transparent:true,opacity:.75,roughness:.1,clearcoat:1}),Array.from({length:N},()=>[0,0,0,.01])),O=new T.Object3D();if(B){B.castShadow=false;B.frustumCulled=false}
+   let fish=[0,2,1,0].map((k,i)=>{let o=new T.Mesh(new T.PlaneGeometry(.42,.21),new T.MeshBasicMaterial({map:Real.fishTex(k),transparent:true,side:T.DoubleSide,depthWrite:false}));fx.add(o);o.visible=ok||i<2;return o})
+   label(fx,ok?'น้ำใสขึ้นแล้ว':'น้ำเสีย ออกซิเจนน้อย',-1.45,.52,1.42,1.05)
+   return t=>{if(ok)q.spin.rotation.z=-t*1.1;g.position.y=.58+Math.sin(t*1.2)*.008;for(let i=0;i<N;i++){let a=(t*.75+i*.3819)%1,s=Math.sin(i*32.1),c=Math.cos(i*17.3);if(i<95){let v=.55+.4*Math.abs(c),x=.25+a*v*.9,y=1.15+a*.35-1.75*a*a;O.position.set(x*.9+s*.05,Math.max(-.02,y),.1+c*.26);O.scale.setScalar(.008+.007*Math.abs(s))}else{O.position.set(.45+s*.5+a*.2,-.02,.12+c*.42);O.scale.setScalar(.012+.018*Math.sin(a*Math.PI))}O.updateMatrix();B.setMatrixAt(i,O.matrix)}if(B)B.instanceMatrix.needsUpdate=true
+    fish.forEach((o,i)=>{let a=t*(.2+i*.04)+i*1.7,d=Math.cos(a);o.position.set(Math.sin(a)*1.15,ok?.0+Math.abs(Math.sin(t*.9+i*2))*.05:-.02,.95+i%2*.22);o.rotation.set(-.5,0,Math.sin(t*3+i)*.06);o.scale.x=d<0?-1:1})}},
+  // ฝายชะลอน้ำ
+  (p,ph,fx)=>{let ok=ph>1,M=P3.mats(),cx=z=>.16*Math.sin(z*1.4+.4),h=(x,z)=>{let d=Math.abs(x-cx(z)),b=(.34-.1*(z/D+.5))*-.55+.12*n3(x*2,z*2,1);let slope=mix(.42,.0,(z+D/2)/D);return slope+.2*sm(.42,1.3,d)+.07*n3(x*2.3,z*2.3,1)*sm(.5,1,d)-.13*sm(.62,.36,d)},wy=z=>mix(.42,0,(z+D/2)/D)-.055
+   land(p,h,(x,y,z)=>{let d=Math.abs(x-cx(z));return d<.5?tint(0x4e4130,0x958469,.5+n3(x*9,z*9,1)):d<.72?tint(0x4c3520,0x7b5f3a,.5+n3(x*8,z*8,2)):tint(0x3f6428,0x7f9c44,.45+n3(x*4,z*4,3))},P3.skin({roughness:.95}));tray(p,M)
+   let wat=(z0,z1,w,m,dy=0)=>{let o=mesh3(p,surf(10,40,(u,v)=>{let z=mix(z0,z1,v);return [cx(z)+(u-.5)*w,(typeof dy==='function'?dy(z):wy(z)+dy)+.008*Math.sin(z*22+u*7),z]}),m);o.castShadow=false;return o};if(ok){wat(-D/2,.18,1.16,water(0x86b8ab,0x3c7268,[0,.1],.86,.8),z=>Math.max(wy(z),.25));wat(.3,D/2,.92,water(0x9ccfc6,0x3f8079,[0,.55],.86))}else wat(-D/2,D/2,.94,water(0xc4a77a,0x7a5a36,[0,1.1],.9))
+   let map=P3.rockTex(),rm=P3.skin({map,bumpMap:map,bumpScale:.02,roughness:.7,side:T.FrontSide}),put=(x,y,z,s,v)=>{let o=mesh3(p,P3.rock(v%6),rm,x,y,z,s,v*1.7);o.rotation.x=v%3*.3;return o};for(let i=0;i<34;i++){let z=(i/34-.5)*D,k=i%2?1:-1;put(cx(z)+k*(.5+rnd()*.14),h(cx(z)+k*.56,z)+.02,z,.07+rnd()*.1,i)}
+   if(ph){for(let r=0;r<3;r++)for(let i=0;i<9-r;i++){let x=cx(.24)+(i-(8-r)/2)*.142;put(x,.0+r*.105,.24+(i%2)*.05-r*.02,.108-r*.006,i+r*3)}}else for(let i=0;i<9;i++)put(1.22+i%4*.2,h(1.3,1)+.07+Math.floor(i/4)*.12,.92+i%3*.16,.12,i)
+   if(ok){let sd=mesh3(p,surf(20,14,(u,v)=>{let x=(u-.5)*.82,z=-.42+v*.56,e=Math.sin(u*Math.PI)*Math.sin(v*Math.PI);return [cx(z)+x,.19+.12*Math.pow(e,.6)+.012*n3(x*12,z*12,1),z]}),new T.MeshStandardMaterial({color:0xb08552,roughness:1,map:P3.soilTex(2,1.4)}));label(fx,'ตะกอนดิน',1.15,.72,-.2,.72)}
+   let tr=P3.skin({roughness:.85}),spots=[[-1.8,-1.3,1.25,0],[-1.15,-1.5,1.05,3],[-1.95,-.3,1,1],[1.85,-1.35,1.35,0],[1.2,-1.55,1.1,3],[1.95,-.35,1.05,2],[-1.85,.75,.8,3],[-1.35,.1,.62,0]];spots.forEach(([x,z,s,k],i)=>mesh3(p,k===3?P3.pine():P3.tree(k,quality?420:220),tr,x,h(x,z)-.02,z,s,i));grass(p,P3.skin(),quality?420:150,(x,z)=>Math.abs(x-cx(z))>.66?h(x,z):null,.14)
+   return ()=>{}},
+  // โครงการหลวง: นาขั้นบันได ก่อนเป็นไร่ฝิ่น หลังเป็นผักและสตรอว์เบอร์รี
+  (p,ph,fx)=>{let ok=ph>1,M=P3.mats(),step=z=>{let k=(z+.95)/.72,f=Math.floor(k),q=k-f;return clamp(f,-1,3)+sm(.9,1,q)*(f<3&&f>=-1?1:0)},h=(x,z)=>{let t=clamp((D/2-z)/D);let lv=[0,.17,.34,.52,.86],zs=[1.02,.3,-.42,-1.12],n=zs.filter(a=>z<a+.03*Math.sin(x*3)).length,z0=zs[n-1],y=lv[n];if(n){let e=(z0-z)/.07;if(e<1)y=mix(lv[n-1],y,sm(0,1,e))}return y+.018*n3(x*3,z*3,1)+(n===4?.18*n3(x*1.4,2,1)+.1:0)}
+   let bedAt=(x,z)=>[.66,-.06,-.78].some(b=>Math.abs(z-b)<.24)&&Math.abs(x-.1)<1.75;land(p,h,(x,y,z)=>bedAt(x,z)?tint(0x3e2514,0x5a3820,.5+n3(x*9,z*9,1)):z>1.05||y>.7?tint(0x4a7a2e,0x86a848,.5+n3(x*4,z*4,2)):tint(0x6d6a34,0x8b6a3c,.5+n3(x*8,z*8,3)),P3.skin({roughness:.95}),quality?110:60);tray(p,M)
+   let map=P3.soilTex(3,.6),soil=P3.skin({map,bumpMap:map,bumpScale:.02,roughness:1}),plant=P3.skin({roughness:.6}),kinds=[P3.cabbage(),P3.strawberry(),P3.lettuce()];[.66,-.06,-.78].forEach((z,r)=>{let y=h(.1,z)+.005,b=mesh3(p,P3.bed(3.5,.46,.09,{nx:quality?120:70,nz:14}),soil,.1,y,z)
+    if(ph<=0){for(let v=0;v<4;v++)many(p,P3.poppy(v),plant,Array.from({length:quality?9:5},(_,i)=>[-1.5+(i*4+v+rnd()*.5)*3.3/(quality?36:20),y+.06,z+(rnd()-.5)*.26,.4+rnd()*.12,1]))}else many(p,kinds[r],plant,Array.from({length:quality?22:14},(_,i)=>[-1.5+Math.floor(i/2)*3.25/(quality?10.5:6.5),y+.07,z+(i%2-.5)*.22,.27,1]))})
+   let tr=P3.skin({roughness:.85});[[-1.9,-1.45,1,3],[-1.3,-1.5,.85,3],[-.6,-1.55,.95,0],[.1,-1.5,.8,3],[.8,-1.55,.95,1],[1.4,-1.48,.95,3],[1.95,-1.5,1.05,0]].forEach(([x,z,s,k],i)=>mesh3(p,k===3?P3.pine():P3.tree(k,quality?420:220),tr,x,h(x,z)-.04,z,s*.86,i));grass(p,P3.skin(),quality?330:120,(x,z)=>bedAt(x,z)?null:h(x,z),.1)
+   let b=P3.basket(.27,.24);b.position.set(1.72,h(1.72,1.38),1.4);p.add(b);if(ok)for(let i=0;i<7;i++){let a=i*GA;mesh3(b,kinds[i%3===1?0:i%3],plant,Math.sin(a)*.11,.16+i*.012,Math.cos(a)*.11,.22,i)}
+   let mist=[cloud(fx,-1.1,1.25,-1.35,.8,4),cloud(fx,1.3,1.35,-1.5,.7,5)];mist.forEach(o=>o.material.opacity=.6);label(fx,ok?'ผักเมืองหนาว':ph<=0?'ไร่ฝิ่นเดิม':'แปลงใหม่',-1.62,.46,1.45,.86);return t=>mist.forEach((o,i)=>o.position.x+=Math.sin(t*.2+i)*.0004)},
+  // ไบโอดีเซล: ต้นปาล์ม เครื่องหีบ ถังปฏิกรณ์ รถไถ
+  (p,ph,fx)=>{let ok=ph>1,M=P3.mats(),pad=(x,z)=>x>-.95&&z>-1.05&&z<1.1,h=(x,z)=>pad(x,z)?.03:.03+.03*n3(x*3,z*3,1);land(p,h,(x,y,z)=>pad(x,z)?tint(0xa8a090,0xcfc7b4,.55+n3(x*11,z*11,1)*.7-((Math.abs((x+.95)%.79)<.02||Math.abs((z+1.05)%.72)<.02)?.8:0)):tint(0x4b7a2c,0x8db04e,.5+n3(x*4,z*4,2)),P3.skin({roughness:.95}),quality?120:60);tray(p,M)
+   let lf=P3.skin({roughness:.75}),fr=P3.skin({roughness:.34}),trees=[[-1.62,-.45,1.75],[-1.75,-1.45,1.5],[-.55,-1.5,1.6],[.55,-1.52,1.45],[1.65,-1.5,1.6]];trees.forEach(([x,z,s],i)=>{mesh3(p,P3.palm(),lf,x,.02,z,s,i*1.3);for(let k=0;k<(i?2:3);k++){let a=.2+k*1.5;mesh3(p,P3.fruitBunch(),fr,x+Math.sin(a)*.13*s,s*.57,z+Math.cos(a)*.13*s,.085,k)}})
+   for(let i=0;i<7;i++){let o=mesh3(p,P3.fruitBunch(),fr,-1.5+i%4*.23,.12+Math.floor(i/4)*.17,.98+i%3*.12-Math.floor(i/4)*.06,.115,i);o.rotation.x=i}
+   let pr=P3.press(M);pr.g.scale.setScalar(.0072);pr.g.position.set(-.38,.03,.3);p.add(pr.g);if(ph>0)for(let i=0;i<3;i++)mesh3(p,P3.fruitBunch(),fr,-.5+i*.12,.68,.3,.08,i)
+   let rc=P3.reactor(M);rc.g.scale.setScalar(.0088);rc.g.position.set(.55,.17,.05);p.add(rc.g);rc.level(ok?.92:ph>0?.6:.12,ok?0xffcf35:0xd86a12);if(ok)rc.oil.color.set(0xffcf35);mesh3(p,tube([[.17,.2,.3],[.24,.2,.3],[.28,.5,.2],[.34,.52,.14]],.024,.024,10,16),M.steel)
+   let tr=P3.tractor(M);tr.g.scale.setScalar(.0092);tr.g.position.set(1.55,.18,.62);tr.g.rotation.y=.55;p.add(tr.g);let can=new T.Group();can.position.set(1.02,.03,.95);can.scale.setScalar(.0085);p.add(can);P3.put(can,P3.rbox(19,24,10,2),M.yellow,0,12,0);P3.put(can,new T.CylinderGeometry(2.4,2.4,4,14),M.dark,-6,26,0);P3.put(can,new T.TorusGeometry(4,1.1,8,18,Math.PI),M.yellow,3,24,0)
+   grass(p,P3.skin(),quality?330:120,(x,z)=>pad(x,z)?null:h(x,z),.1);label(fx,ok?'ไบโอดีเซลพร้อมใช้':'น้ำมันจากปาล์ม',.55,.44,1.5,1.05);env(p);return t=>{rc.pad.rotation.y=t*(ok?2:.4);if(ok){pr.gears.forEach(g=>g.rotation.z=-t*1.3);tr.g.position.y=.18+Math.sin(t*30)*.0022}}},
+  // หญ้าแฝก: เนินดินตัดให้เห็นราก
+  (p,ph,fx)=>{let ok=ph>1,M=P3.mats(),h=(x,z)=>mix(1.02,.02,sm(-1.9,2.1,x))+.03*n3(x*2.4,z*2.4,1)-(ok||ph>0?0:.09*Math.max(0,Math.sin(z*7+x*1.3))*sm(-1.7,-.6,x)*sm(2.1,1.2,x)),rows=[-1.05,-.3,.45];land(p,h,(x,y,z)=>x<-1.72||x>1.75?tint(0x4a7a2c,0x86a848,.5+n3(x*4,z*4,2)):tint(ok?0x5a3a20:0x8a5228,ok?0x8a6a3c:0xc08850,.5+n3(x*7,z*7,1)*.9),P3.skin({roughness:.97,map:P3.soilTex(3,2.4)}),quality?110:60);tray(p,M)
+   let pl=P3.skin({roughness:.75}),v=P3.vetiver(quality?60:36);if(ph>0){for(let x of rows){many(p,v,pl,Array.from({length:12},(_,i)=>{let z=-1.6+i*.29;return [x+(rnd()-.5)*.03,h(x,z)-.02,z,.42+rnd()*.08,1]}));if(ok)for(let z of [1.755]){for(let k of [-.1,.1]){let r=mesh3(p,P3.roots(26),P3.skin({roughness:.9}),x+k,h(x+k,1.75)-.03,z,.6);r.scale.set(.75,Math.min(.95,h(x,1.7)+.26),.12)}}}}else{let b=new T.Group();b.position.set(1.72,.05,1.2);p.add(b);many(b,v,pl,Array.from({length:7},(_,i)=>[(i%4-1.5)*.17,.05,Math.floor(i/4)*.18-.1,.34,1]));for(let i=0;i<7;i++)mesh3(b,new T.CylinderGeometry(.06,.045,.1,14),M.dark,(i%4-1.5)*.17,.05,Math.floor(i/4)*.18-.1)}
+   let map=P3.rockTex(),rm=P3.skin({map,side:T.FrontSide}),cl=new T.MeshStandardMaterial({color:0x8a5429,roughness:1});for(let i=0;i<14;i++){let x=-1.6+rnd()*3.4,z=-1.6+rnd()*3.2;mesh3(p,P3.rock(i%6),rm,x,h(x,z),z,.05+rnd()*.07,i)}
+   let bits=Array.from({length:ok?9:26},(_,i)=>{let o=mesh3(fx,P3.rock(i%6),cl,0,0,0,.028+rnd()*.045);o.userData={o:rnd(),z:(rnd()-.5)*3,s:.09+rnd()*.12};return o});let tr=P3.skin({roughness:.85});mesh3(p,P3.tree(0,quality?520:260),tr,-1.98,h(-1.98,-1.3)-.02,-1.3,1.05,1);mesh3(p,P3.tree(1,quality?520:260),tr,-2,h(-2,.5)-.02,.5,.72,2);grass(p,P3.skin(),quality?260:100,(x,z)=>x<-1.6||x>1.72?h(x,z):rnd()<.03?h(x,z):null,.14);label(fx,ok?'รากยึดดินไว้':'ดินถูกน้ำชะพัง',1.05,.7,1.5,.92)
+   return t=>bits.forEach(o=>{let q=o.userData,k=(q.o+t*q.s)%1,x=ok?mix(-1.6,-1.14,Math.min(1,k*2)):mix(-1.5,1.9,k*k);o.position.set(x,h(x,q.z)+.02,q.z);o.rotation.z=-x*9})},
+  // ชั่งหัวมัน
+  (p,ph,fx)=>{let ok=ph>1,M=P3.mats(),h=(x,z)=>.03+.03*n3(x*3,z*3,1);land(p,h,(x,y,z)=>z<-.35&&x<.9?tint(0x4c2e19,0x7c5230,.5+n3(x*8,z*8,1)):tint(0x9b7a48,0xb99a62,.5+n3(x*5,z*5,2)),P3.skin({roughness:.95}));tray(p,M)
+   let map=P3.soilTex(3,.6),soil=P3.skin({map,bumpMap:map,bumpScale:.02,roughness:1}),lf=Real.leafMat();for(let r=0;r<3;r++){let z=-.6-r*.44;mesh3(p,P3.bed(2.9,.36,.12,{nx:80,nz:12}),soil,-.62,.03,z);for(let i=0;i<(quality?7:4);i++){let o=Real.sprout(lf,34+rnd()*12,5,i+r);o.scale.setScalar(.0088);o.position.set(-1.85+i*(quality?.41:.72),.12,z);o.rotation.y=i*2;p.add(o)}}
+   for(let i=0;i<8;i++)mesh3(p,P3.rbox(1.7,.05,.13,.015),M.wood,.0,.34,.2+i*.135);for(let x of [-.7,.7])for(let z of [.28,1.05])mesh3(p,P3.rbox(.1,.32,.1,.02),M.wood,x,.17,z)
+   let g=new T.Group();g.scale.setScalar(.0088);g.position.set(0,1.08,.78);p.add(g);let q=Real.weigh();q.sc.position.set(0,0,0);g.add(q.sc);let y=Real.yam();y.scale.setScalar(.92);y.position.set(0,18,-20);g.add(y);q.nd.rotation.z=ph>0||ok?-1.15:-.95
+   let sp=[];if(ph>0)for(let i=0;i<3;i++){let o=Real.sprout(lf,[34,48,40][i]*(ok?1.15:.6),4,i*2);o.position.set([-16,0,18][i],32,-18);o.rotation.z=(1-i)*.2;g.add(o);sp.push(o)}
+   for(let i=0;i<4;i++){let o=Real.yam();o.scale.setScalar(.0038);o.position.set(.98+i%2*.3,.12+Math.floor(i/3)*.1,1.12+i%3*.17);o.rotation.y=i*1.3;p.add(o)}let b=P3.basket(.26,.24);b.position.set(1.5,.05,.55);p.add(b);for(let i=0;i<5;i++){let o=Real.yam();o.scale.setScalar(.0033);o.position.set(Math.sin(i*2.4)*.09,.16+i*.02,Math.cos(i*2.4)*.09);o.rotation.set(.3,i*1.4,i*.3);b.add(o)}
+   hut(p,1.62,-.95,.95,-.5,.02);let tr=P3.skin({roughness:.85});mesh3(p,P3.palm(),tr,1.95,.03,-1.5,1.3,1);mesh3(p,P3.tree(1,quality?520:260),tr,-1.95,.03,-1.5,.9,1);grass(p,P3.skin(),quality?160:70,(x,z)=>x>.95&&Math.hypot(x-1.62,z+.95)>.6||z>1.5?h(x,z):null,.1);label(fx,'บ้านไร่ท่ายาง',-1.5,.5,1.35,.92);env(p)
+   return t=>sp.forEach((o,i)=>o.rotation.z=(1-i)*.2+Math.sin(t*1.2+i)*.03)}
+ ]
+ // แสงสะท้อนบนโลหะ
+ let envMap=null,envOwner=null
+ function env(p){let r=world?.r;if(!r)return;try{if(envOwner!==r){envMap=Relief.environment(r).texture;envOwner=r}p.traverse(o=>{let m=o.material;if(m?.isMeshStandardMaterial&&m.metalness>.1){m.envMap=envMap;m.envMapIntensity=.8}})}catch{}}
+ function build(w,i,ph){
+  let p=w.pieces[3+i];free(p);p.clear();p.userData.paper='field';let base=new T.Group(),fx=new T.Group();base.position.y=fx.position.y=.46;p.add(base,fx)
+  let step=S[i](base,ph,fx);env(p);w.effects[i]={fx,move:fx,active:ph>=2,phase:ph,step};w.shade=true
+  // แท่นไม้ใต้ฐาน
+  let wd=new T.MeshStandardMaterial({color:0x5a3421,roughness:.7});for(let x of [-1,1])for(let z of [-1,1])mesh3(p,new T.CylinderGeometry(.06,.045,.2,12),wd,x*1.95,.0,z*1.5)
+ }
+ farm3=function(w,i,ph){build(w,i,ph)}
+ let last=0
+ animateFarms=function(w,t){if(still)t=4000;time.value=t*.001;w.effects.forEach((e,i)=>{if(e?.step&&w.pieces[3+i].visible)e.step(t*.001)})}
+ // ---------- ฉากหลังรอบทางเดิน: ทิวเขาในหมอกแทนกรวยเหลี่ยม ----------
+ function backdrop(s){
+  let map=tex(2048,768,(g,w,h)=>{let q=g.createLinearGradient(0,0,0,h*.62);q.addColorStop(0,'#6fb0dc');q.addColorStop(.6,'#cfe6ea');q.addColorStop(1,'#f6ebd0');g.fillStyle=q;g.fillRect(0,0,w,h)
+   for(let i=0;i<14;i++){let x=rnd()*w,y=70+rnd()*230;for(let j=0;j<26;j++){let a=(j/25-.5)*2;for(let o of [-w,0,w])blob(g,x+a*120+o,y-rnd()*34*(1-a*a),16+rnd()*32*(1-a*a),'255,255,255',.17)}}
+   let ridge=(y,a,n,c0,c1,det)=>{let H=x=>y-a*(.5+.28*Math.sin(x/w*TAU*n[0]+1)+.2*Math.sin(x/w*TAU*n[1]+3)+.08*Math.sin(x/w*TAU*n[2]));let q=g.createLinearGradient(0,y-a,0,y+130);q.addColorStop(0,c0);q.addColorStop(1,c1);g.fillStyle=q;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=4)g.lineTo(x,H(x)-rnd()*2);g.lineTo(w,h);g.fill();for(let i=0;i<det;i++){let x=rnd()*w,yy=H(x)+rnd()*170,r=8+rnd()*13;for(let j=0;j<3;j++)blob(g,x+(rnd()-.5)*r,yy+(rnd()-.5)*r*.6,r,j%2?'112,156,88':'44,88,54',.36)}}
+   ridge(430,150,[3,7,19],'#8fb1c6','#cbdedd',0);ridge(480,120,[4,9,23],'#6a9a98','#adcaba',500);ridge(550,96,[5,11,29],'#427452','#83aa68',2000);let e=g.createLinearGradient(0,560,0,h);e.addColorStop(0,'rgba(120,160,84,0)');e.addColorStop(.5,'#7ea154');g.fillStyle=e;g.fillRect(0,560,w,h-560)})
+  map.wrapS=T.RepeatWrapping;map.repeat.x=2;let c=new T.Mesh(new T.CylinderGeometry(25,25,24,72,1,true),new T.MeshBasicMaterial({map,side:T.BackSide,fog:false}));c.position.set(0,5.2,-26);c.raycast=()=>{};s.add(c)
+  let gm=tex(512,512,(g)=>{g.fillStyle='#6f9a45';g.fillRect(0,0,512,512);for(let i=0;i<80;i++)blob(g,rnd()*512,rnd()*512,30+rnd()*60,i%2?'150,176,84':'62,104,42',.3);for(let i=0;i<5200;i++){let x=rnd()*512,y=rnd()*512;g.strokeStyle='hsl('+(72+rnd()*34)+','+(36+rnd()*24)+'%,'+(24+rnd()*30)+'%)';g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x+rnd()*5-2.5,y-4-rnd()*8);g.stroke()}},true,16,16);let f=new T.Mesh(new T.CircleGeometry(25,64),new T.MeshStandardMaterial({map:gm,roughness:1}));f.rotation.x=-Math.PI/2;f.position.set(0,-.14,-41.2);f.scale.y=1;f.receiveShadow=true;f.raycast=()=>{};s.add(f)
+  let m=P3.skin({roughness:.85,fog:false}),l=[[],[],[]];for(let i=0;i<46;i++){let k=i%2?1:-1,z=-17-i*.62,x=k*(9+rnd()*7);l[i%3].push([x,-.15,z,2.6+rnd()*2.2])}for(let i=0;i<18;i++)l[i%3].push([(i-8.5)*1.7,-.15,-41-rnd()*5,3+rnd()*2]);l.forEach((q,i)=>many(s,P3.tree(i,quality?300:160),m,q).raycast=()=>{})}
+ // เงาเฉพาะฉากจำลอง: วาดใหม่เมื่อเปลี่ยนฉาก
+ function shade(w){
+  if(quality<1||!w.r||w.town)return;let sun=w.s.children.find(o=>o.isDirectionalLight);if(!sun)return;let k=P.active&&P.index>=3?P.index:-1;w.r.shadowMap.enabled=true;w.r.shadowMap.type=T.PCFSoftShadowMap;w.r.shadowMap.autoUpdate=false
+  if(!sun.castShadow){sun.castShadow=true;sun.shadow.mapSize.setScalar(2048);Object.assign(sun.shadow.camera,{left:-3.6,right:3.6,top:3.6,bottom:-3.6,near:.5,far:18});sun.shadow.bias=-.0008;sun.shadow.normalBias=.012;w.s.add(sun.target)}
+  if(k<0)return;let z=w.pieces[k].position;if(w.shadeAt!==k||w.shade){w.shadeAt=k;w.shade=false;sun.target.position.copy(z);sun.position.set(z.x-3.6,7,z.z+4.6);sun.target.updateMatrixWorld();w.r.shadowMap.needsUpdate=true;w.shadeT=8}else if(w.shadeT>0){w.shadeT--;w.r.shadowMap.needsUpdate=true}
+ }
+ // ---------- แปลงดาวเรืองของตาปลูก ----------
+ const BED=[-18.6,-34.4]
+ function plot(w){let s=w.s,g=new T.Group();g.position.set(BED[0],0,BED[1]);s.add(g);let map=P3.soilTex(5,.7),soil=P3.skin({map,bumpMap:map,bumpScale:.03,roughness:1}),lf=P3.skin({roughness:.7}),gold=P3.petalSkin(),bud=new T.MeshStandardMaterial({color:0x8fbb5c,roughness:.7}),list=[]
+  for(let r=0;r<5;r++){let z=r*.95-1.9;mesh3(g,P3.bed(5.7,.62,.2,{nx:quality?90:50,nz:12}),soil,0,.1,z);for(let i=0;i<(quality?11:8);i++)list.push([(i-(quality?5:3.5))*(quality?.52:.74)+(rnd()-.5)*.1,.24,z+(rnd()-.5)*.1,.72+rnd()*.16])}
+  let L=many(g,P3.marigoldLeaves(quality?14:9),lf,list),heads=[];list.forEach(([x,y,z,k],i)=>P3.HEADS.forEach(([a,b,c,r],j)=>{let q=i*2.4,X=a*Math.cos(q)+c*Math.sin(q),Z=-a*Math.sin(q)+c*Math.cos(q);heads.push([x+X*k,y+b*k,z+Z*k,r*k*1.25])}))
+  let F=many(g,P3.marigold(quality?38:24),gold,heads.map(h=>[...h,1])),B=many(g,new T.SphereGeometry(1,10,8),bud,heads.map(h=>[h[0],h[1],h[2],h[3]*.36,1])),O=new T.Object3D();for(let o of [L,F,B]){o.raycast=()=>{};o.frustumCulled=false}
+  let done=!!visitor.flags.side?.garden,st=w.marigold={g,k:done?9:0,done,spark:[]};let set=()=>{heads.forEach((h,i)=>{let d=Math.hypot(h[0]+2.8,h[2]-2.4)/6.6,k=clamp((st.k-d*2.6)*1.5),e=k>=1?1:k<=0?0:1+Math.sin(k*4.7)*(1-k)*.5-(1-k)*(1-k);O.position.set(h[0],h[1],h[2]);O.rotation.set(.25,i*1.7,0);O.scale.setScalar(Math.max(.0001,h[3]*e));O.updateMatrix();F.setMatrixAt(i,O.matrix);O.scale.setScalar(k>.2?.0001:h[3]*.36);O.updateMatrix();B.setMatrixAt(i,O.matrix)});F.instanceMatrix.needsUpdate=B.instanceMatrix.needsUpdate=true};set()
+  let map2=tex(64,64,g=>{blob(g,32,32,30,'255,206,60',.8);blob(g,32,32,10,'255,255,236',1)}),sp=Array.from({length:quality?70:34},()=>{let o=new T.Sprite(new T.SpriteMaterial({map:map2,transparent:true,depthWrite:false,blending:T.AdditiveBlending}));o.visible=false;o.raycast=()=>{};g.add(o);return {o,l:0}}),glow=new T.PointLight(0xffc63a,0,9);glow.position.set(0,1.6,0);g.add(glow)
+  st.step=dt=>{let near=Math.hypot(w.x-BED[0],w.z-BED[1])<15;if(!st.done&&visitor.flags.side?.garden&&near&&!modal.open){st.done=true;st.k=0;st.go=true;[523,659,784,1047].forEach((x,i)=>setTimeout(()=>tone(x,.5,.1),i*170));notify('ดาวเรืองบานเหลืองทั้งแปลงแล้ว')}if(!st.go)return;st.k+=still?9:dt*.95;set();glow.intensity=Math.max(0,Math.sin(clamp(st.k/4.2)*Math.PI)*16)
+   if(!still&&st.k<3.8)for(let n=0;n<2;n++){let q=sp.find(q=>q.l<=0),h=heads[rnd()*heads.length|0],d=Math.hypot(h[0]+2.8,h[2]-2.4)/6.6;if(q&&Math.abs(st.k-d*2.6)<.8){q.l=1.5;q.o.position.set(h[0],h[1]+.1,h[2]);q.v=[(rnd()-.5)*.5,.7+rnd()*.9,(rnd()-.5)*.5]}}
+   sp.forEach(q=>{q.l-=dt;q.o.visible=q.l>0;if(q.l>0){q.o.position.x+=q.v[0]*dt;q.o.position.y+=q.v[1]*dt;q.o.position.z+=q.v[2]*dt;q.o.scale.setScalar(.1+.2*Math.sin(q.l/1.5*Math.PI));q.o.material.opacity=clamp(q.l)}});if(st.k>6){st.go=false;glow.intensity=0;sp.forEach(q=>q.o.visible=false)}}}
+ let lt=0;townLife=(old=>function(w,t){old(w,t);if(!w.marigold)plot(w);w.marigold.step(Math.min(.06,(t-lt)/1000));lt=t})(townLife)
+ P.frame=(old=>function(...a){let w=this.w;if(w)shade(w);return old.apply(this,a)})(P.frame)
+ return {backdrop,build,plot,env}
 })()
 
 </script><script>start()</script></body></html>
