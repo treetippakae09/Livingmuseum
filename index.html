@@ -1943,7 +1943,7 @@ function avatar(s,look,old=false){
  let lift=v=>.011+(man&&v[1]<.72?.02*(1-L.ss(v[1],.57,.72)):0)+v[7]*(sleeve===2?.004+.02*L.ss(v[6],0,.17):.004+puff*Math.exp(-(((v[6]-.02)/.06)**2))+.003*(Math.sin(v[6]*78+v[2]*14)+.6*Math.sin(v[6]*41-v[2]*23))*L.ss(v[6],.06,.16)*(1-L.ss(v[6],L.UP+.1,L.UP+.2))+(sleeve===3?.012*L.ss(v[6],.18,.35):0))
  let add=(name,tests,up,color,kind='',map)=>wrap.push({g:L.cut(B,[name,style,sleeve,tailor,lower,man,puff].join(),tests,up,map),color,kind})
  let body0=v=>v[1]-low,onBody=v=>-A(v)
- if(bare){add('skinTop',strap?[v=>-neckF(v)+.02]:[v=>.02-neckF(v)],0,skin,'skin');if(strap)add('skinArm',[v=>.02-armhole(v),neckF],0,skin,'skin')}
+ if(bare){add('skinTop',strap?[v=>-neckF(v)+.02]:[v=>.02-neckF(v)],0,skin,'skin');add('skinArm',strap?[v=>.02-armhole(v),neckF]:[v=>A(v)+.03,neckF],0,skin,'skin')}
  else{add('skinNeck',[v=>.02-neckF(v)],0,skin,'skin');add('skinArm',[A,v=>v[6]-SL+.03],0,skin,'skin')}
  if(bare)add('bodice',[body0,neckF,strap?armhole:onBody],.011,shirt,'shirt')
  else{add('shirt',[body0,neckF,onBody],lift,shirt,'shirt');add('sleeve',[A,v=>SL-v[6]],lift,shirt,'sleeve',L.armMap(man))}
