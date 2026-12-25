@@ -689,6 +689,23 @@ body.still :is(.beater,#ranat,.notebook .leaf){animation:none}
 .strollMark{display:inline-block;border-radius:12px;padding:3px 13px;margin-bottom:4px}.strollMark.yes{background:#2c7a5c;color:#fff}.strollMark.no{background:#ffe0a3;color:#5a2a06}
 @media(max-width:700px){#hud:has(#nearTalk:not([hidden])) #spinBar{transform:translateY(-52px)}}
 
+/* ---------- ลองเดาสิ กงเต๊ก และโต๊ะปั้น ---------- */
+.kt{user-select:none;-webkit-user-select:none;background:linear-gradient(#4a1a22,#2a0f1a);border:3px solid #caac73;border-radius:16px;overflow:hidden;padding-bottom:12px;color:#fff3d8}
+.ktPic{display:block;width:100%;height:auto;max-height:42svh;background:#260f1c;user-select:none}.ktPic text{font-family:inherit;pointer-events:none}.ktPic.roll{touch-action:none;cursor:grab}
+.kt h3{margin:10px 14px 2px;font-size:23px;line-height:1.4;color:#ffdf8e}
+#playmat .kt .ktNote{margin:2px 16px 10px;font-size:17px;line-height:1.5;color:#fff3d8}
+.ktPicks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:0 14px}.kt .ktPicks button,.kt .ktTools button,.kt .ktClay button{display:grid;justify-items:center;align-content:center;gap:2px;background:#fff6df;color:#3b1c0c;border:2px solid #d9a53f;border-radius:14px;padding:9px 6px;min-height:62px}
+.kt button:disabled{opacity:.42;cursor:default}.ktPicks i,.ktTools i{font-style:normal;font-size:25px;line-height:1.15;color:#8b2a1c}.ktPicks b,.ktTools b,.ktClay b{font-size:17px;line-height:1.35;color:#3b1c0c}
+.ktFact{margin:12px 14px 0;background:#fff6df;color:#3b1c0c;border-radius:14px;padding:11px 18px}.ktFact>b{font-size:22px;color:#8b2a1c}#playmat .ktFact p{margin:3px 0 10px;font-size:17.5px;line-height:1.55;color:#3b1c0c}
+.ktClues{margin:10px 20px 8px;padding-left:24px;text-align:left;font-size:17px;line-height:1.55;color:#fff3d8}.kt .sm{margin-bottom:10px}
+.ktTools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:4px 14px 12px}.kt .ktTools button{min-height:112px}.ktTools i{font-size:38px}.kt .ktTools .on{opacity:1;background:#d8efdf;border-color:#17805f}#playmat .ktTools small{font-size:13px;line-height:1.35;color:#17645b;opacity:1}
+.ktClay{display:grid;grid-template-columns:repeat(8,1fr);gap:7px;padding:0 12px}.kt .ktClay button{padding:7px 2px;min-height:0}.ktClay i{width:38px;height:34px;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 34% 28%,#ffffff88,transparent 42%),var(--c);box-shadow:inset -4px -5px 8px #0003,0 0 0 1.5px #0004}.ktClay b{font-size:13.5px}
+.ktBar{height:16px;margin:4px 16px 6px;border-radius:9px;background:#0006;overflow:hidden}.ktBar i{display:block;height:100%;background:linear-gradient(90deg,#edb85f,#ffe9a4)}
+.ktSwing{animation:ktSwing 3.6s ease-in-out infinite alternate}@keyframes ktSwing{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+.ktSpark{animation:ktSpark 1s ease-out both}@keyframes ktSpark{from{opacity:1}to{opacity:0;transform:translate(var(--x),var(--y))}}
+@media(max-width:700px){.kt h3{font-size:18.5px;margin:8px 10px 0}#playmat .kt .ktNote{font-size:15px;margin:2px 11px 8px}.ktPicks{gap:6px;padding:0 8px}.ktPicks b,.ktTools b{font-size:14.5px}.ktTools{grid-template-columns:repeat(2,1fr);gap:7px;padding:4px 9px 10px}.kt .ktTools button{min-height:82px}.ktTools i{font-size:30px}.ktClay{grid-template-columns:repeat(4,1fr)}.ktClues{font-size:15px;margin:8px 10px}.ktFact{margin:9px 9px 0;padding:9px 12px}.ktFact>b{font-size:18px}#playmat .ktFact p{font-size:15.5px}}
+@media(prefers-reduced-motion:reduce){.ktSwing,.ktSpark{animation:none}.ktSpark{display:none}}
+
 </style></head>
 <body>
 <div id="sky"></div><div id="sparkles" aria-hidden="true"></div>
@@ -4231,7 +4248,7 @@ function readyZone(){
 const greetings=[
  ['หลานรู้ไหมว่า ปวงชนชาวไทยร่วมอาลัยในหลวงรัชกาลที่ 9\nผ่านทั้งถ้อยคำและดอกไม้','ตาอยากให้หลานช่วยทำช่อดอกไม้จันทน์พร้อมบัตร ใน 4 ภารกิจ\nเสร็จแล้วนำไปใส่กล่องถวายความอาลัยที่ลานจารึกรัก'],
  ['เคยได้ยินเสียงดนตรีในพระราชพิธีไหมหลาน\nบางเสียงช่วยบอกเวลา บางเสียงช่วยให้ทั้งวงเล่นพร้อมกัน','เตร๊งเตรงต้องบรรเลงถวาย หลานช่วยเขาใน 4 ภารกิจ\nหาเพื่อน รู้เวลา ซ้อมให้พร้อม แล้วขึ้นเวที'],
- ['ถ้าจะเล่าเรื่องของคนที่เราคิดถึงด้วยกระดาษ\nหลานจะทำอะไรให้เขาสักชิ้นดี','อากงเตรียมไว้ 4 ภารกิจ\nเริ่มจากกงเต๊กคืออะไร แล้วพับของไปทีละชิ้น จนถึงโครงการพระราชดำริ']
+ ['ถ้าจะเล่าเรื่องของคนที่เราคิดถึงด้วยกระดาษ\nหลานจะทำอะไรให้เขาสักชิ้นดี','อากงเตรียมไว้ 4 ภารกิจ\nเริ่มจากเดาว่ากงเต๊กคืออะไร แล้วพับของไปทีละชิ้น จนถึงโครงการพระราชดำริ']
 ]
 const prompts=[
  ['เริ่มจากคำก่อนนะหลาน\nเติมคำในบัตรถวายอาลัยให้เหมาะกับผู้ที่เรากล่าวถึง','คราวนี้บังคับรอกยกชิ้นส่วนพระเมรุมาศ\nสังเกตว่าองค์ไหนอยู่ตรงกลางนะ','ไปยืนสงบนิ่งกับสี่ศาสนา\nแล้วกลับมาปักหมุดวันทำบุญกัน','มาตัด ม้วน และมัดดอกไม้จันทน์ด้วยกันนะ\nลองนึกดูว่าดอกไม้นี้สื่อความรู้สึกอะไร'],
@@ -4432,8 +4449,8 @@ const missions=[
  {goal:'ตั้งเวลาแล้วตีสัญญาณประโคมย่ำยาม',why:'วงพร้อมแล้ว ต้องรู้ว่าเล่นเวลาไหน และใครเริ่มก่อน',learn:'ประโคมวันละ ๖ รอบ ห่างกัน ๓ ชั่วโมง ใช้บอกเวลาและถวายพระเกียรติยศ',line:'สมัยก่อนเสียงประโคมคือนาฬิกาของคนในวัง | หมุนเข็มให้ถูกเวลา แล้วตีมโหระทึกให้เจ้าพนักงานได้ยิน',btn:'ไปที่หอนาฬิกา',gift:['drum','🥁','ไม้ตีมโหระทึก']},
  {goal:'ซ้อมเข้าจังหวะกับวง',why:'ในงานพระราชพิธีพลาดไม่ได้ ทุกคนจึงซ้อมจนจังหวะตรงกัน',learn:'ฉิ่งคุมจังหวะ ทุกเครื่องต้องฟังกัน ความพร้อมเพรียงคือการถวายงานให้ดีที่สุด',line:'เตร๊งเตรงตื่นเต้นจนมือสั่น ครูตุ๊บติงบอกว่า ซ้อมให้มาก แล้วฟังเพื่อนให้ดี | มานั่งซ้อมด้วยกัน',btn:'นั่งซ้อมกับวง',gift:['ching','🔔','ฉิ่งคู่จังหวะ']},
  {goal:'ช่วยงานมหรสพสมโภชสามเวที',why:'คืนวันถวายพระเพลิง ศิลปินทำหน้าที่ของตนเพื่อกล่าวลา',learn:'มหรสพสมโภชมี ๓ เวที คือ โขนและหนังใหญ่ ละครและหุ่น และดนตรีสากล',line:'คืนวันที่ยี่สิบหกตุลาคม สองพันห้าร้อยหกสิบ สนามหลวงมีมหรสพทั้งคืน | สามเวทีขาดคน เราไปช่วยเชิดหนัง เชิดหุ่น และเล่นเปียโนกัน',btn:'ไปหลังเวที',gift:['show','🎭','บัตรศิลปินมหรสพ']},
- {goal:'ฟังเรื่องกงเต๊ก แล้วพับก้อนทองกระดาษ',why:'ต้องรู้ก่อนว่าคนจีนทำของกระดาษส่งให้ใคร และทำเพราะอะไร',learn:'กง คือการกระทำ เต๊ก คือบุญกุศล เครื่องกระดาษแทนความกตัญญูต่อผู้ล่วงลับ',line:'อากงกำลังพามุกกับฉันท์มาทำบุญให้ในหลวงรัชกาลที่เก้า | มานั่งฟังด้วยกัน ว่ากงเต๊กคืออะไร และกระดาษแผ่นหนึ่งมีไว้ทำไม',btn:'นั่งฟังอากงเล่า',gift:['gold','🪙','ก้อนทองกระดาษ']},
- {goal:'พับพระตำหนักและจัดห้องทรงงาน',why:'ช่างจำลองที่ประทับและของใช้ เพราะอยากถวายสิ่งที่พระองค์ทรงคุ้นเคย',learn:'กงเต๊กหลวงมีพระตำหนักเปี่ยมสุขจำลอง ห้องทรงงาน และสุนัขทรงเลี้ยงที่ปั้นจากดินญี่ปุ่น',line:'ในกงเต๊กหลวง ช่างทำพระตำหนักเปี่ยมสุขจำลอง ที่วังไกลกังวล หัวหิน | เราจะพับจากกระดาษหนึ่งแผ่น แล้วจัดห้องทรงงานข้างใน',btn:'พับพระตำหนัก',gift:['house','🏠','พระตำหนักกระดาษ']},
+ {goal:'เดาว่ากงเต๊กคืออะไร แล้วพับก้อนทองกระดาษ',why:'รู้ความหมายก่อน จะเข้าใจว่าทำไมช่างต้องทำของจิ๋วทุกชิ้น',learn:'กง คือการกระทำ เต๊ก คือบุญกุศล เครื่องกระดาษแทนความกตัญญูต่อผู้ล่วงลับ',line:'กงเต๊ก คำนี้แปลว่าอะไร ลองเดาสิ | กง คืออะไร เต๊ก คืออะไร แล้วเขาทำไว้ทำไม ถ้าเดาถูก โคมจะสว่าง',btn:'ลองเดาเลย',gift:['gold','🪙','ก้อนทองกระดาษ']},
+ {goal:'สร้างพระตำหนัก จัดห้องทรงงาน และปั้นของคู่บ้าน',why:'ช่างจำลองที่ประทับและของใช้ เพราะอยากถวายสิ่งที่พระองค์ทรงคุ้นเคย',learn:'กงเต๊กหลวงมีพระตำหนักเปี่ยมสุขจำลอง ห้องทรงงาน และสุนัขทรงเลี้ยงที่ปั้นจากดินญี่ปุ่น',line:'ในกงเต๊กหลวง ช่างทำพระตำหนักเปี่ยมสุขจำลอง ที่วังไกลกังวล หัวหิน | เราจะพับบ้าน จัดห้องทรงงาน แล้วทายว่ามีอะไรอีกสองอย่างวางคู่กัน',btn:'พับพระตำหนัก',gift:['house','🏠','พระตำหนักกระดาษ']},
  {goal:'พับสมุดโน้ตและบรรเลงในศาลาเริง',why:'ของจิ๋วในศาลานี้เล่าว่าพระองค์ทรงรักดนตรี',learn:'พระองค์ทรงพระราชนิพนธ์เพลง ๔๘ เพลง ทรงได้รับการถวายพระราชสมัญญา อัครศิลปิน',line:'ศาลาเริงมีวงแจ๊สกระดาษ มีเปียโน แต่สมุดโน้ตหายไป | พับเล่มใหม่ให้หน่อย แล้วลองเล่นดู มีผู้ฟังตัวน้อยซ่อนอยู่ด้วยนะ',btn:'พับสมุดโน้ต',gift:['note','🎼','สมุดโน้ตจิ๋ว']},
  {goal:'ลงมือทำพระราชกรณียกิจให้ครบทั้ง 7 เรื่อง',why:'ช่างใส่โครงการลงในกงเต๊ก เพราะงานเหล่านี้คือสิ่งที่พระองค์ทำให้ประชาชน',learn:'แต่ละโครงการเริ่มจากปัญหาจริง ฝนแล้ง น้ำเสีย ดินพัง แล้วหาวิธีแก้ที่ชาวบ้านทำเองได้',line:'',btn:'ลงมือทำโครงการ',gift:['king','🌾','สมุดพระราชกรณียกิจ']}
 ]
@@ -4486,7 +4503,7 @@ P.farm=function(){let j=this.index-3,done=this.d.done.includes(j),v=farmWork[j];
 
 
 // ---------- เปิดเรื่อง ลานจารึกรัก และสมุดภารกิจ ----------
-const chapters=[['ถ้อยคำ','💌','เลือกคำให้เหมาะ แล้วทำดอกไม้จันทน์','คุณตาอินและหลาน'],['เสียง','🎶','ตามหาเพื่อนให้ครบวง แล้วบรรเลงถวาย','เตร๊งเตรงและครูตุ๊บติง'],['เครื่องกระดาษ','🏠','ฟังเรื่องกงเต๊ก พับกระดาษ และทำโครงการพระราชดำริ','อากง มุก และฉันท์']]
+const chapters=[['ถ้อยคำ','💌','เลือกคำให้เหมาะ แล้วทำดอกไม้จันทน์','คุณตาอินและหลาน'],['เสียง','🎶','ตามหาเพื่อนให้ครบวง แล้วบรรเลงถวาย','เตร๊งเตรงและครูตุ๊บติง'],['เครื่องกระดาษ','🏠','เดาความหมายกงเต๊ก พับกระดาษ และทำโครงการพระราชดำริ','อากงชุน']]
 const chapterRow=()=>'<div class="chapters">'+chapters.map(([n,ic,t,who],z)=>{let c=counts(visitor.done)[z];return '<button type="button" onclick="walkTo('+z+')" class="'+(c===4?'full':'')+'"><i>'+ic+'</i><b>'+rooms[z]+'</b><small>'+t+'</small><small>พบกับ '+who+'</small><em>'+(c===4?'✓ ครบแล้ว':c+'/4')+'</em></button>'}).join('')+'</div>'
 function prologue(){
  visitor.flags.prologue=true;save()
@@ -4782,24 +4799,7 @@ const Hands=(()=>{
  function pianoStage(){piano({k:7,title:'เวทีที่ ๓ ดนตรีสากล',goal:'เวทีนี้มีวงดุริยางค์และวงดนตรีหลายวงบรรเลงเพื่อแสดงความอาลัย เล่นทำนองฝึกซ้อมร่วมกับวง',head:'เวที ๓/๓',notes:[4,2,4,7,5,4,2,0],done:()=>finish(7,'มหรสพสมโภชมีทั้งโขน หนังใหญ่ ละคร หุ่น และดนตรีสากล เล่นต่อเนื่องจนรุ่งเช้า')})}
 
  // ---------- โซน 3 ----------
- const comic=[
-  ['อากง','👴🏻','วันนี้อากงพามุกกับฉันท์มาทำบุญให้ในหลวงรัชกาลที่ ๙ พ่อแม่อากงมาจากเมืองจีน ได้อยู่ใต้ร่มพระบารมีจนตั้งตัวได้'],
-  ['มุก','👧🏻','หม่าม้าบอกว่าคนจีนเผาของที่ทำจากกระดาษส่งไปให้ผู้ล่วงลับ จริงไหมคะอากง'],
-  ['อากง','👴🏻','จริงตามความเชื่อของเรา พิธีนี้ชื่อกงเต๊ก “กง” คือการกระทำ “เต๊ก” คือบุญกุศล รวมกันคือการกระทำที่เป็นบุญกุศล'],
-  ['ฉันท์','👦🏻','แล้วทำไมต้องเป็นกระดาษล่ะครับ'],
-  ['อากง','👴🏻','สมัยโบราณฝังสิ่งของจริงไว้ในสุสาน อย่างหุ่นทหารและม้าที่สุสานจิ๋นซีฮ่องเต้ ต่อมาเปลี่ยนเป็นของจำลองจากกระดาษ แล้วเผาส่งไป'],
-  ['มุก','👧🏻','งั้นเครื่องกระดาษก็คือของที่เราอยากให้คนที่เรารัก ใช่ไหมคะ'],
-  ['อากง','👴🏻','ใช่แล้ว มันบอกความกตัญญู มาพับก้อนทองกระดาษชิ้นแรกกัน แล้วใส่กล่องเครื่องกระดาษของเรา']
- ]
- function kong(){
-  let st={i:0}
-  Desk.run({k:8,html:true,st,title:'กงเต๊กคืออะไร ทำไมต้องใช้กระดาษ',goal:'ฟังอากงเล่าให้มุกและฉันท์ฟัง แล้วพับเครื่องกระดาษชิ้นแรก',keysText:'คลิก หรือกด Enter / Space bar เพื่อฟังต่อ',
-   say:s=>'<b>เรื่องเล่าของอากง</b> <em>'+(s.i+1)+'/'+comic.length+'</em>',
-   draw:s=>{let [n,f,t]=comic[s.i];return '<div class="comic"><div class="faces">'+[['อากง','👴🏻'],['มุก','👧🏻'],['ฉันท์','👦🏻']].map(([a,b])=>'<span class="'+(a===n?'on':'')+'"><i>'+b+'</i>'+a+'</span>').join('')+'</div><div class="bubble"><b>'+n+'</b><p>'+t+'</p></div></div><div class="row">'+btn(icon('sound')+' ฟังเสียง','hearLine()','sm hear')+(s.i?'<button type="button" data-h="back">ย้อนกลับ</button>':'')+'<button type="button" class="main go" data-h="next">'+(s.i<comic.length-1?'ฟังต่อ':'เริ่มพับก้อนทอง')+'</button></div>'},
-   hit:(id,s)=>{tone(560,.1);if(id==='back')s.i--;else if(s.i<comic.length-1)s.i++;else return Desk.end(ingot);narrator(comic[s.i][2]);setTimeout(()=>Typer.on($('.bubble p'),comic[s.i][2]))}
-  })
-  narrator(comic[0][2]);setTimeout(()=>Typer.on($('.bubble p'),comic[0][2]))
- }
+ function kong(){Kongtek.start(ingot)}
  function ingot(){fold({k:8,title:'พับก้อนทองกระดาษ',goal:'กระดาษทองพับเป็นก้อนทอง แทนทรัพย์ที่ลูกหลานตั้งใจอุทิศให้ผู้ล่วงลับ',paper:['#f3bf45','#d98b2b'],steps:folds.ingot,finish:'ก้อนทองพร้อมใส่กล่องแล้ว',
   after:[{say:'กดตรงกลางให้ก้อนทองพองขึ้น',at:[300,160],art:on=>on?E(300,140,46,22,'#ffdc7a','stroke="#a5672f" stroke-width="2"'):''}],
   done:()=>{let d=P.d;d.pairs=2;d.join=d.returned=true;P.stampIt(0);P.sync();cardAfter(8,'P.pair()')}})}
@@ -6710,7 +6710,7 @@ function explainFarm(j,next){
 }
 
 </script><script>/* palace.js */
-// พระตำหนักเปี่ยมสุขจำลอง: พับ ตัดทีละส่วน เดาของในห้อง ปั้นสุนัข และตามหาผู้ฟังตัวน้อย
+// พระตำหนักเปี่ยมสุขจำลอง: พับ ตัดทีละส่วน เดาของในห้อง และตามหาผู้ฟังตัวน้อย
 const Palace=(()=>{
  const {R,C,E,L,X,Q,at,halo,table,range}=Hands.art
  const defs='<defs><linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3bd"/><stop offset=".35" stop-color="#edbb49"/><stop offset=".7" stop-color="#b97c1d"/><stop offset="1" stop-color="#f2cd6c"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e2a159"/><stop offset=".6" stop-color="#b8642f"/><stop offset="1" stop-color="#7d3a1a"/></linearGradient><linearGradient id="ebony" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4b3d4a"/><stop offset=".25" stop-color="#241b24"/><stop offset="1" stop-color="#120d13"/></linearGradient><radialGradient id="furCat" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#7a5140"/><stop offset=".6" stop-color="#4a2c22"/><stop offset="1" stop-color="#2c1812"/></radialGradient><radialGradient id="furDog" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#dc9a5c"/><stop offset=".6" stop-color="#b56a32"/><stop offset="1" stop-color="#7f4319"/></radialGradient><radialGradient id="furBig" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#fffdf6"/><stop offset=".7" stop-color="#efe2cc"/><stop offset="1" stop-color="#c9b393"/></radialGradient></defs>'
@@ -6738,7 +6738,9 @@ const Palace=(()=>{
   L('M262 178L300 150L338 178Z','#fffaf0','#8a5a35',2)+C(300,168,5,'#a33a2a')+range(3).map(i=>(on.includes(i)?partArt(i,...parts[i].slot):'')).join('')+
   [70,104,520,556].map((x,i)=>L('M'+x+' 288V'+(258-i%2*8),'none','#7a4a2a',6)+C(x,246-i%2*8,24,'#5f9a55')+C(x-9,238-i%2*8,13,'#79b56a')).join('')
 
- function house(){Hands.fold({k:9,title:'พับพระตำหนักเปี่ยมสุข',goal:'ช่างจำลองพระตำหนักที่วังไกลกังวล หัวหิน ผนังขาว หลังคาแดงเข้ม พับจากกระดาษสองสีหนึ่งแผ่น',paper:['#fff8e8','#a63a2a'],steps:Hands.folds.house,cy:190,finish:'ตัวบ้านตั้งได้แล้ว ต่อไปตัดประตู หน้าต่าง และปล่องไฟ',done:trim})}
+ // จำขั้นล่าสุดไว้ ปิดกลางคันแล้วกลับมาทำต่อได้
+ const mark=n=>{P.d.palace=n;save()}
+ function house(){let n=P.d.palace;if(n===2)return Kongtek.riddle();if(n===1)return guess();Hands.fold({k:9,title:'พับพระตำหนักเปี่ยมสุข',goal:'ช่างจำลองพระตำหนักที่วังไกลกังวล หัวหิน ผนังขาว หลังคาแดงเข้ม พับจากกระดาษสองสีหนึ่งแผ่น',paper:['#fff8e8','#a63a2a'],steps:Hands.folds.house,cy:190,finish:'ตัวบ้านตั้งได้แล้ว ต่อไปตัดประตู หน้าต่าง และปล่องไฟ',done:trim})}
  // ตัดทีละส่วน แล้วเลือกที่ติดเอง
  function trim(){
   let fresh=i=>CutTool.make(parts[i].shape,true),st={i:0,stage:0,c:fresh(0),on:[],place:false}
@@ -6752,7 +6754,7 @@ const Palace=(()=>{
    hit:(id,s)=>{let i=+id[1];if(!s.place||id[0]!=='p')return
     let twin=x=>x===1||x===2;if(i!==s.i&&!(twin(i)&&twin(s.i)))return Desk.oops(parts[s.i].n+[' ต้องอยู่ติดพื้น คนจึงเดินเข้าได้','ควรอยู่บนผนัง ให้แสงเข้าห้อง','ควรอยู่บนผนัง ให้แสงเข้าห้อง',' ต้องอยู่สูงกว่าหลังคา'][s.i])
     s.on.push(i);s.i++;if(s.i<4&&s.on.includes(s.i)&&s.i===2)s.swap=true;Desk.good('ติดแล้ว')
-    if(s.on.length===4){s.done=true;s.i=3;Mat.msg('พระตำหนักครบทุกส่วนแล้ว');setTimeout(()=>{if(Desk.o?.st===s)Desk.end(guess)},1400)}else{s.place=false;s.c=fresh(s.i)}}
+    if(s.on.length===4){s.done=true;s.i=3;Mat.msg('พระตำหนักครบทุกส่วนแล้ว');setTimeout(()=>{if(Desk.o?.st===s){mark(1);Desk.end(guess)}},1400)}else{s.place=false;s.c=fresh(s.i)}}
   })
  }
 
@@ -6782,29 +6784,17 @@ const Palace=(()=>{
     R(20,22,96,40,'#bfe3ec','stroke="#8a5a35" stroke-width="5"')+L('M22 58Q50 40 72 52T114 46V60H22Z','#7fae6a')+X(206,38,'ห้องทรงงาน',18)+X(450,38,'ศาลาเริง',18)+
     R(32,140,236,12,'#8a4a26','rx="3"')+R(42,152,12,48,'#6b3a24')+R(246,152,12,48,'#6b3a24')+R(66,152,60,24,'#7a4022')+C(96,164,3,'#e8b444')+E(440,196,128,14,'#8b2e3a')+R(452,140,50,8,'#8a4a26')+R(472,148,9,46,'#6b3a24')+
     right.map(i=>{let v=thing[i],[x,y]=v.ok;if(!s.on.includes(i))return X(x,y+4,'?',30,'#b98a5588');let w=v.n.length*7.4+12,lx=Math.min(x,594-w/2),ly=[2,6,10].includes(i)?183:158;return Q('v'+i,C(x,y-2,34,'#fff0')+at(x,y,v.a(),0,i===6?1.25:.86)+R(lx-w/2,ly,w,20,'#fff8e4','rx="8" stroke="#17645b" stroke-width="1.6"')+X(lx,ly+15,v.n,12.5,'#17645b'),false,v.n+' ดูรายละเอียด')}).join('')+
-    R(0,216,600,124,'#5f3520')+R(0,216,600,4,'#d79a5a')+(s.on.length===right.length?Q('next',R(170,250,260,56,'#ffd277','rx="16" stroke="#8b4a1c" stroke-width="3"')+X(300,286,'ปั้นสุนัขทรงเลี้ยงต่อ ▸',21),true,'ปั้นสุนัขทรงเลี้ยงต่อ'):
+    R(0,216,600,124,'#5f3520')+R(0,216,600,4,'#d79a5a')+(s.on.length===right.length?Q('next',R(170,250,260,56,'#ffd277','rx="16" stroke="#8b4a1c" stroke-width="3"')+X(300,286,'ยังมีอีก ๒ อย่าง ▸',21),true,'ยังมีอีกสองอย่าง ไปทายต่อ'):
     thing.map((v,i)=>{if(s.on.includes(i))return '';let [x,y]=cell(i),no=s.miss[i];return Q('t'+i,R(x-45,y-28,90,56,no?'#a58a70':'#fff6df','rx="10" stroke="#d9b16a" stroke-width="2"')+'<g opacity="'+(no?.45:1)+'">'+at(x,y+1,v.a(),0,.66)+'</g>'+(no?L('M'+(x-34)+' '+(y-18)+'l12 12m0 -12l-12 12','none','#8b1f16',4):''),false,no?v.n+' ไม่ใช่':'ของชิ้นที่ '+(i+1))}).join('')),
    key:()=>Mat.msg('คลิกของในถาดที่คิดว่าควรอยู่ในบ้าน'),
    hit:(id,s)=>{let i=+id.slice(1)
-    if(id==='next')return Desk.end(dogs)
+    if(id==='next'){mark(2);return Desk.end(Kongtek.riddle)}
     if(id[0]==='v'){s.info=i;s.read=true;return tone(620,.12)}
     let v=thing[i];if(!v||s.on.includes(i))return
     if(!v.ok){s.miss[i]=1;tone(187,.22);return Mat.msg(v.bad)}
     s.on.push(i);Desk.good(s.on.length===right.length?'พบครบทุกชิ้นแล้ว คลิกอ่านรายละเอียด หรือไปต่อได้เลย':'ถูกแล้ว นี่คือ'+v.n)}
   })
  }
-
- // ---------- ปั้นสุนัขทรงเลี้ยง ----------
- // นั่งหันหน้า มีสามชั้น: ตัว หัว หูกับหาง
- const dog=(big,k)=>{let f=big?'url(#furBig)':'url(#furDog)',o=big?'#7d6a50':'#6b3616',ear=big?'#8a4a24':'#8a4a1f'
-  return [()=>L(big?'M30 30Q58 26 54 2':'M24 34Q50 30 44 6Q38 -8 28 2Q24 10 32 12','none',big?'#8a4a24':'#b56a32',big?13:9)+L('M-30 46Q-40 8 -18 -20Q0 -34 18 -20Q40 8 30 46Z',f,o,2)+E(-22,38,14,12,f,'stroke="'+o+'" stroke-width="1.6"')+E(22,38,14,12,f,'stroke="'+o+'" stroke-width="1.6"')+L('M-14 48V10M14 48V10','none',big?'#efe2cc':'#b56a32',13)+L('M-15 -14Q0 20 15 -14Q0 -24 -15 -14Z','#fffaf0')+E(-14,48,10,6,'#fffaf0','stroke="'+o+'" stroke-width="1.5"')+E(14,48,10,6,'#fffaf0','stroke="'+o+'" stroke-width="1.5"')+range(3).map(i=>L('M'+(-18+i*4)+' 46v5M'+(10+i*4)+' 46v5','none',o,1)).join('')+L('M-15 -18Q0 -8 15 -18','none','#c23b22',5)+C(0,-10,3.6,'#f2cd6c','stroke="#8a5a1f"'),
-   ()=>L('M-24 -42Q-26 -66 0 -68Q26 -66 24 -42Q22 -20 0 -18Q-22 -20 -24 -42Z',f,o,2)+(big?L('M-23 -44Q-24 -64 -6 -66Q-6 -46 -10 -36Q-18 -32 -23 -44ZM23 -44Q24 -64 6 -66Q6 -46 10 -36Q18 -32 23 -44Z','#a55c2e'):L('M-4 -66Q0 -50 4 -66Z','#fffaf0'))+E(0,-31,big?15:12,big?12:10,'#fffaf0','stroke="#c9b393"')+E(0,-37,5.4,3.9,'#1f1512')+E(-1.5,-38.4,1.6,1,'#ffffffaa')+L('M0 -33V-28M-7 -27Q-3 -23 0 -28Q3 -23 7 -27','none','#5a3a2c',1.6)+L('M-3 -25Q0 -17 3 -25Z','#e0798a'),
-   ()=>[-1,1].map(h=>(big?L('M'+h*20+' -60Q'+h*40+' -56 '+h*34+' -28Q'+h*26+' -22 '+h*21+' -40Z',ear,'#4a2412',1.8):L('M'+h*11+' -63Q'+h*16+' -84 '+h*26+' -78Q'+h*30+' -62 '+h*23+' -52Z',ear,'#4a2412',1.8)+L('M'+h*16+' -66Q'+h*20+' -76 '+h*24+' -72L'+h*22+' -58Z','#d99c86'))+E(h*10,-46,4.6,5,'#2a1710')+C(h*10-1.4,-48,1.6,'#fff')+L('M'+h*5+' -54Q'+h*10+' -57 '+h*15+' -53','none',o,1.8)).join('')][k]()}
- function dogs(){let P0=[[210,196,1.25],[400,186,1.55]],spots=dy=>P0.map(([x,y,k])=>[x,y+dy*k]),art=k=>(x,y,on,i)=>on?at(P0[i][0],P0[i][1],dog(i,k),0,P0[i][2]):''
-  Hands.taps({k:9,title:'ปั้นสุนัขทรงเลี้ยง',goal:'หนังสือเล่าว่าหุ่นคุณทองแดงและคุณหลวงแจ่มคู่นี้ปั้นจากดินญี่ปุ่น ลองปั้นทีละส่วน',tip:'ปั้นลำตัวก่อน แล้วค่อยติดหัว หู และหาง',wait:1500,
-  bg:()=>defs+table+E(210,268,80,12,'#0002')+E(400,270,100,13,'#0002')+at(66,236,R(-34,-26,68,50,'#f3e9d8','rx="10" stroke="#a08a6a" stroke-width="2"')+X(0,4,'ดินญี่ปุ่น',13)),front:()=>X(210,304,'คุณทองแดง',18,'#fff')+X(400,304,'คุณหลวงแจ่ม',18,'#fff'),
-  phases:[{say:'คลิกเพื่อปั้นลำตัวนั่งตรงนี้',spots:spots(14),r:36,hz:300,each:['ลำตัวคุณทองแดง','คุณหลวงแจ่มตัวใหญ่กว่า'],art:art(0)},{say:'ติดหัวไว้เหนือลำตัว',spots:spots(-44),r:30,hz:360,each:['คุณทองแดง ฉลาดและมีมารยาทดี','คุณหลวงแจ่ม พันธุ์เซนต์เบอร์นาร์ด'],art:art(1)},{say:'แต้มตา แล้วติดหูให้ครบ',spots:spots(-58),r:26,hz:440,each:['หูตั้งของคุณทองแดง','หูตกของคุณหลวงแจ่ม'],art:art(2)}],
-  done:()=>{let d=P.d;Object.assign(d,{correct:true,turn:0,wall:2,roof:true,lift:false,tool:1,dogs:true,book:true});P.stampIt(1);P.sync();cardAfter(9,'P.build()')}})}
 
  // ---------- ผู้ฟังตัวน้อยในศาลาเริง ----------
  const trumpet=L('M-62 0H22','none','#8a5a14',11)+L('M-62 0H22','none','url(#brass)',8)+L('M16 -5Q44 -7 60 -27Q66 0 60 27Q44 7 16 5Z','url(#brass)','#8a5a14',2)+E(61,0,5.5,27,'#9a6516','stroke="#8a5a14"')+L('M-34 2V24Q-34 32 -24 32H14Q24 32 24 23Q24 13 13 13H-30','none','#8a5a14',8)+L('M-34 2V24Q-34 32 -24 32H14Q24 32 24 23Q24 13 13 13H-30','none','url(#brass)',5.4)+[-18,-5,8].map(x=>R(x-4.5,-11,9,38,'url(#brass)','rx="3" stroke="#8a5a14" stroke-width="1.3"')+R(x-1.6,-20,3.2,10,'#dfe6ea')+E(x,-21,5,2.6,'#fffaf0','stroke="#8a5a14"')).join('')+L('M-62 0L-72 -5V5Z','url(#brass)','#8a5a14',1.5)+L('M-50 -3H10','none','#fff8d8',1.6)
@@ -6833,8 +6823,196 @@ const Palace=(()=>{
    hit:(id,s)=>{if(s.stage!==1)return;let v=things.find(t=>t[0]===id);if(!v)return;if(id!=='cat'){s.seen[id]=1;tone(260,.16);return Mat.msg('นี่คือ'+v[1]+' '+v[2])}s.stage=2;tone(900,.2);tone(700,.4,.1);Mat.msg('เจอแล้ว');if(autoVoice())say('เจอแล้ว นี่คือคุณติโต')}
   })
  }
- return {house,trim,guess,dogs,cat}
+ return {house,trim,guess,cat,art:{defs,villa,thing}}
 })()
+
+</script><script>/* kongtek.js */
+// ลองเดาสิ: กงเต๊กคืออะไร ในพระตำหนักมีกงเต๊กอะไร แล้วปั้นของคู่พระตำหนัก
+const Kongtek=(()=>{
+ const {R,C,E,L,X,at,range}=Hands.art
+ const {defs,villa,thing}=Palace.art
+ const pic=(h,body,label)=>'<svg class="ktPic" viewBox="0 0 600 '+h+'" role="img" aria-label="'+label+'">'+defs+body+'</svg>'
+ const tell=t=>{if(autoVoice())say(t)}
+ // ปุ่มคำตอบ: ที่เดาผิดแล้วจางลง กดซ้ำไม่ได้
+ const picks=(list,miss,pre='a')=>'<div class="ktPicks">'+list.map((v,i)=>'<button type="button" data-h="'+pre+i+'" '+(miss.includes(i)?'disabled':'')+'><i>'+v[0]+'</i><b>'+v[1]+'</b></button>').join('')+'</div>'
+ const note=t=>'<p class="ktNote" role="status">'+t+'</p>'
+ const fact=(title,text,id,label)=>'<div class="ktFact"><b>'+title+'</b><p>'+text+'</p><button type="button" class="main go" data-h="'+id+'">'+label+'</button></div>'
+
+ // ---------- ๑ ทายคำบนโคมสามดวง ----------
+ const words=[
+  {w:'กง',z:'功',q:'“กง” แปลว่าอะไร ลองเดาดูสิ',clue:'ดูเงาบนโคม มีมือกำลังทำอะไรบางอย่าง',opts:[['📜','กระดาษ'],['🤲','การกระทำ'],['👵','บรรพบุรุษ']],ok:1,
+   no:['กระดาษเป็นวัสดุที่ใช้ แต่คำนี้พูดถึงสิ่งที่คนลงมือ','','บรรพบุรุษคือผู้ที่เราทำให้ แต่คำนี้คือสิ่งที่เราทำ'],fact:'“กง” คือการกระทำ คือการลงมือทำด้วยความตั้งใจ',icon:()=>L('M-26 16Q-30 -4 -20 -4Q-14 -2 -10 8Q0 14 10 8Q14 -2 20 -4Q30 -4 26 16Q14 30 0 30Q-14 30 -26 16Z','#5a1c12')+L('M0 4V-22M-10 -8L0 -22L10 -8','none','#5a1c12',5)},
+  {w:'เต๊ก',z:'德',q:'แล้ว “เต๊ก” ล่ะ น่าจะแปลว่าอะไร',clue:'เงาบนโคมเป็นดอกบัว คนไทยใช้ดอกบัวเวลาไปไหนนะ',opts:[['🙏','บุญกุศล'],['💰','เงินทอง'],['⛵','การเดินทาง']],ok:0,
+   no:['','เงินทองซื้อคำนี้ไม่ได้ ต้องเกิดจากการทำดี','ไม่ได้ไปเที่ยวไหน ลองนึกถึงสิ่งที่ได้จากการทำดี'],fact:'“เต๊ก” คือบุญกุศล รวมเป็น “กงเต๊ก” การกระทำที่เป็นบุญกุศล',icon:()=>[-52,-26,0,26,52].map(a=>'<g transform="rotate('+a+' 0 24)">'+L('M0 24Q-13 2 0 -22Q13 2 0 24Z','#5a1c12','#ffcf6b',1.5)+'</g>').join('')},
+  {w:'ทำไปทำไม',z:'孝',q:'รู้ความหมายแล้ว งั้นคนทำกงเต๊กเอาไว้ทำอะไร',clue:'บนโต๊ะมีบ้านกระดาษหลังเล็ก ไม่มีใครเข้าไปอยู่ได้จริง แล้วทำให้ใครกันนะ',opts:[['🎈','แต่งบ้านวันเกิด'],['🧸','ให้เด็กไว้เล่น'],['🕯️','ทำบุญให้ผู้ล่วงลับ']],ok:2,
+   no:['งานนี้ไม่ใช่งานฉลอง คนมาเพราะคิดถึงใครบางคน','ดูเหมือนของเล่น แต่คนที่จะได้รับไม่ได้อยู่กับเราแล้ว',''],fact:'กงเต๊กเป็นพิธีทำบุญอุทิศให้ผู้ล่วงลับ ตามความเชื่อ ของกระดาษที่เผาจะส่งไปถึงคนที่เราคิดถึง เป็นวิธีบอกความกตัญญู',icon:()=>R(-20,-2,40,28,'#5a1c12')+L('M-28 0L0 -24L28 0Z','#5a1c12')+R(-5,10,10,16,'#ffcf6b')}
+ ]
+ const lantern=(x,i,s)=>{let v=words[i],lit=i<s.i||i===s.i&&s.won,now=i===s.i&&!s.won
+  return '<g class="ktSwing" style="animation-delay:-'+i*1.1+'s;transform-origin:'+x+'px 0">'+L('M'+x+' 0V34','none','#d9a53f',3)+(lit?C(x,96,88,'#ffb84a33')+C(x,96,68,'#ffcf6b44'):'')+R(x-24,32,48,10,'#d9a53f','rx="3"')+E(x,96,62,55,lit?'#ffd985':now?'#d8583a':'#7a2a22','stroke="'+(now?'#ffe08a':'#4d140e')+'" stroke-width="'+(now?4:2)+'"')+range(2).map(k=>E(x,96,20+k*22,55,'none','stroke="#4d140e44" stroke-width="2"')).join('')+R(x-24,149,48,10,'#d9a53f','rx="3"')+L('M'+(x-8)+' 160v22M'+x+' 160v28M'+(x+8)+' 160v22','none','#d9a53f',2.5)+
+   (lit?X(x,112,v.z,46,'#8b1f16'):now?at(x,92,v.icon(),0,1.05):X(x,112,'?',46,'#c9826a'))+'</g>'+(lit||i<2?R(x-58,192,116,30,lit?'#ffd277':'#3a1210','rx="10"')+X(x,213,v.w,i===2?16:20,lit?'#3b1c0c':'#ffdca0'):'')}
+ const night=s=>pic(230,R(0,0,600,230,'#260f1c')+range(26).map(i=>C(i*97%600,i*53%180,1.3,'#ffe9b0')).join('')+L('M0 6H600','none','#8a4a26',10)+[110,300,490].map((x,i)=>lantern(x,i,s)).join('')+(s.won?range(14).map(i=>'<circle class="ktSpark" style="--x:'+Math.round(Math.cos(i*.45)*120)+'px;--y:'+Math.round(Math.sin(i*.45)*90)+'px" cx="'+[110,300,490][s.i]+'" cy="96" r="4" fill="'+['#ffd34f','#ff8a5a','#fff3bd'][i%3]+'"/>').join(''):''),'โคมคำปริศนาสามดวง')
+ function start(done){
+  let st={i:0,miss:[],won:false,note:''}
+  Desk.run({k:8,html:true,st,title:'กงเต๊ก ลองเดาสิว่าคืออะไร',goal:'เดาให้ถูก โคมจะสว่างทีละดวง เดาผิดได้ ไม่เสียคะแนน',tip:'มองเงาบนโคม แล้วอ่านคำใบ้ใต้คำถามอีกครั้ง',keysText:'คลิกคำตอบที่คิดว่าใช่',badge:s=>'โคม '+(s.i+(s.won?1:0))+'/3',coach:()=>null,
+   draw:s=>{let v=words[s.i];return '<div class="kt">'+night(s)+(s.won?fact('ใช่แล้ว! '+v.opts[v.ok][1],v.fact,'next',s.i<2?'จุดโคมดวงต่อไป':'ไปส่องพระตำหนักกัน'):'<h3>'+v.q+'</h3>'+note(s.note||v.clue)+picks(v.opts,s.miss))+'</div>'},
+   key:s=>s.won||Mat.msg('คลิกคำตอบที่คิดว่าใช่'),
+   hit:(id,s)=>{let v=words[s.i]
+    if(id==='next'){if(!s.won)return;if(s.i===2)return Desk.end(()=>inside(done));s.i++;s.miss=[];s.won=false;s.note='';tone(560,.12);return tell(words[s.i].q)}
+    let i=+id.slice(1);if(s.won||s.miss.includes(i)||!v.opts[i])return
+    if(i!==v.ok){s.miss.push(i);s.note=v.no[i];tone(220,.2);return tell(v.no[i])}
+    s.won=true;[523,659,880].forEach((h,k)=>setTimeout(()=>tone(h,.35,.1),k*90));tell(v.fact)}
+  })
+  tell(words[0].q)
+ }
+
+ // ---------- ๒ ส่องเงาในพระตำหนัก ----------
+ const plane=()=>L('M-36 2Q-30 -8 -10 -8H22Q36 -6 36 2Q30 9 10 9H-26Z','#eef4f7','#5a6b76',2)+L('M-4 -2L-18 -26H-8L14 -2Z','#7fb7c9','#5a6b76',1.6)+L('M-2 5L-14 26H-4L16 5Z','#7fb7c9','#5a6b76',1.6)+L('M-32 -4L-40 -20H-32L-22 -6Z','#7fb7c9','#5a6b76',1.6)+C(24,-1,4,'#39495c')
+ const wheel=()=>C(0,0,28,'none','stroke="#4f7f98" stroke-width="5"')+range(6).map(i=>'<g transform="rotate('+i*60+')">'+L('M0 0V-28','none','#4f7f98',3)+R(-9,-36,18,12,'#9ed0e4','rx="2" stroke="#35596c" stroke-width="1.6"')+'</g>').join('')+C(0,0,6,'#35596c')+L('M-40 34H40','none','#c9853f',8)
+ const rooms3=[
+  {at:[150,126],a:()=>thing[0].a(),n:['โทรทัศน์','คอมพิวเตอร์ทรงงาน','กระจกเงา'],ok:1,hint:'มีจอและมีแป้นพิมพ์วางอยู่ข้างหน้า',why:['ทำให้บ้านดูแพง','ไว้ให้หลานเล่นเกม','เล่าว่าพระองค์ทรงงานอยู่เสมอ'],w:2,d:'ช่างจำลองห้องทรงงาน เพราะอยากเล่าว่าพระองค์ทรงงานเพื่อประชาชนอยู่เสมอ'},
+  {at:[300,126],a:()=>thing[6].a(),n:['เปียโน','โต๊ะกินข้าว','เตียงนอน'],ok:0,hint:'มีแป้นเล็ก ๆ เรียงเป็นแถว กดแล้วมีเสียง',why:['เล่าว่าพระองค์ทรงรักดนตรี','ไว้บอกเวลาสวดมนต์','ไว้ขายหาเงินทำบุญ'],w:0,d:'ในศาลาเริงมีเปียโนจิ๋ว เล่าว่าพระองค์ทรงรักดนตรี และทรงพระราชนิพนธ์เพลงไว้ ๔๘ เพลง'},
+  {at:[450,126],a:()=>thing[10].a(),n:['หุ่นไล่กา','ตุ๊กตาล้มลุก','หุ่นข้าราชบริพาร'],ok:2,hint:'เป็นคนยืนเรียบร้อย คอยดูแลงานในบ้าน',why:['ไว้เฝ้าร้านค้า','แทนผู้ถวายงานที่อยู่ดูแล','ไว้เล่นซ่อนหา'],w:1,d:'หุ่นคนแทนผู้ถวายงาน บ้านกระดาษจึงเหมือนมีคนอยู่และคอยดูแลจริง ๆ'},
+  {at:[58,74],a:plane,n:['นกอินทรี','เครื่องบินฝนหลวง','ว่าวจุฬา'],ok:1,hint:'มีปีก แต่ไม่ได้กระพือ และเคยช่วยไร่นาที่แห้งแล้ง',why:['ไว้พาลูกหลานไปเที่ยว','ไว้ประดับหลังคา','เล่าเรื่องการช่วยคนขาดน้ำ'],w:2,d:'ช่างจำลองพระราชกรณียกิจไว้ด้วย ฝนหลวงเล่าถึงการช่วยพื้นที่แห้งแล้ง'},
+  {at:[542,74],a:wheel,n:['กังหันน้ำชัยพัฒนา','ล้อเกวียน','ชิงช้าสวรรค์'],ok:0,hint:'เป็นวงล้อที่มีซองตักน้ำอยู่รอบ ๆ',why:['ไว้หมุนเล่นตอนลมแรง','เล่าเรื่องการทำน้ำเสียให้ใส','ไว้ทำให้บ้านเย็น'],w:1,d:'กังหันตักน้ำให้สัมผัสอากาศ น้ำจึงได้ออกซิเจน ช่างใส่ไว้เพื่อเล่างานที่ทรงทำให้ประชาชน'}
+ ]
+ const icons=[['①','②','③']]
+ const house=s=>pic(250,'<filter id="ktShade"><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .06  0 0 0 0 .1  0 0 0 1 0"/></filter>'+R(0,0,600,250,'#1f2446')+range(24).map(i=>C(i*83%600,i*37%70,1.2,'#fff')).join('')+E(300,252,330,26,'#33472f')+L('M52 82L122 22H478L548 82Z','#8f2f24','#4d140e',3)+range(3).map(i=>L('M'+(107-i*18)+' '+(36+i*15)+'H'+(493+i*18),'none','#6d1f15',2)).join('')+R(74,82,452,154,'#e9d9bc','stroke="#8a6a44" stroke-width="3"')+R(74,82,452,8,'#0003')+
+   rooms3.map((v,i)=>{let [x,y]=v.at,on=s.won.includes(i),now=s.pick===i,out=i>2
+    return '<g data-h="r'+i+'" class="hot" tabindex="0" role="button" aria-label="'+(on?v.n[v.ok]:'เงาปริศนาที่ '+(i+1))+'">'+(out?C(x,y,40,on?'#fff0b8':now?'#ffd277':'#57608f','stroke="'+(now?'#ff9d1e':'#d9a53f')+'" stroke-width="'+(now?5:3)+'"'):R(x-52,y-34,104,82,on?'#fff0b8':now?'#ffd277':'#6c6a86','rx="4" stroke="'+(now?'#ff9d1e':'#7a4426')+'" stroke-width="'+(now?6:5)+'"'))+'<g '+(on?'':'filter="url(#ktShade)"')+'>'+at(x,y+(out?0:4),v.a(),0,out?.8:i===1?1.2:1)+'</g>'+(on?C(x+(out?28:42),y-(out?28:26),11,'#17805f')+X(x+(out?28:42),y-(out?28:26)+5,'✓',14,'#fff'):'')+'</g>'}).join('')+
+   R(204,190,192,46,'#8b2e3a','rx="6" stroke="#5a1a20" stroke-width="2"')+range(7).map(i=>L('M'+(220+i*27)+' 192V234','none','#6d1f2b',3)).join('')+R(212,199,176,28,'#fff3d8','rx="8"')+X(300,220,'อีก ๒ อย่าง ???',20,'#8b2a1c'),'เงาของกงเต๊กในพระตำหนัก')
+ function inside(done){
+  let st={won:[],pick:-1,step:0,miss:[],note:''}
+  let open=(s,i)=>{s.pick=i;s.step=0;s.miss=[];s.note=''}
+  Desk.run({k:8,html:true,st,title:'ในพระตำหนักนี้เราจะเจอกงเต๊กอะไรบ้าง',goal:'เงาในหน้าต่างคือของกระดาษจิ๋ว เดาว่าคืออะไร และสำคัญอย่างไร',tip:'ดูรูปทรงของเงา แล้วอ่านคำใบ้ใต้คำถาม',keysText:'คลิกเงาในภาพ แล้วเลือกคำตอบ',badge:()=>'',coach:()=>null,
+   draw:s=>{let v=rooms3[s.pick],all=s.won.length===5
+    return '<div class="kt">'+house(s)+(s.step===2&&v?fact(v.n[v.ok],v.d,'back',all?'ดูสิ่งที่ค้นพบ':'ส่องเงาต่อไป'):v?'<h3>'+(s.step?v.n[v.ok]+' สำคัญอย่างไร':'เงานี้คืออะไร')+'</h3>'+note(s.note||(s.step?'ถูกแล้ว! ทีนี้ลองเดาว่าช่างใส่ชิ้นนี้ไว้เพื่ออะไร':v.hint))+picks((s.step?v.why:v.n).map((t,i)=>[icons[0][i],t]),s.miss):all?fact('ของกระดาษทุกชิ้นมีเรื่องเล่า','ช่างไม่ได้เลือกเพราะราคาแพง แต่เลือกสิ่งที่ผู้ล่วงลับรัก ใช้ และเคยทำเพื่อคนอื่น นั่นคือความสำคัญของกงเต๊ก','end','พับกงเต๊กชิ้นแรกด้วยมือเรา'):'<h3>ลองส่องดู มีเงาซ่อนอยู่ ๕ จุด</h3>'+note(s.won.length?'พบแล้ว '+s.won.length+' เหลืออีก '+(5-s.won.length)+' จุด คลิกเงาที่อยากเดาต่อ':'คลิกเงาไหนก่อนก็ได้ ทั้งในบ้านและในวงกลมด้านบน'))+'</div>'},
+   key:()=>Mat.msg('คลิกเงาในภาพเพื่อเริ่มเดา'),
+   hit:(id,s)=>{let i=+id.slice(1),v=rooms3[s.pick]
+    if(id==='end')return Desk.end(done)
+    if(id==='back'){s.pick=-1;s.step=0;return tone(520,.1)}
+    if(id[0]==='r'){if(s.won.includes(i)){s.pick=i;s.step=2;return tone(520,.1)}open(s,i);return tone(440,.12)}
+    if(!v||s.step===2||s.miss.includes(i))return
+    if(i!==(s.step?v.w:v.ok)){s.miss.push(i);s.note=s.step?'ยังไม่ใช่ ลองนึกว่าของชิ้นนี้เล่าเรื่องอะไรของพระองค์':'ยังไม่ใช่'+v.n[i]+' '+v.hint;return tone(220,.2)}
+    s.miss=[];s.note='';s.step++;tone(700,.2);if(s.step===2){s.won.push(s.pick);tone(930,.35,.1);tell(v.d)}}
+  })
+ }
+
+ // ---------- ๓ อีกสองอย่างที่วางคู่พระตำหนัก ----------
+ const duo=[['🌳','ต้นไม้คู่'],['🐕','สุนัขทรงเลี้ยง'],['🚗','รถยนต์'],['🐘','ช้าง'],['🏺','แจกันดอกไม้'],['🐈','แมว']]
+ const clues=['ไม่ได้ทำจากกระดาษ แต่ทำจากดินญี่ปุ่น ช่างค่อย ๆ ปั้นด้วยมือ','ตัวหนึ่งเล็ก อีกตัวใหญ่กว่ามาก และมีสี่ขาทั้งคู่','ได้ยินเสียงเจ้าของแล้วกระดิกหาง','เฝ้าบ้านเก่ง และเห่าได้']
+ const cloth=(x,k)=>at(x,214,L('M-46 24Q-40 -40 -14 -62Q0 -74 14 -62Q40 -40 46 24Q30 16 20 26Q8 16 -4 26Q-18 16 -28 26Q-36 18 -46 24Z','#b8434a','#6d1f2b',2)+L('M-20 -44Q-30 -10 -30 18M4 -58Q2 -20 8 18M22 -40Q32 -10 32 14','none','#8b2e3a',2.5)+X(0,-8,'?',38,'#ffe6a8'),0,k)
+ const yard=()=>R(0,0,600,260,'#bfe3ee')+E(20,186,120,22,'#a9c96f')+E(580,184,120,22,'#a9c96f')+R(0,180,600,40,'#a9c96f')+R(0,210,600,50,'#e6d3a2')+'<g transform="translate(60 -62) scale(.8 .95)">'+villa([0,1,2,3])+'</g>'
+ function riddle(){
+  let st={n:1,miss:[],won:false}
+  Desk.run({k:9,html:true,st,title:'ยังมีอีก ๒ อย่างสำคัญ',goal:'วางคู่กับกงเต๊กพระตำหนัก ลองเดาสิว่าเป็นอะไร',tip:'อ่านคำใบ้ทุกข้อ แล้วนึกถึงสิ่งที่ตรงทุกข้อ',keysText:'เปิดคำใบ้เพิ่มได้ แล้วเลือกคำตอบ',badge:s=>'คำใบ้ '+s.n+'/'+clues.length,coach:()=>null,
+   draw:s=>'<div class="kt">'+pic(260,yard()+R(0,238,600,30,'#a8683d')+(s.won?at(92,196,pup(0,full(0)),0,.86)+at(508,184,pup(1,full(1)),0,1.02):cloth(92,.78)+cloth(508,1.1)),'ผ้าคลุมของสองชิ้นข้างพระตำหนัก')+
+    (s.won?fact('ใช่แล้ว! สุนัขทรงเลี้ยงสองตัว','คุณทองแดงและคุณหลวงแจ่ม ช่างปั้นจากดินญี่ปุ่นวางคู่พระตำหนัก เพราะผูกพันกับพระองค์ ถึงตาเราปั้นบ้างแล้ว','next','ไปเลือกอุปกรณ์ปั้น'):'<ol class="ktClues">'+clues.slice(0,s.n).map(c=>'<li>'+c+'</li>').join('')+'</ol>'+(s.n<clues.length?'<button type="button" class="sm" data-h="clue">ขอคำใบ้เพิ่ม</button>':'')+picks(duo,s.miss))+'</div>',
+   key:s=>s.won||Mat.msg('เลือกคำตอบที่ตรงกับคำใบ้ทุกข้อ'),
+   hit:(id,s)=>{if(id==='next')return Desk.end(tools9)
+    if(id==='clue'){if(s.n<clues.length)s.n++;return tone(520,.1)}
+    let i=+id.slice(1);if(s.won||s.miss.includes(i))return
+    if(i!==1){s.miss.push(i);if(s.n<clues.length)s.n++;Mat.msg('ยังไม่ใช่'+duo[i][1]+' อ่านคำใบ้อีกครั้ง');return tone(220,.2)}
+    s.won=true;Mat.msg('');[523,659,784,1046].forEach((h,k)=>setTimeout(()=>tone(h,.35,.1),k*90));tell('ใช่แล้ว สุนัขทรงเลี้ยงสองตัว')}
+  });tell('ยังมีอีกสองอย่างสำคัญ วางคู่กับพระตำหนัก ลองเดาสิว่าเป็นอะไร '+clues[0])
+ }
+
+ // ---------- ๔ เลือกอุปกรณ์ ----------
+ const kitList=[['🧱','ดินญี่ปุ่น','เนื้อเบาและนุ่ม แห้งแล้วคงรูป'],['🔨','ค้อน',0,'ค้อนจะทุบดินแบน ลองหาของที่ช่วยแต่งรูปเบา ๆ'],['🥢','ไม้ปั้นดิน','ใช้ขีดขนและแต่งมุมเล็ก ๆ'],['✂️','กรรไกร',0,'กรรไกรเหมาะกับกระดาษ งานนี้ใช้มือปั้น'],['💧','ผ้าชุบน้ำ','คลุมดินไว้ ดินจะไม่แห้งเร็ว'],['🔥','ไฟแช็ก',0,'ดินชนิดนี้แห้งเองในอากาศ ไม่ต้องใช้ไฟ'],['🟩','แผ่นรองปั้น','ดินไม่ติดโต๊ะ หมุนชิ้นงานได้'],['🧵','เข็มกับด้าย',0,'เราไม่ได้เย็บผ้า ลองหาของที่ใช้กับดิน']]
+ const need=kitList.map((v,i)=>v[2]?i:-1).filter(i=>i>=0)
+ function tools9(){
+  let st={on:[],miss:[],note:'งานปั้นต้องใช้ ๔ อย่าง นึกถึงตอนนวด แต่ง เก็บดิน และรองโต๊ะ'}
+  Desk.run({k:9,html:true,st,title:'เลือกอุปกรณ์ปั้น',goal:'บนโต๊ะมีของปนกันอยู่ เลือกเฉพาะที่ใช้ปั้นดินญี่ปุ่น',tip:'ต้องมีตัวดิน ของแต่งรายละเอียด ของกันดินแห้ง และของรองโต๊ะ',keysText:'คลิกของที่คิดว่าต้องใช้',badge:s=>s.on.length+'/4',coach:()=>null,
+   draw:s=>'<div class="kt"><h3>งานปั้นต้องใช้อะไรบ้าง</h3>'+note(s.note)+'<div class="ktTools">'+kitList.map((v,i)=>'<button type="button" data-h="t'+i+'" class="'+(s.on.includes(i)?'on':'')+'" '+(s.miss.includes(i)||s.on.includes(i)?'disabled':'')+'><i>'+v[0]+'</i><b>'+v[1]+'</b>'+(s.on.includes(i)?'<small>'+v[2]+'</small>':'')+'</button>').join('')+'</div>'+(s.on.length===4?'<button type="button" class="main go" data-h="next">เริ่มปั้นตัวแรก</button>':'')+'</div>',
+   key:()=>Mat.msg('คลิกของที่คิดว่าต้องใช้'),
+   hit:(id,s)=>{if(id==='next')return Desk.end(()=>clay(0));let i=+id.slice(1),v=kitList[i];if(!v||s.on.includes(i)||s.miss.includes(i))return
+    if(!v[2]){s.miss.push(i);s.note=v[3];return tone(220,.2)}s.on.push(i);s.note=s.on.length===4?'ครบแล้ว พร้อมปั้น':'ใช่เลย '+v[1]+' '+v[2];tone(600+s.on.length*60,.2)}
+  })
+ }
+
+ // ---------- ๕ เลือกสีดิน คลึง แล้วติดทีละส่วน ----------
+ const colors=[['ทองแดง','#bd6d31'],['ขาว','#fffaf0'],['น้ำตาลเข้ม','#3f2417'],['น้ำตาลแดง','#96451f'],['ดำ','#1c1614'],['เหลือง','#f2c53d'],['ฟ้า','#5fb4dc'],['ชมพู','#ee9ab0']]
+ const pups=[
+  {n:'คุณทองแดง',parts:[
+   ['body','ลำตัว หัว และหาง',0,'สีของตัวซ่อนอยู่ในชื่อ','ชื่อ “ทองแดง” คือโลหะสีน้ำตาลส้ม',[[300,205]]],
+   ['ear','หู',0,'หูตั้งสองข้าง กลืนไปกับขนบนหัว','ใช้สีเดียวกับลำตัวได้เลย',[[270,62],[330,62]]],
+   ['eye','ตา',2,'ตาเป็นประกาย เข้มกว่าขน แต่ไม่ถึงกับดำ','นึกถึงสีช็อกโกแลตเข้ม',[[286,94],[314,94]]],
+   ['mark','ถุงเท้าและปลายหาง',1,'เหมือนใส่ถุงเท้าสะอาด ๆ ครบทั้งสี่ขา ปลายหางก็สีเดียวกัน','สีเดียวกับกระดาษที่ยังไม่ได้วาด',[[276,240],[324,240]]]],
+   d:'คุณทองแดงเป็นสุนัขพันธุ์ผสม ฉลาดและสุภาพ มีถุงเท้าขาวครบสี่ขา หางม้วนเป็นวง และปลายหางสีขาว'},
+  {n:'คุณหลวงแจ่ม',parts:[
+   ['body','ลำตัว หัว และหาง',1,'สุนัขพันธุ์เซนต์เบอร์นาร์ดเคยช่วยคนกลางหิมะ พื้นขนเป็นสีเดียวกับหิมะ','หิมะสีอะไรนะ',[[300,205]]],
+   ['ear','หูและลายรอบตา',3,'หูตกสองข้าง สีเหมือนอิฐหรือดินลูกรัง','เป็นสีน้ำตาลที่อมแดง',[[256,86],[344,86]]],
+   ['eye','ตา',2,'แววตาใจดี สีเหมือนเมล็ดกาแฟคั่ว','เข้มกว่าหู แต่ยังเป็นสีน้ำตาล',[[286,94],[314,94]]],
+   ['mark','จมูก',4,'จมูกใหญ่ เป็นสีที่เข้มที่สุดบนโต๊ะ','สีเดียวกับกลางคืนที่ไม่มีดาว',[[300,113]]]],
+   d:'คุณหลวงแจ่มเป็นสุนัขพันธุ์เซนต์เบอร์นาร์ด ตัวใหญ่กว่าคุณทองแดงมาก สีที่ใช้ปั้นในเกมอิงจากสีที่พบบ่อยของพันธุ์นี้'}
+ ]
+ const shade=(c,k)=>'#'+[1,3,5].map(i=>Math.max(0,Math.min(255,Math.round(parseInt(c.slice(i,i+2),16)*k))).toString(16).padStart(2,'0')).join('')
+ const full=b=>Object.fromEntries(pups[b].parts.map(p=>[p[0],colors[p[2]][1]]))
+ // สุนัขนั่งหันหน้า: ส่วนที่ยังไม่ปั้นเป็นเส้นประ
+ function pup(big,on){
+  let g=(k,f)=>on[k]||f,ink=k=>on[k]?shade(on[k],on[k]==='#fffaf0'?.68:.55):'#b08f66',b=g('body','#fff6e2'),bo=ink('body'),dash=k=>on[k]?'':'stroke-dasharray="5 4"',lo=on.body?shade(b,.88):'#fbeed3',hi=on.body?shade(b,1.13):'#fffaf0'
+  let mark=big?null:on.mark,sock=mark||(on.body?b:'#fff6e2'),so=mark?'#b9a284':bo
+  return (big?L('M34 40Q66 40 66 12Q66 2 58 4Q52 26 30 26Z',b,bo,2,dash('body')):L('M26 36Q56 32 52 6Q46 -14 32 -4Q24 6 34 14','none',bo,13)+L('M26 36Q56 32 52 6Q46 -14 32 -4Q24 6 34 14','none',b,9)+(mark?L('M33 -4Q24 6 34 14','none',mark,9):''))+
+   L('M-32 50Q-46 10 -20 -20Q0 -34 20 -20Q46 10 32 50Z',b,bo,2.2,dash('body'))+E(-26,40,17,15,lo,'stroke="'+bo+'" stroke-width="1.8" '+dash('body'))+E(26,40,17,15,lo,'stroke="'+bo+'" stroke-width="1.8" '+dash('body'))+
+   (big&&on.ear?L('M-34 14Q-34 -6 -20 -18Q-14 0 -22 20ZM34 14Q34 -6 20 -18Q14 0 22 20Z',on.ear):'')+
+   [-1,1].map(h=>L('M'+(h*12-8)+' 0V46H'+(h*12+8)+'V0Q'+h*12+' -8 '+(h*12-8)+' 0Z',hi,bo,1.6,dash('body'))+L('M'+(h*12-9)+' 34H'+(h*12+9)+'V48Q'+(h*12+9)+' 55 '+h*12+' 55Q'+(h*12-9)+' 55 '+(h*12-9)+' 48Z',sock,so,1.6)+L('M'+(h*12-3)+' 49v5M'+(h*12+3)+' 49v5','none',so,1.3)+(mark?E(h*32,51,11,5.5,mark,'stroke="'+so+'" stroke-width="1.4"'):'')).join('')+
+   (mark?L('M-18 -20Q-6 -8 4 -9','none',mark,6):'')+
+   (on.body?range(5).map(i=>L('M'+(-8+i*4)+' '+(-6+i%2*5)+'q1 5 0 8','none',shade(b,.78),1.4)).join(''):'')+
+   L('M-28 -46Q-28 -76 0 -76Q28 -76 28 -46Q26 -18 0 -16Q-26 -18 -28 -46Z',b,bo,2.2,dash('body'))+
+   (big&&on.ear?L('M-27 -46Q-27 -72 -6 -75Q-5 -52 -9 -40Q-18 -34 -27 -46ZM27 -46Q27 -72 6 -75Q5 -52 9 -40Q18 -34 27 -46Z',on.ear):'')+
+   E(0,-31,big?17:13,big?13:10.5,on.body?(big?'#fffdf6':shade(b,1.18)):'#fffaf0','stroke="'+bo+'" stroke-width="1.2"')+
+   [-1,1].map(h=>big?L('M'+h*22+' -68Q'+h*46+' -62 '+h*40+' -30Q'+h*31+' -20 '+h*25+' -42Z',g('ear','#fff6e2'),ink('ear'),2,dash('ear')):L('M'+h*11+' -71Q'+h*17+' -96 '+h*29+' -90Q'+h*34+' -70 '+h*26+' -58Z',g('ear','#fff6e2'),ink('ear'),2,dash('ear'))+(on.ear?L('M'+h*17+' -73Q'+h*21+' -86 '+h*27+' -83L'+h*25+' -66Z','#d99c86'):'')).join('')+
+   [-1,1].map(h=>on.eye?E(h*11,-50,5.6,6.2,on.eye,'stroke="'+shade(on.eye,.5)+'" stroke-width="1.2"')+C(h*11-1.8,-52.4,2,'#fff')+C(h*11+1.8,-47.8,1,'#ffffffaa'):E(h*11,-50,5.4,6,'none','stroke="#b08f66" stroke-width="1.8" stroke-dasharray="3 3"')).join('')+
+   (big?(on.mark?E(0,-38,7.4,5.4,on.mark)+E(-2,-40,2.2,1.3,'#ffffff99'):E(0,-38,7,5,'none','stroke="#b08f66" stroke-width="1.8" stroke-dasharray="3 3"')):on.body?E(0,-37,5.8,4.2,'#1f1512')+E(-1.6,-38.6,1.7,1,'#ffffff99'):'')+
+   (on.body?L('M0 -32V-27M-8 -26Q-4 -21 0 -27Q4 -21 8 -26','none',shade(b,big?.5:.45),1.7)+(on.eye?L('M-3.4 -24Q0 -14 3.4 -24Z','#e0798a'):''):'')
+ }
+ const S=1.9,OX=300,OY=189
+ function clay(b){
+  let v=pups[b],st={p:0,phase:'color',on:{},miss:[],roll:0,put:[],last:null,note:'',wrong:null,key:0}
+  let part=()=>v.parts[st.p],goal=()=>part()[0]==='body'?900:420
+  let look=()=>{let o={...st.on},p=part();if(st.wrong!=null&&p)o[p[0]]=colors[st.wrong][1];return o}
+  let bench=()=>{let p=part(),body=R(0,0,600,300,'#f4e3bd')+R(0,226,600,74,'#a8683d')+E(300,280,120,14,'#0002')+R(196,272,208,12,'#5c9a77','rx="5"')
+   if(st.phase==='roll'){let k=st.roll/goal(),c=colors[p[2]][1],r=p[0]==='body'?64:44;return body+at(300,150,'<g id="ktBall">'+ball(k,c,r)+'</g>')+L('M196 226Q300 262 404 226','none','#8b4a1c66',4,'stroke-dasharray="8 8"')}
+   return body+at(OX,OY,pup(b,look()),0,S)+(st.phase==='put'?p[5].map(([x,y],i)=>st.put.includes(i)?'':'<g data-h="p'+i+'" class="hot" tabindex="0" role="button" aria-label="ติด'+p[1]+'จุดที่ '+(i+1)+'">'+C(x,y,p[0]==='body'?44:p[0]==='eye'?15:22,'#ffffff66','stroke="#d2551f" stroke-width="3" stroke-dasharray="6 5"')+'</g>').join(''):'')}
+  let ball=(k,c,r)=>{let w=1+(1-k)*.42*Math.sin(st.roll/34),lump=(1-k)*.2,pts=range(24).map(i=>{let a=i/24*Math.PI*2,q=r*(1+lump*(Math.sin(a*3+1)+Math.sin(a*2)*.6));return [Math.cos(a)*q*w,Math.sin(a)*q/w]}),d='M'+pts.map((q,i)=>{let n=pts[(i+1)%24];return (i?'Q':((q[0]+pts[23][0])/2).toFixed(1)+' '+((q[1]+pts[23][1])/2).toFixed(1)+'Q')+q.map(x=>x.toFixed(1)).join(' ')+' '+((q[0]+n[0])/2).toFixed(1)+' '+((q[1]+n[1])/2).toFixed(1)}).join('')+'Z'
+   return E(0,r*1.05,r*1.1,9,'#0002')+L(d,c,shade(c,.6),2.5)+E(-r*.32,-r*.36,r*.26,r*.16,'#ffffff66')+'<g transform="rotate('+(st.roll*.7).toFixed(1)+')">'+L('M'+-r*.4+' '+r*.2+'q'+r*.2+' '+r*.2+' '+r*.4+' 0','none',shade(c,.75),2.5)+'</g>'}
+  let html=()=>{let p=part()
+   if(!p)return '<div class="kt">'+pic(300,bench(),v.n)+fact(v.n+' เสร็จแล้ว',v.d,'next',b?'นำไปวางคู่พระตำหนัก':'ปั้นอีกตัวที่ใหญ่กว่า')+'</div>'
+   let q={color:'ส่วนที่ '+(st.p+1)+' ปั้น'+p[1]+' ควรใช้ดินสีอะไร',roll:'คลึงดินสี'+colors[p[2]][0]+'ให้กลมเนียน',put:'นำไปติดเป็น'+p[1]}[st.phase]
+   return '<div class="kt">'+pic(300,bench(),'โต๊ะปั้น'+v.n).replace('class="ktPic"','class="ktPic'+(st.phase==='roll'?' roll':'')+'"')+'<h3>'+q+'</h3>'+(st.phase==='color'?note(st.note||'ใบ้ให้: '+p[3])+'<div class="ktClay">'+colors.map(([n,c],i)=>'<button type="button" data-h="c'+i+'" '+(st.miss.includes(i)?'disabled':'')+' style="--c:'+c+'"><i></i><b>'+n+'</b></button>').join('')+'</div>':st.phase==='roll'?note('กดค้างที่ก้อนดิน แล้วถูไปมา หรือกด Space ซ้ำ ๆ')+'<div class="ktBar"><i style="width:'+Math.round(st.roll/goal()*100)+'%"></i></div>':note('คลิกตำแหน่งที่ควรติดบนตัวสุนัข'))+'</div>'}
+  let shown=''
+  let grow=n=>{if(st.phase!=='roll')return;let was=Math.floor(st.roll/90);st.roll+=n;if(Math.floor(st.roll/90)>was)tone(180+st.roll/6,.06,.05);if(st.roll>=goal()){st.phase='put';st.last=null;tone(740,.2)}}
+  let place=i=>{let p=part();if(st.phase!=='put'||st.put.includes(i)||!p[5][i])return;st.put.push(i);tone(480+st.put.length*80,.18);if(st.put.length<p[5].length)return
+   st.on[p[0]]=colors[p[2]][1];Mat.msg(p[1]+'เข้าที่แล้ว');st.p++;st.phase='color';st.miss=[];st.put=[];st.roll=0;st.note='';if(!part()){Mat.msg('');[523,659,880].forEach((h,k)=>setTimeout(()=>tone(h,.35,.1),k*90));tell(v.d)}}
+  Desk.run({k:9,html:true,st,title:'ปั้น'+v.n,goal:'เลือกสีดินให้ถูกจากคำใบ้ คลึงให้เนียน แล้วติดทีละส่วน',tip:'อ่านคำใบ้สีใต้คำถาม ลองผิดได้ คำใบ้จะชัดขึ้น',keysText:'คลิกเลือกสี • กดค้างแล้วถูเพื่อคลึง • คลิกเพื่อติด',badge:s=>'ตัวที่ '+(b+1)+'/2 • '+Math.min(4,s.p)+'/4 ส่วน',coach:()=>null,
+   draw:()=>'<div id="ktRoot"></div>',
+   // วาดใหม่เฉพาะตอนเปลี่ยนขั้น ระหว่างคลึงขยับแค่ก้อนดิน นิ้วบนจอสัมผัสจะได้ไม่หลุด
+   paint:(s,el)=>{let k=[s.p,s.phase,s.miss,s.put,s.wrong,s.note].join('|'),r=el.querySelector('#ktRoot');if(k!==shown||!r.firstChild){shown=k;r.innerHTML=html();return}
+    if(s.phase==='roll'){let p=part();r.querySelector('#ktBall').innerHTML=ball(s.roll/goal(),colors[p[2]][1],p[0]==='body'?64:44);r.querySelector('.ktBar i').style.width=Math.round(s.roll/goal()*100)+'%'}},
+   down:(x,y,s)=>{if(s.phase==='roll')s.last=[]},
+   move:(x,y,s,e)=>{if(!s.last||s.phase!=='roll')return;let q=[e.clientX,e.clientY];if(s.last.length)grow(Math.min(60,Math.hypot(q[0]-s.last[0],q[1]-s.last[1])));if(s.last)s.last=q},
+   up:(x,y,s)=>{s.last=null},
+   key:s=>{if(s.phase==='roll')grow(70);else if(s.phase==='put')place(part()[5].findIndex((_,i)=>!s.put.includes(i)));else Mat.msg('อ่านคำใบ้ แล้วเลือกสีดิน')},
+   hit:(id,s)=>{if(id==='next')return Desk.end(()=>b?together():clay(1))
+    let i=+id.slice(1),p=part();if(!p)return
+    if(id[0]==='p')return place(i)
+    if(s.phase!=='color'||s.wrong!=null||s.miss.includes(i))return
+    if(i===p[2]){s.phase='roll';s.note='';return tone(660,.2)}
+    // ลองผิดได้: เห็นสีที่เลือกบนตัวสุนัขครู่หนึ่ง
+    s.wrong=i;s.note='ลองสี'+colors[i][0]+'ดูก่อน…';tone(220,.2)
+    setTimeout(()=>{s.wrong=null;s.miss.push(i);s.note='สี'+colors[i][0]+'ยังไม่ใช่ ใบ้เพิ่ม: '+p[4];if(Desk.o?.st===s)Desk.draw()},1000)}
+  });tell('ปั้น'+v.n+' '+v.parts[0][3])
+ }
+ function together(){
+  let end=()=>Desk.end(()=>{let d=P.d;Object.assign(d,{correct:true,turn:0,wall:2,roof:true,lift:false,tool:1,dogs:true,book:true,palace:0});P.stampIt(1);P.sync();cardAfter(9,'P.build()')})
+  Desk.run({k:9,html:true,title:'ครบชุดกงเต๊กพระตำหนัก',goal:'บ้านจากกระดาษ คู่กับสุนัขทรงเลี้ยงที่เราปั้นเอง',keysText:'กดปุ่ม หรือ Enter / Space bar เพื่อไปต่อ',coach:()=>null,
+   draw:()=>'<div class="kt">'+pic(260,yard()+R(0,238,600,30,'#a8683d')+at(92,196,pup(0,full(0)),0,.86)+at(508,184,pup(1,full(1)),0,1.02)+R(28,239,128,21,'#fff3d8','rx="6"')+X(92,256,'คุณทองแดง',18)+R(438,239,140,21,'#fff3d8','rx="6"')+X(508,256,'คุณหลวงแจ่ม',18),'พระตำหนักกับสุนัขทรงเลี้ยงสองตัว')+fact('ทำไมต้องมีทั้งสองตัว','ช่างใส่ผู้ที่ผูกพันกับพระองค์ไว้ด้วย กงเต๊กชุดนี้จึงเล่าทั้งงาน บ้าน และความรัก','next','เก็บเข้ากล่องถวาย')+'</div>',
+   hit:id=>{if(id==='next')end()}})
+ }
+ return {start,inside,riddle,tools:tools9,clay,together,pup}
+})()
+
+// ผ่านเกมเดาแล้ว จึงชวนไปโต๊ะพระตำหนัก
+{let old=resultCard;resultCard=function(k,d){old(k,d);if(k!==8||visitor.done.includes(9))return;$('#missionResult')?.insertAdjacentHTML('afterend',info('<b>ไปต่อที่โต๊ะกงเต๊กพระตำหนัก วังไกลกังวล</b><br>คุณเดาของข้างในได้แล้ว ลองไปสร้างพระตำหนักด้วยมือเอง ยังมีอีก ๒ อย่างให้ทายอยู่ที่นั่น'))}}
 
 </script><script>/* steer.js */
 // มองรอบตัว ประตูทางออกร้าน และเส้นนำทางไปกระดานพระราชกรณียกิจ
