@@ -8,7 +8,7 @@ function display(i,html,wide=true){openBox('<small>๐'+(i%4+1)+' / ๐๔</smal
 function finish(i,detail){
  if(!visitor.done.includes(i)){win(i);visitor.done.push(i);eventLog('ผ่านกิจกรรม');refreshHUD()}
  let done=counts(visitor.done)[zone]===4
- openBox(done?'ประทับตราในสมุดแล้ว':'ผ่านกิจกรรมที่ '+(i%4+1),'<div class="centered">'+(done?'<span class="stamp">'+(zone?'◉':'✿')+'<br>'+zones[zone]+'</span>':'')+'</div>'+info(detail)+(done?'<p>'+(zone?'เสียงดนตรีบอกเวลาได้ และยังบอกความคิดถึงได้ด้วย อยากเก็บเสียงใดไว้ในสมุดของเรา':'คุณตาฝากไว้ว่า ทุกครั้งที่หลานตั้งใจอ่านออกเสียงชัด ๆ และเลือกคำให้ตรงความหมาย หลานก็กำลังช่วยดูแลภาษาไทย')+'</p>':'')+row((done?btn('เปิดสมุดเดินทาง','journal()','main')+portalLink():btn('ไปกิจกรรมถัดไป','nextPoint()','main'))+btn('เดินชมต่อ','closeBox()')+btn('กลับเมือง','lobby()')))
+ openBox(done?(needsExit()?'ครบ 4 จุด • เหลือภารกิจเช็กเอาต์':'ประทับตราในสมุดแล้ว'):'ผ่านกิจกรรมที่ '+(i%4+1),'<div id="missionResult" class="centered">'+(done&&!needsExit()?'<span class="stamp">'+(zone?'◉':'✿')+'<br>'+zones[zone]+'</span>':'')+'</div>'+info(detail)+(done?'<p>'+(zone?'เสียงดนตรีบอกเวลาได้ และยังบอกความคิดถึงได้ด้วย อยากเก็บเสียงใดไว้ในสมุดของเรา':'คุณตาฝากไว้ว่า ทุกครั้งที่หลานตั้งใจอ่านออกเสียงชัด ๆ และเลือกคำให้ตรงความหมาย หลานก็กำลังช่วยดูแลภาษาไทย')+'</p>':'')+row((needsExit()?exitLink(zone):done?btn('เปิดสมุดเดินทาง','journal()','main')+portalLink():btn('ไปกิจกรรมถัดไป','nextPoint()','main'))+btn('เดินชมต่อ','closeBox()')+btn('กลับเมือง','lobby()')))
 }
 function wrong(s){penalty();notify(s)}
 function tableAction(key,val){if(room)send({op:'action',key,val})}
@@ -72,8 +72,8 @@ function instruments(){
  if(l.challenge===undefined)l.challenge=Math.floor(Math.random()*3)
  if(!l.discovered){let clue=hints[l.challenge];display(4,'<h3>เสียงนี้มาจากเครื่องใด</h3>'+info(clue)+row(listen(clue,'ฟังคำใบ้')+btn('ฟังเสียงสังเคราะห์','hit('+[0,1,4][l.challenge]+')'))+btn('ลากเครื่องดนตรีให้ตรงคำบรรยาย','Mat.music()','main')+btn('ทดลองเล่นเครื่องดนตรีก่อน','lesson.discovered=true;instruments()','sm'),false);return}
  
- let side=info(['ระนาดเอกดำเนินทำนองอย่างคล่องแคล่ว','ฆ้องวงใหญ่บรรเลงทำนองหลักให้เพื่อนในวง','ตะโพนกำกับจังหวะหน้าทับด้วยมือทั้งสอง'][l.q])+(i<3?'<p>ลองเล่นให้ครบสามชิ้น • '+i+'/3</p>':btn('ลากเครื่องดนตรีเข้าวง','Mat.music()','main'))
- display(4,'<div class="split"><div>'+plot+'<p>'+hints[l.q]+' '+listen(hints[l.q],'ฟังคำใบ้')+'</p><small>เสียงทดลองสังเคราะห์ ใช้เปรียบเทียบจังหวะเท่านั้น</small></div><div>'+row([0,1,4].map((v,j)=>btn((l.heard.includes(j)?'✓ ':'')+band[v],'hear('+j+')',l.q===j?'on':'')).join(''))+side+info('ปี่พาทย์พิธี • ปี่ในและตะโพน<br>ปี่พาทย์นางหงส์เครื่องใหญ่ • ปี่ชวาและกลองทัดคู่ ไม่มีตะโพน')+row(clipBtn(1)+clipBtn(2))+'</div></div>');showModel('band',k,'','#model',j=>{hit(k,j);if(!l.heard.includes(l.q))hear(l.q)})
+ let side=info(['ระนาดเอกดำเนินทำนองอย่างคล่องแคล่ว ผืนระนาดแบบดั้งเดิมมี 21 ลูก ร้อยด้วยเชือกแขวนบนราง','ฆ้องวงใหญ่บรรเลงทำนองหลักให้เพื่อนในวง','ตะโพนกำกับจังหวะหน้าทับด้วยมือทั้งสอง'][l.q])+(i<3?'<p id="listenProgress">ลองเล่นให้ครบสามชิ้น • '+i+'/3</p>':btn('ลากเครื่องดนตรีเข้าวง','Mat.music()','main'))
+ display(4,'<div class="split"><div>'+(k===0?ranatBoard()+row(btn('บันทึกเกร็ดความรู้ลงในสมุด','journal(1,true)','sm')):plot)+'<p>'+hints[l.q]+' '+listen(hints[l.q],'ฟังคำใบ้')+'</p><small>เสียงทดลองสังเคราะห์ ใช้เปรียบเทียบจังหวะเท่านั้น</small></div><div>'+row([0,1,4].map((v,j)=>btn((l.heard.includes(j)?'✓ ':'')+band[v],'hear('+j+')',l.q===j?'on':'')).join(''))+side+info('ปี่พาทย์พิธี • ปี่ในและตะโพน<br>ปี่พาทย์นางหงส์เครื่องใหญ่ • ปี่ชวาและกลองทัดคู่ ไม่มีตะโพน')+row(clipBtn(1)+clipBtn(2))+'</div></div>');if(k!==0)showModel('band',k,'','#model',j=>{hit(k,j);if(!l.heard.includes(l.q))hear(l.q)})
 }
 function hear(i){lesson.q=i;if(!lesson.heard.includes(i))lesson.heard.push(i);instruments();hit([0,1,4][i])}
 function clockGame(){

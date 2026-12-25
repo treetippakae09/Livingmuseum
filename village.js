@@ -1,6 +1,6 @@
-const gates=[[-5,-6],[9,-4],[0,-34],[-7,5]]
+const gates=[[-14,-1.5],[14,-29.6],[0,-53.4],[14,-1.5]]
 function gatePose(i){
- const [x,z]=gates[i],angle=i===3 ? .80 : 0
+ const [x,z]=gates[i],angle=0
  return [x-4.12*Math.sin(angle),z-4.12*Math.cos(angle),angle]
 }
 function onHouse(i,x,z,margin=0){
@@ -52,25 +52,26 @@ function temple(parent,x,z,tint,scale=1){
 }
 function surroundings(s){
  let rig=group(s),plaza=group(s),paves=[0x927263,0x9a7765,0xa3826f],foliage=[0x1e5453,0x31756a,0x255452,0x37745b]
- s.background=new T.Color(0x0f3649);s.fog=new T.FogExp2(0x164450,.021)
+ s.background=new T.Color(0x0f3649);s.fog=new T.FogExp2(0x2a5f66,.0125)
  let bg=getComputedStyle($('#sky')).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/)
  if(bg&&(location.protocol!=='file:'||bg[1].startsWith('data:'))){
  let tex=new T.TextureLoader().load(bg[1]);tex.wrapS=T.MirroredRepeatWrapping;tex.repeat.set(3,1);tex.colorSpace=T.SRGBColorSpace
- let panorama=mesh(s,new T.CylinderGeometry(75,75,78,64,1,true),new T.MeshBasicMaterial({map:tex,side:T.BackSide,fog:false}),0,2,-12);panorama.rotation.y=1.02
+ let panorama=mesh(s,new T.CylinderGeometry(105,105,104,64,1,true),new T.MeshBasicMaterial({map:tex,side:T.BackSide,fog:false}),0,6,-24);panorama.rotation.y=1.02
  }
- let water=box(s,0x14667a,0,-.59,0,100,.25,122);water.material.roughness=.2
+ let water=box(s,0x14667a,0,-.59,-24,190,.25,190);water.material.roughness=.2
  promenade(s,plaza,rig);batch(plaza);batch(rig)
- const dots=[];for(let i=0;i<240;i++)dots.push((Math.random()-.5)*37,Math.random()*10,Math.random()*52-37)
+ const dots=[];for(let i=0;i<240;i++)dots.push((Math.random()-.5)*58,Math.random()*10,Math.random()*76-62)
  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(dots,3))
  let lights=put(s,new T.Points(geo,new T.PointsMaterial({color:0xffdf85,size:.052,transparent:true,opacity:.94})))
  return {plaza,lights}
 }
 function lobby(){
+ if(exitGuard(lobby,'กลับเมือง'))return
  if(zone>=0)eventLog('ออก');stopFitting();destroyWorld();zone=-1;closeBox();tools();camStyle=1;startTune()
  stage.innerHTML='<canvas class="walk" id="street"></canvas><section hidden id="townFallback" class="center"><div class="panel"><h2>เมืองจารึกรัก</h2>'+paperDoll(outfit(visitor.look))+'<p>เครื่องนี้ไม่มี WebGL 2 • เลือกเรือนเพื่อทำกิจกรรมได้</p>'+grid(rooms.map((n,i)=>btn(n,'enter('+i+')')).join(''))+btn('ร้านค้า','shop()')+btn('แต่งตัว','wardrobe()')+btn('สิ้นสุดการชม','endVisit()')+'</div></section>'
  hud.innerHTML='<div class="glass status"><strong>เมืองจารึกรัก</strong><small id="lobbyMode">'+modeText()+'</small></div>'+'<div class="trail" id="trail">เดินตามทาง หรือแตะป้ายเรือนเพื่อเดินไปที่ประตู</div><div class="arrowpad"><span></span>'+['↑','','←','↓','→'].map((v,j)=>v?btn(v,'','','onpointerdown="keys.Key'+'W ASD'[j]+'=1" onpointerup="keys={}" onpointerleave="keys={}"'):'<span></span>').join('')+'</div><div class="dock glass">'+[['map','แผนที่','townMap()'],['bag','แต่งตัว','wardrobe()'],['book','สมุด','journal()'],['group','กลุ่ม','groupBox()'],['camera','ถ่ายภาพ','photo()'],['home','ทางออก','townExit()']].map(([k,l,f])=>btn(icon(k)+l,f)).join('')+'</div>'
  hud.innerHTML+=btn('แวะชม','viewStop(world.scenic)','sightBtn','id="sightBtn" hidden');installHUD();let el=$('#street'),r;try{r=renderer(el)}catch{el.hidden=true;$('#townFallback').hidden=false;return}
- let s=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.09,140),sun=lighting(s);sun.intensity=1.26
+ let s=new T.Scene(),camera=new T.PerspectiveCamera(54,1,.09,230),sun=lighting(s);sun.intensity=1.26
  let {plaza,lights}=surroundings(s),player=avatar(s,visitor.look)
  let w=world={r,s,camera,el,player,others:new Map(),town:true,route:[],dest:-1,scenic:-1,x:0,z:11.1,angle:0,pitch:.29,dir:PI,goal:null,near:-1,zoom:1}
  let shadow=cyl(s,0x20141a,0,.104,0,.48,.014);shadow.scale.z=.68;shadow.material.transparent=true;shadow.material.opacity=.42
@@ -91,25 +92,25 @@ function lobby(){
  el.onpointercancel=()=>drag=null;el.onwheel=e=>{e.preventDefault();w.zoom=Math.max(.7,Math.min(1.36,w.zoom+e.deltaY*.001))}
  let last=0,foot=0
  function frame(t){
- if(world!==w)return;w.frame=requestAnimationFrame(frame);if(t-last<(quality?24:40)||document.hidden||modal.open)return
+ if(world!==w)return;w.frame=requestAnimationFrame(frame);if(t-last<(quality?24:40)||document.hidden||modal.open||Mat.opened)return
  let dt=Math.min(.06,(t-last)/1000);last=t
  let a=+(keys.KeyD||keys.ArrowRight||0)-(keys.KeyA||keys.ArrowLeft||0),b=+(keys.KeyW||keys.ArrowUp||0)-(keys.KeyS||keys.ArrowDown||0)
  let sn=Math.sin(w.angle),cs=Math.cos(w.angle),vx=a*cs+b*sn,vz=a*sn-b*cs
  if(a||b){w.goal=null;w.route=[];w.dest=-1}
  if(w.goal){
  vx=w.goal[0]-w.x;vz=w.goal[1]-w.z
- if(Math.hypot(vx,vz)<.095){w.goal=w.route.shift();if(!w.goal&&w.dest>=4){let n=w.dest-4;w.dest=-1;viewStop(n);return}vx=0;vz=0}
+ if(Math.hypot(vx,vz)<.095){w.goal=w.route.shift();if(!w.goal&&w.dest>=4){let n=w.dest-4;w.dest=-1;if(n>=100)arriveAt(w,n);else viewStop(n);return}vx=0;vz=0}
  }
  let v=Math.hypot(vx,vz)
- if(v>.001){let speed=Math.min(v,dt*(w.goal?6.7:4.95))
+ if(v>.001){let speed=Math.min(v,dt*(movingFast(w)?9.4:w.goal?7.8:5.4)*(hasGear('shoes')?1.3:1))
  let nx=w.x+vx/v*speed,nz=w.z+vz/v*speed,ox=w.x,oz=w.z
  if(canStroll(nx,nz)){w.x=nx;w.z=nz}else if(canStroll(nx,w.z))w.x=nx;else if(canStroll(w.x,nz))w.z=nz
  if(w.goal&&ox===w.x&&oz===w.z){w.goal=null;w.route=[];w.dest=-1}
  w.dir=Math.atan2(vx,vz);if(t-foot>360){tone(123,.09,.033);foot=t}}
- w.near=-1;for(let i of [0,1,2,3]){let [x,z]=gates[i],distance=Math.hypot(w.x-x,w.z-z);if(distance<2.77)w.near=i;if(distance<1.16&&(!w.goal||w.dest===i)){if(i===3){if(!w.shopped){w.shopped=true;w.goal=null;w.route=[];w.dest=-1;shop();return}}else{enter(i);return}}if(i===3&&distance>2)w.shopped=false}
- player.position.set(w.x,.115,w.z);player.rotation.y=w.dir;player.pose(t,v>.001?1:0,t<(w.wave||0));shadow.position.set(w.x,.104,w.z)
+ w.near=-1;for(let i of [0,1,2,3]){let [x,z]=gates[i],distance=Math.hypot(w.x-x,w.z-z);if(distance<2.77)w.near=i;if(distance<1.16&&!w.sitting&&(!w.goal||w.dest===i)){if(i===3){if(!w.shopped){w.shopped=true;w.goal=null;w.route=[];w.dest=-1;shop();return}}else{enter(i);return}}if(i===3&&distance>2)w.shopped=false}
+ player.position.set(w.x,.115,w.z);stride(w,t,v>.001,w.dir);shadow.position.set(w.x,.104,w.z)
  w.scenic=detours.findIndex(([x,z])=>Math.hypot(x-w.x,z-w.z)<3.9)
- let stop=$('#sightBtn');stop.hidden=w.scenic<0;if(w.scenic>=0)stop.textContent='Enter • แวะชม '+detours[w.scenic][2]
+ let stop=$('#sightBtn');stop.hidden=w.scenic<0||!!w.talk;if(w.scenic>=0)stop.textContent='Enter / Space • แวะชม '+detours[w.scenic][2]
  let narrow=Math.min(1,Math.max(0,(1.04-camera.aspect)/.59))
  let street=narrow*Math.min(1,Math.max(0,(w.z-1)/6))*Math.max(0,1-Math.abs(w.x)/7)*Math.max(0,cs)
  let dist=7.4*w.zoom*(camera.aspect<1?1.15:1)+street*2.65
@@ -119,19 +120,20 @@ function lobby(){
  for(let k=1;k<=12;k++)if(onHouse(v.userData.gate,w.x-sn*dist*k/12,w.z+cs*dist*k/12,.26))v.visible=false}
  camera.position.set(w.x-sn*dist,1.34+Math.tan(w.pitch)*dist,w.z+cs*dist)
  camera.lookAt(w.x+2*sn-street*2.65,1.13,w.z-2*cs);camera.updateMatrixWorld()
+ clearView(w)
  const project=(...a)=>worldPin(w,...a)
- $('#trail').textContent=w.near>=0?'กด Enter หรือเดินเข้าวงแสง • '+(rooms[w.near]||'ร้านค้า'):w.goal?'กำลังเดิน • กดปุ่มลูกศรเพื่อเปลี่ยนทาง':w.z>=6?'ร้านค้าอยู่ทางซ้าย • ตามทางสีม่วงหรือแตะป้ายร้านค้า':'แตะป้ายบนเรือนเพื่อเดินไปที่ประตู • M เปิดแผนที่'
+ $('#trail').textContent=w.near>=0?'กด Enter หรือ Space เพื่อเข้า • '+(rooms[w.near]||'ร้านค้า'):w.goal?'กำลังเดิน • กดปุ่มลูกศรเพื่อเปลี่ยนทาง':townHint(w)
  if(!still){lights.position.y=Math.sin(t*.0008)*.33;lights.rotation.y=t*.000024}
- showPeers(w,t,project);localPeople(w,t,project);playerTag(w);r.render(s,camera)
+ showPeers(w,t,project);townLife(w,t);localPeople(w,t,project);playerTag(w);r.render(s,camera)
  }
- tools();frame(100);syncState()
+ tools();frame(100);syncState();if(!visitor.flags.prologue)prologue()
 }
 function showPeers(w,t,project){
  for(let [id,o] of w.others)if(!peers[id]||peers[id].zone!==zone||blocked.has(id)||JSON.stringify(o.look)!==JSON.stringify(outfit(peers[id].look))){w.s.remove(o);free(o);o.tag.remove();w.others.delete(id)}
  for(let [id,v] of Object.entries(peers)){if(v.zone!==zone||blocked.has(id))continue;let o=w.others.get(id)
  if(!o){o=avatar(w.s,v.look);o.tag=document.createElement('span');o.tag.className='label';hud.append(o.tag);w.others.set(id,o)}
  let moving=Math.hypot(o.position.x-v.x,o.position.z-v.z)>.09
- o.position.lerp(new T.Vector3(v.x,w.town?.115:0,v.z),.26);o.rotation.y=PI-v.angle;o.pose(t,moving?1:0,v.wave);o.tag.textContent=v.nick+(v.wave?' • สวัสดี':'');project(o.tag,o.position.x,2.52,o.position.z)
+ o.position.lerp(new T.Vector3(v.x,w.town?.115:0,v.z),.26);o.rotation.y=PI-v.angle;o.pose(t,moving?(v.running?1.6:1):0,v.wave,false,v.sitting);o.tag.textContent=v.nick+(v.wave?' • สวัสดี':'');project(o.tag,o.position.x,2.52,o.position.z)
  }
 }
 function townExit(){openBox('ออกจากเมือง',row(rateButton()+btn('กลับหน้าหนังสือและเก็บความคืบหน้า','home()','main')+btn('สิ้นสุดการชมและล้างสมุดเครื่องนี้','endVisit()')))}

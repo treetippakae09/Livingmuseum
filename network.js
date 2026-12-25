@@ -17,6 +17,7 @@ function save(){
 }
 function eventLog(type){
  if(!visitor||zone<0)return;save()
+ if(type==='ผ่านกิจกรรม'||(type==='เข้า'&&visitor.done.length>=2))askAfterPlay()
  if(mode==='local'&&type==='เข้า'){let a=db.get('entries',[0,0,0]);a[zone]++;db.set('entries',a)}
  if(mode!=='cloud')return
  outbox.push({op:'event',id:visitor.id,token:visitor.token,event:uid(),zone:zone+1,type,done:visitor.done.slice()})
@@ -28,17 +29,17 @@ async function flush(){
   try{await api(outbox[0])}
   catch(e){
    // An outdated web app may reject ratings. Keep the ballot and allow notes and visits to sync.
-   if(outbox[0].op==='rate'&&outbox.some(q=>q.op!=='rate')){
+   if(['rate','checkout'].includes(outbox[0].op)&&outbox.some(q=>!['rate','checkout'].includes(q.op))){
     outbox.push(outbox.shift());db.set('pending',outbox);continue
    }
    throw e
   }
   outbox.shift();db.set('pending',outbox);ratingStatus()
  }}
- catch(e){notify(e.message+' • รอส่งความคืบหน้าอีกครั้ง')}finally{sending=false;statusLine();noteStatus();ratingStatus()}
+ catch(e){notify(e.message+' • รอส่งความคืบหน้าอีกครั้ง')}finally{sending=false;statusLine();noteStatus();ratingStatus();syncExitLabel()}
 }
 addEventListener('online',flush);setInterval(flush,45000)
-addEventListener('pagehide',()=>{let rating=outbox.filter(q=>q.op==='rate').pop();if(rating&&SETTINGS.sheetsURL)navigator.sendBeacon?.(SETTINGS.sheetsURL,JSON.stringify(rating));if(mode==='cloud'&&visitor){let n=outbox.filter(q=>q.op==='note'&&q.id===visitor.id).pop();if(n)navigator.sendBeacon?.(SETTINGS.sheetsURL,JSON.stringify(n))}if(zone>=0&&mode==='cloud'){eventLog('ออก');if(navigator.sendBeacon)navigator.sendBeacon(SETTINGS.sheetsURL,JSON.stringify(outbox.at(-1)))}leaveRoom()})
+addEventListener('pagehide',()=>{if(SETTINGS.sheetsURL)for(let q of outbox.filter(q=>q.op==='checkout').slice(-3))navigator.sendBeacon?.(SETTINGS.sheetsURL,JSON.stringify(q));let rating=outbox.filter(q=>q.op==='rate').pop();if(rating&&SETTINGS.sheetsURL)navigator.sendBeacon?.(SETTINGS.sheetsURL,JSON.stringify(rating));if(mode==='cloud'&&visitor){let n=outbox.filter(q=>q.op==='note'&&q.id===visitor.id).pop();if(n)navigator.sendBeacon?.(SETTINGS.sheetsURL,JSON.stringify(n))}if(zone>=0&&mode==='cloud'){eventLog('ออก');if(navigator.sendBeacon)navigator.sendBeacon(SETTINGS.sheetsURL,JSON.stringify(outbox.at(-1)))}leaveRoom()})
 async function checkin(form,guest=false){
  let f=Object.fromEntries(new FormData(form)),button=form.querySelector('button.main')
  let general=f.general==='yes',org=general?'—':String(f.org||'').trim(),name=String(f.name||'').trim(),kind=general?'บุคคลทั่วไป':'องค์กร'
@@ -72,14 +73,15 @@ function admin(){
 }
 function dashboard(rows,metrics){
  let headers=['เวลาเข้า','ชื่อผู้ใช้','องค์กร','ประเภท','โซน 1','โซน 2','โซน 3'],visible=[]
- openBox('ทะเบียนผู้เข้าชม',btn('ดูสถิติและความพึงพอใจ','','main','id="viewStats"')+'<p>'+ (SETTINGS.sheetsURL?'ข้อมูลจาก Google Sheets':'ข้อมูลทดลองในเครื่องนี้')+' • '+rows.length+' รายการ • ผ่านครบทั้งสามโซน '+rows.filter(r=>+r[5]+ +r[6]+ +(r[7]||0)===12).length+' รายการ</p><input id="filter" placeholder="ค้นหาชื่อ องค์กร หรือประเภท"><div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody id="rows"></tbody></table></div><div class="row">'+btn('ดาวน์โหลด CSV','exportRows()')+btn('ออกจากระบบ','closeBox()')+'</div>',true)
+ openBox('ทะเบียนผู้เข้าชม',btn('ดูสถิติและความพึงพอใจ','','main','id="viewStats"')+btn('สรุปความรู้ท้ายโซน','','exitLink','id="reviewExits"')+'<p>'+ (SETTINGS.sheetsURL?'ข้อมูลจาก Google Sheets':'ข้อมูลทดลองในเครื่องนี้')+' • '+rows.length+' รายการ • ทำครบ 12 ภารกิจหลัก '+rows.filter(r=>+r[5]+ +r[6]+ +(r[7]||0)===12).length+' รายการ</p><input id="filter" placeholder="ค้นหาชื่อ องค์กร หรือประเภท"><div class="scroll"><table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody id="rows"></tbody></table></div><div class="row">'+btn('ดาวน์โหลด CSV','exportRows()')+btn('ออกจากระบบ','closeBox()')+'</div>',true)
+ $('#reviewExits').onclick=()=>exitPanel(rows,metrics)
  $('#viewStats').onclick=()=>statsPanel(rows,metrics)
  function filter(){visible=rows.filter(r=>r.slice(1,5).join(' ').toLowerCase().includes($('#filter').value.toLowerCase())).map(r=>[...r.slice(1,4),['องค์กร','บุคคลทั่วไป'].includes(r[4])?r[4]:'เดิม',...r.slice(5,7),r[7]||0]);$('#rows').innerHTML=visible.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="7">ยังไม่มีรายการ</td></tr>'}
  $('#filter').oninput=filter;filter();window.exportRows=()=>{let csv=[headers,...visible].map(r=>r.map(x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n');let u=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}));download(u,'visitors.csv');setTimeout(()=>URL.revokeObjectURL(u),1000)}
 }
 let socket=null,peers={},blocked=new Set(),room='',seat=-1,shared={},myId='',invitation=null
 function send(msg){if(socket?.readyState===1)socket.send(JSON.stringify(msg))}
-function syncState(){if(world)send({op:'move',zone,x:world.x,z:world.z,angle:world.town||world.boutique?PI-world.dir:world.angle,wave:performance.now()<(world.wave||0)})}
+function syncState(){if(world)send({op:'move',zone,x:world.x,z:world.z,angle:world.town||world.boutique?PI-world.dir:world.angle,wave:performance.now()<(world.wave||0),running:movingFast(world),sitting:!!world.sitting})}
 setInterval(syncState,200)
 function leaveRoom(){messages=[];unread=0;refreshHUD();let old=socket;socket=null;old?.close();peers={};room='';seat=-1;shared={};myId='';invitation=null;statusLine()}
 function joinRoom(code){

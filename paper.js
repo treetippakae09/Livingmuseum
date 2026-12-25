@@ -58,11 +58,11 @@ const P={
  if(active){
  let action=Mat.kind()?btn("เปิดโต๊ะกิจกรรม","Mat.paper()","main"):this.actions.map(([n,k],j)=>btn(n,'P.pick('+j+')',j===0&&this.actions.length<3?'main':'','data-fold="'+j+'"')).join('')
  let ctr=(c,k,n)=>btn(c,k,'sm','aria-label="'+n+'" title="'+n+'"')
- $('#foldTalk').innerHTML='<div class="foldLine"><strong>อากงชุน</strong>'+ctr('↻','P.replay()','ฟังซ้ำ')+ctr('◼','silenceStory()','หยุดเสียง')+ctr('✧','P.clue()','ขอคำใบ้')+ctr('ก','P.font()','ขยายคำบรรยาย')+ctr(d.hide?'เปิดคำ':'ปิดคำ','P.captions()','สลับคำบรรยาย')+'<small id="voiceHint"></small></div><div aria-live="polite" class="foldWords '+(d.big?'big':'')+'">'+(d.hide&&!muted?'':esc(this.line.replaceAll('|',' ')))+'</div><div class="foldChoices">'+action+'</div>'+(this.actions.some(a=>a[1]==='missions')?'<small>'+balanceLine()+'</small>':'')
+ $('#foldTalk').innerHTML='<div class="foldLine"><strong>อากงชุน</strong>'+ctr('↻','P.replay()','ฟังซ้ำ')+ctr('◼','silenceStory()','หยุดเสียง')+ctr('✧','P.clue()','ขอคำใบ้')+ctr('ก','P.font()','ขยายคำบรรยาย')+ctr(d.hide?'เปิดคำ':'ปิดคำ','P.captions()','สลับคำบรรยาย')+'<small id="voiceHint"></small></div><div aria-live="polite" class="foldWords '+(d.big?'big':'')+'">'+(d.hide&&!muted?'':esc(this.line.replaceAll('|',' ')).replaceAll('\n','<br>'))+'</div><div class="foldChoices">'+action+'</div>'+(this.opening?'<small>'+balanceLine()+'</small>':'')
  }
- if($('#foldPad'))$('#foldPad').hidden=active
- let nav=active?[['เดินเอง','guide=false;refreshHUD();P.walk()'],['หมุน','P.spin()'],['ขยาย','P.enlarge()']]:[['Enter • คุย','P.interact()'],['กลับโต๊ะอากง','P.find()'],['ไปจุดถัดไป','P.next()']]
- $('#foldNav').innerHTML=nav.concat(room&&active?[['ชี้ให้เพื่อน','P.pointOut()']]:[],[['สมุด','P.notes()'],['เพื่อน','groupBox()']]).map(([t,k])=>btn(t,k,'sm')).join('')
+ if($('#foldPad'))$('#foldPad').hidden=active;if($('#motionBar'))$('#motionBar').hidden=active
+ let nav=active?[['เดินเอง','guide=false;refreshHUD();P.walk()'],['หมุน','P.spin()'],['ขยาย','P.enlarge()']]:[['Enter / Space • คุย','P.interact()'],['กลับโต๊ะอากง','P.find()'],['ไปจุดถัดไป','P.next()']]
+ $('#foldNav').innerHTML=nav.concat(room&&active?[['ชี้ให้เพื่อน','P.pointOut()']]:[],[['สมุด','journal()'],['เพื่อน','groupBox()']]).map(([t,k])=>btn(t,k,'sm')).join('')
  },
  captions(){this.d.hide=!this.d.hide;this.render();save()},
  font(){this.d.big=!this.d.big;this.d.hide=false;this.render();save()},
@@ -78,7 +78,7 @@ const P={
  open(i){
  this.ending=false;this.contributed=false;this.pending=null;this.autoDesk=false;this.index=i;this.active=true;this.resetLocal();keys={};if(this.w){this.w.goal=null;this.w.arrive=null}
  this.d.last=i;this.d.extra=0
- if(this.opening)return this.call(introText[2]+' | จะเดินเองหรือใช้นำทางก็ได้นะ',[['เปิดตัวช่วย • ดูในมืออากง','intro'],['เดินสำรวจเอง','walk'],['ดูภารกิจ','missions']],balanceLine(),'piano')
+ if(this.opening)return guidePaper(0)
  if(i===0)return this.pair()
  if(i===1)return this.build()
  if(i===2)return this.hall()
@@ -126,6 +126,7 @@ const P={
  let d=this.d,i=this.index,j=i-3
  this.touch();hush();this.fx(k==='chair'?2:0);this.hint=false
  let call=(...args)=>this.call(...args),again=()=>this.open(i)
+ if(k==='introMore')return guidePaper(1)
  if(k==='walk'){guide=false;refreshHUD();this.opening=false;return this.walk()}
  if(k==='intro'){guide=true;refreshHUD();return this.intro()}
  if(k==='missions')return missionBoard()
@@ -247,7 +248,7 @@ const P={
  pins(){
  $('#pins').innerHTML=paperSpots.map((v,i)=>btn((i<3?i+1+' • ':this.d.done.includes(i-3)?'✓ ':'')+paperLabels[i],'P.go('+i+')','pin3','id="p3pin'+i+'" hidden')).join('')+btn('อากงชุน','talkGuide()','pin3 guide3','id="p3guide" hidden')
  },
- map(){let d=this.d;openBox('เรือนช่างของอากงชุน',row(btn('กระดานพระราชกรณียกิจ','projectBoard()')+btn('ไปจุดถัดไป','closeBox();P.next()','main')+btn(this.fixed?'ใช้กล้องเดินตาม':'ใช้กล้องนิ่ง','P.d.fixed=P.fixed=!P.fixed;save();P.map()')+btn('กลับเมือง','lobby()'))+'<p>ประมาณ 8 นาที • ไม่มีการจับเวลา • เลือกจุดที่ต้องการได้เลย</p>'+grid(paperLabels.slice(0,3).map((n,i)=>btn((visitor.done.includes(8+i)?'✓ ':'')+(i+1)+' '+n,'P.go('+i+')')).join(''),'third')+'<h3>4　ลานโครงการ • ผ่าน '+d.done.length+'/7 มุม</h3><p>เลือกสองมุมที่ต่างกัน จากนั้นลองมุมที่เหลือได้ตามใจชอบ</p>'+grid(paperNames.map((n,j)=>btn(d.done.includes(j)?'✓ '+n:n+' • '+paperLabels[j+3],'P.go('+(j+3)+')')).join(''))+row((d.done.length>=2?btn('พับเก็บและทบทวน','closeBox();P.open(3+P.d.done[0]);P.apply("more")','main'):'')+btn('เปิดสมุด','P.notes()')+btn('ไปเรือนดนตรี','enter(1)'))+'<small>เส้นทางย่อส่วนออกแบบเพื่อเรียนรู้ • ไม่ใช่แผนผังจริงของเขตพระราชฐาน</small>')},
+ map(){let d=this.d;openBox('เรือนช่างของอากงชุน',exitLink(2)+row(btn('กระดานพระราชกรณียกิจ','projectBoard()')+btn('ไปจุดถัดไป','closeBox();P.next()','main')+btn(this.fixed?'ใช้กล้องเดินตาม':'ใช้กล้องนิ่ง','P.d.fixed=P.fixed=!P.fixed;save();P.map()')+btn('กลับเมือง','lobby()'))+'<p>ประมาณ 8 นาที • ไม่มีการจับเวลา • เลือกจุดที่ต้องการได้เลย</p>'+grid(paperLabels.slice(0,3).map((n,i)=>btn((visitor.done.includes(8+i)?'✓ ':'')+(i+1)+' '+n,'P.go('+i+')')).join(''),'third')+'<h3>4　ลานโครงการ • ผ่าน '+d.done.length+'/7 มุม</h3><p>เลือกสองมุมที่ต่างกัน จากนั้นลองมุมที่เหลือได้ตามใจชอบ</p>'+grid(paperNames.map((n,j)=>btn(d.done.includes(j)?'✓ '+n:n+' • '+paperLabels[j+3],'P.go('+(j+3)+')')).join(''))+row((d.done.length>=2?btn('พับเก็บและทบทวน','closeBox();P.open(3+P.d.done[0]);P.apply("more")','main'):'')+btn('เปิดสมุด','P.notes()')+btn('ไปเรือนดนตรี','enter(1)'))+'<small>เส้นทางย่อส่วนออกแบบเพื่อเรียนรู้ • ไม่ใช่แผนผังจริงของเขตพระราชฐาน</small>')},
  init(el,r){
  let s=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.05,70)
  let w=world={s,r,camera,el,others:new Map(),x:-2.32,z:5.43,angle:0,pitch:.28,dir:PI,near:0,effects:[],paper:true,route:[]}
@@ -307,6 +308,7 @@ const P={
  if((dx||dz)&&this.active)this.walk()
  let moving=false,waiting=t-this.stamp>10000
  if(this.active){
+ if(w.sitting){w.sitting=false;motionState(w)}
  $('#pins').hidden=true;w.path.visible=false
  let dist=intro?3.78:i<2?4.77:i===2?5.65:5.54,spacing=intro?.89:i<2?1.85:i===2?2.46:2.59
  let zz=z+(intro?2.36:i<2?1.77:i===2?1.72:1.33)
@@ -334,13 +336,13 @@ const P={
  if(dx||dz){w.goal=null;w.arrive=null;w.route=[]}
  if(w.goal){vx=w.goal[0]-w.x;vz=w.goal[1]-w.z;if(Math.hypot(vx,vz)<.204){w.goal=w.route.shift();if(!w.goal&&w.arrive!=null){let dest=w.arrive;w.arrive=null;this.open(dest);return}}}
  let len=Math.hypot(vx,vz);moving=len>.015
- if(moving){let step=Math.min(len,dt*(w.arrive!=null?6.9:4.45))
+ if(moving){let step=Math.min(len,dt*(movingFast(w)?7.45:w.arrive!=null?6.9:4.45))
  let xx=w.x+vx*step/len,zz=w.z+vz*step/len
  if(zz>1.49&&zz<4.25&&Math.abs(xx)<4.97){if(w.arrive==null){if(Math.abs(w.x)<4.97)zz=w.z;else xx=w.x}}
  w.x=Math.max(-5.94,Math.min(5.94,xx));w.z=Math.max(-36,Math.min(8.39,zz));w.dir=Math.atan2(vx,vz)
  if(t-(w.foot||0)>390){tone(101,.088,.026);w.foot=t}}
  if(w.arrive!=null&&w.goal){let diff=Math.atan2(w.goal[0]-w.x,w.z-w.goal[1])-w.angle;w.angle+=Math.atan2(Math.sin(diff),Math.cos(diff))*Math.min(1,dt*6)}
- v.position.set(w.x,0,w.z);v.rotation.y=w.dir;v.pose(t,moving?1:0,t<(w.wave||0))
+ v.position.set(w.x,0,w.z);stride(w,t,moving,w.dir)
  let dist=4.32*this.zoom
  c.position.set(Math.max(-6.41,Math.min(6.41,w.x-sn*dist)),Math.min(4.78,1.62+Math.tan(w.pitch)*dist),w.z+cs*dist);c.lookAt(w.x+sn,1.12,w.z-cs)
  a.position.set(-3.21,0,5.22);a.rotation.y=Math.hypot(a.position.x-w.x,a.position.z-w.z)<4?Math.atan2(w.x-a.position.x,w.z-a.position.z):.42;a.pose(t,0,false);a.scale.y=1
@@ -413,7 +415,7 @@ const P={
  media(j){hush();window.open(['https://www.thaipbs.or.th/program/JakRakSuRao/watch/Kojx6n','https://www.youtube.com/watch?v=REg3gjvhVW4'][j],'_blank','noopener,noreferrer')},
  key(e){if(e.repeat)return
  let c=e.code
- if(c==='KeyM')this.map();if(c==='KeyP')this.notes();if(c==='KeyB')bag();if(c==='KeyC')photo()
+ if(c==='KeyM')this.map();if(c==='KeyP')journal();if(c==='KeyB')bag();if(c==='KeyC')photo()
  if(c==='KeyR'&&this.active)this.replay()
  if(isActionKey(e)){if(this.active){if(Mat.kind())Mat.paper();else this.pick(0)}else this.interact()}
  if(c==='Escape'){if(this.active)this.walk();else this.map()}

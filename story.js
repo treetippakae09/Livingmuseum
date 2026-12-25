@@ -85,7 +85,7 @@ function chat(title,line,actions,station,speech=line,topic='',step=''){
  if(modal.open)closeBox();hush();keys={};if(world)world.goal=null
  story={title,line,speech,station};document.body.classList.add('chatting')
  const bar=$('#conversation');bar.hidden=false
- bar.innerHTML='<div class="chatTop"><span class="speaker">'+(zone?'คุณตาตะโพน':'คุณตาอิน')+'</span><small>'+esc(title)+'</small><b>'+step+'</b><span class="spacer"></span>'+btn(icon('sound')+' ฟังซ้ำ','replayStory()','sm')+btn('ช้า','replayStory(true)','sm')+btn('หยุด','silenceStory()','sm')+btn('×','leaveStory()','circle','aria-label="กลับไปเดิน"')+'</div>'+(topic?'<div class="topic">'+topic+'</div>':'')+'<p>'+esc(line).replaceAll('|',' ')+'</p><div class="chatActions">'+actions+'</div><small id="voiceHint"></small>'
+ bar.innerHTML='<div class="chatTop"><span class="speaker">'+(zone?'คุณตาตะโพน':'คุณตาอิน')+'</span><small>'+esc(title)+'</small><b>'+step+'</b><span class="spacer"></span>'+btn(icon('sound')+' ฟังซ้ำ','replayStory()','sm')+btn('ช้า','replayStory(true)','sm')+btn('หยุด','silenceStory()','sm')+btn('×','leaveStory()','circle','aria-label="กลับไปเดิน"')+'</div>'+(topic?'<div class="topic">'+topic+'</div>':'')+'<p>'+esc(line).replaceAll('|',' ').replaceAll('\n','<br>')+'</p><div class="chatActions">'+actions+'</div><small id="voiceHint"></small>'
  if(!world)bar.insertAdjacentHTML('afterbegin','<div class="paperPair">'+paperDoll(zone?[1,4,0,2,1,0,1,0,0]:oldLook)+paperDoll(outfit(visitor.look))+'</div>')
  bar.scrollTop=0;narrator(speech)
 }
@@ -167,7 +167,7 @@ function endWords(){
  if(!visitor.done.includes(0)){win(0);visitor.done.push(0);eventLog('ผ่านกิจกรรม');refreshHUD();statusLine()}
  visitor.flags.wordMatches=[];save()
  let all=counts(visitor.done)[0]===4
- chat(all?'ได้รับตราเรียงร้อยถ้อยภาษา':'จับคู่ครบทั้งสี่คำแล้ว','เก่งมากหลาน เห็นไหมว่าก่อนเลือกคำ เราต้องดูก่อนว่ากำลังกล่าวถึงใคร | ทีนี้ลองถามตาว่า สวรรคาลัย แปลว่าอะไร',btn('ถามเรื่องสวรรคาลัย','windowWord()')+btn(all?'เปิดสมุดเดินทาง':'ไปจุดถัดไป',all?'journal()':'nextPoint()','main')+btn('เดินชมต่อ','leaveStory()'),0)
+ chat(all?(needsExit()?'ครบ 4 จุดแล้ว • เช็กเอาต์สรุปความรู้':'ได้รับตราเรียงร้อยถ้อยภาษา'):'จับคู่ครบทั้งสี่คำแล้ว','เก่งมากหลาน เห็นไหมว่าก่อนเลือกคำ เราต้องดูก่อนว่ากำลังกล่าวถึงใคร | ทีนี้ลองถามตาว่า สวรรคาลัย แปลว่าอะไร',btn('ถามเรื่องสวรรคาลัย','windowWord()')+(needsExit()?exitLink(zone):btn(all?'เปิดสมุดเดินทาง':'ไปจุดถัดไป',all?'journal()':'nextPoint()','main'))+btn('เดินชมต่อ','leaveStory()'),0)
 }
 function windowWord(){chat('สวรรคาลัย','ในวลี เสด็จสู่สวรรคาลัย คำว่า อาลัย ในที่นี้หมายถึงที่อยู่ รวมกันจึงสื่อถึงที่อยู่ในสวรรค์ | ถ้าอยากรู้ว่าสวรรค์ในคติไตรภูมิเป็นอย่างไร ไปที่โต๊ะจำลองกันเถอะ',btn('ไปโต๊ะจำลอง','focusAt(1)','main')+btn('เดินชมเอง','leaveStory()'),0,undefined,'สวรรค์ + อาลัย')}
 function storyKeys(e){

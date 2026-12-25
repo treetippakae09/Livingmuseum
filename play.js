@@ -148,10 +148,15 @@ const Mat={
 // The visit, purchases and marks all use the same saved player.
 const stock=[
  ['ผ้าไหมมรกต',4,8,20,'#035546'],['โจงสีพลอยไพลิน',6,6,20,'#2d57b3'],['สไบสีบัวหลวง',4,9,30,'#bc4078'],
- ['ปิ่นพิกุลคู่',7,6,40,'#f9c34e'],['ร่มบัวชมพู',8,4,50,'#e67185'],['มงกุฎดาว',7,7,60,'#efa941']
+ ['ปิ่นพิกุลคู่',7,6,40,'#f9c34e'],['ร่มบัวชมพู',8,4,50,'#e67185'],['มงกุฎดาว',7,7,60,'#efa941'],
+ ['ต่างหูหยก',7,8,10,'#229e83'],['กิ๊บโบคราม',7,9,12,'#3669b7'],['สร้อยมุกทับทิม',7,10,16,'#ad364b'],['แว่นทองดอกแก้ว',7,11,18,'#c9862a']
 ]
-dressOptions[4][1].push(stock[0][4],stock[2][4]);dressOptions[6][1].push(stock[1][4]);dressOptions[7][1].push(stock[3][0],stock[5][0]);dressOptions[8][1].push(stock[4][0])
+dressOptions[4][1].push(stock[0][4],stock[2][4]);dressOptions[6][1].push(stock[1][4]);dressOptions[7][1].push(stock[3][0],stock[5][0],...stock.slice(6).map(q=>q[0]));dressOptions[8][1].push(stock[4][0])
 function extras3D(a,head,prop){
+ if(a[7]===8)for(let h of [-1,1])jewelShape(group(head,h*.394,-.077,.044),6)
+ if(a[7]===9)jewelShape(group(head,-.284,.284,.22),7)
+ if(a[7]===10)jewelShape(group(head.parent,0,1.231,.061),8)
+ if(a[7]===11)jewelShape(group(head,0,.016,.383),9)
  if(a[7]===6)for(let j of [-1,1]){let p=group(head,.305*j,.304,.135);p.rotation.x=1.24;bloom(p,.174,4,0xffda79);cyl(p,G,0,.02,0,.048,.084)}
  if(a[7]===7){cyl(head,G,0,.411,0,.316,.095,.326);around(8,(_,t)=>{let x=.29*Math.cos(t),z=.29*Math.sin(t);cyl(head,G,x,.521,z,.003,.182,.084,5);ball(head,R,x,.615,z,.028)})}
  if(a[8]===4){let p=group(prop);p.quaternion.setFromEuler(new T.Euler(.74,0,-.18)).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.08,0,.47)))
@@ -172,28 +177,22 @@ function income(n,label){
  sparkleQueue.push([n,label]);if(showing)return
  function pop(){if(!sparkleQueue.length){showing=false;return}
  showing=true;let [v,l]=sparkleQueue.shift(),el=document.createElement('div');el.className='income';el.setAttribute?.('role','status')
- el.innerHTML='<strong>✦ +'+v+' เบี้ย</strong><small>'+esc(l)+'</small>'+Array.from({length:10},(_,i)=>'<i style="--deg:'+36*i+'deg">✦</i>').join('')
+ el.innerHTML='<strong>+ '+shellMoney(v)+'</strong><small>'+esc(l)+'</small>'+Array.from({length:10},(_,i)=>'<i style="--deg:'+36*i+'deg">✦</i>').join('')
  ;(Mat.opened?Mat.el:modal.open?modal:document.body).append(el)
  ;[523,659,784,1046].forEach((x,j)=>setTimeout(()=>tone(x,.51,.09),j*91))
  setTimeout(()=>{el.remove();pop()},2160)}
  setTimeout(pop,20)
 }
-const introText=[
- 'เมื่อผู้คนร่วมอาลัยในหลวงรัชกาลที่เก้า ถ้อยคำและดอกไม้บอกความรู้สึกได้อย่างไร | ตาชวนทำสี่ภารกิจ เริ่มที่จับคู่คำ ต่อพระเมรุมาศ เปิดหน้าต่างศาสนา แล้วทำดอกไม้จันทน์',
- 'ในงานพระราชพิธี เสียงกลองตะโพนและเครื่องดนตรีแต่ละชนิดทำหน้าที่ต่างกัน | สี่ภารกิจจะพาไปตามหาต้นเสียง หมุนนาฬิกาย่ำยาม เล่นดนตรี แล้วจัดเวทีมหรสพ',
- 'อากงชวนทำสี่ภารกิจ เพื่อดูว่าเครื่องกระดาษเล่าเรื่องความกตัญญูและการทรงงานได้อย่างไร | มาต่อคำกงเต๊ก สร้างพระตำหนัก ตามหาสมุดโน้ต แล้วทดลองโครงการพระราชดำริกัน'
-]
-function balanceLine(){return 'มี '+purse().coins+' เบี้ย • ผ่านครั้งแรก 30 เบี้ย • ลองใหม่ 20 • ใช้คำใบ้ 10 • รับครั้งเดียวต่อภารกิจ'}
-function welcomeTour(){
- guide=false;refreshHUD();let line=introText[zone]+' | เลือกเดินเองได้ทุกจุด หรือให้ตาช่วยบอกทางนะ'
- chat(zones[zone],line,btn('ให้คุณตาช่วยนำทาง','tourMode(true)','main')+btn('เดินสำรวจเอง','tourMode(false)')+btn('ดูภารกิจ','missionBoard()'),4,line,balanceLine())
-}
-function tourMode(on){guide=on;refreshHUD()
+function balanceLine(){return shellMoney(purse().coins)}
+function welcomeTour(){guide=false;refreshHUD();welcomeStep(0)}
+function tourMode(on){
+ guide=on;refreshHUD()
  if(zone===2)return on?P.intro():P.walk()
- if(!zone){leaveStory();if(on)missionBoard();return}
- chat('เสียงแรกในเรือนดนตรี','ตาชื่อคุณตาตะโพน มีหน้ากลองสองด้าน ใช้สองมือตีสอดรับกัน | ตาช่วยกำกับจังหวะหน้าทับ ส่วนระนาดกับฆ้องเล่าเสียงทำนอง ลองไปฟังทีละชิ้นกันไหม',btn('ลองเล่นเครื่องดนตรี','focusAt(0)','main')+btn('เลือกภารกิจ','missionBoard()')+btn('เดินเอง','leaveStory()'),4)
+ if(on)return guideNext()
+ leaveStory()
 }
 function installHUD(){
+ motionBar()
  let talk=document.createElement('button');talk.id='nearTalk';talk.hidden=true;talk.onclick=usePrompt;hud.append(talk)
  guide=false;purse()
  let row=document.createElement('div');row.id='questRail';hud.append(row)
@@ -204,12 +203,12 @@ function installHUD(){
 function refreshHUD(){
  let r=$('#questRail');if(!r||!visitor)return
  let rest=[0,1,2,3].filter(i=>!visitor.done.includes(i+4*zone))
- r.innerHTML=btn('◈ '+purse().coins+' เบี้ย',zone<0?'toShop()':'missionBoard()','wallet')+(zone>=0?btn('ภารกิจ '+(4-rest.length)+'/4','missionBoard()','sm'):'')+btn('แชท'+(unread?' • '+unread:''),'talkRoom()','sm')+(zone===-1?rateButton():'')+(zone===2?btn('กระดานโครงการ','projectBoard()','sm'):'')+(guide&&zone>=0&&rest.length?btn('↗ '+(rest[0]+1)+' • '+stations[4*zone+rest[0]]+'　'+directionTo(rest[0]),'missionBoard()','guideTip'):'')
+ r.innerHTML=btn(balanceLine(),zone<0?'toShop()':'missionBoard()','wallet')+(zone>=0?btn('ภารกิจ '+(4-rest.length)+'/4','missionBoard()','sm'):'')+btn('แชท'+(unread?' • '+unread:''),'talkRoom()','sm')+(zone===-1?rateButton():'')+(needsExit()?exitLink(zone):'')+(zone===2?btn('กระดานโครงการ','projectBoard()','sm'):'')+(guide&&zone>=0&&rest.length?btn('↗ '+(rest[0]+1)+' • '+stations[4*zone+rest[0]]+'　'+directionTo(rest[0]),'missionBoard()','guideTip'):'')
 }
 function directionTo(j){if(zone===2)return ['ที่โต๊ะอากง','ขวาของโต๊ะ','ผ่านประตูเล็ก','สุดทางกระดาษ'][j]
  let [x,z]=spots[zone][j];return (x<0?'ฝั่งซ้าย':x>0?'ฝั่งขวา':'ตรงกลาง')+(z<0?'ด้านใน':'ใกล้ทางเข้า')}
 function missionBoard(){let done=visitor.done,idx=[0,1,2,3].find(i=>!done.includes(zone*4+i))
- openBox('ภารกิจ • '+rooms[zone],info(balanceLine())+'<p>'+(idx==null?'ผ่านครบแล้ว ลองทบทวนได้เสมอ':'แนะนำให้ไป '+directionTo(idx)+' • '+stations[zone*4+idx]+' หรือเลือกข้ามไปทำงานอื่นได้')+'</p><div class="questList">'+[0,1,2,3].map(i=>{let n=zone*4+i;return btn('<b>'+(done.includes(n)?'✓':i+1)+'</b><span>'+stations[n]+'<small>'+directionTo(i)+'</small></span><strong>'+(done.includes(n)?'+'+purse().wins[n]:'10–30')+' เบี้ย</strong>','visitMission('+i+')',i===idx?'on':'')}).join('')+'</div>'+row(btn(guide?'ปิดตัวช่วย':'เปิดตัวช่วยนำทาง','guide=!guide;refreshHUD();missionBoard()')+btn('เดินต่อ','closeBox()','main')+btn('สมุด','journal()')+btn('ไปที่ร้านค้า','toShop()')))}
+ openBox('ภารกิจ • '+rooms[zone],info(balanceLine())+'<p>'+(idx==null?(needsExit()?'ครบ 4 จุดแล้ว เหลือเช็กเอาต์สรุปความรู้ก่อนออกจากโซน':'สรุปความรู้แล้ว ลองทบทวนได้เสมอ'):'แนะนำให้ไป '+directionTo(idx)+' • '+stations[zone*4+idx]+' หรือเลือกข้ามไปทำงานอื่นได้')+'</p><div class="questList">'+[0,1,2,3].map(i=>{let n=zone*4+i;return btn('<b>'+(done.includes(n)?'✓':i+1)+'</b><span>'+stations[n]+'<small>'+directionTo(i)+'</small></span><strong>'+(done.includes(n)?'+'+purse().wins[n]:'10–30')+' เบี้ย</strong>','visitMission('+i+')',i===idx?'on':'')}).join('')+'</div>'+exitLink(zone)+row(btn(guide?'ปิดตัวช่วย':'เปิดตัวช่วยนำทาง','guide=!guide;refreshHUD();missionBoard()')+btn('เดินต่อ','closeBox()','main')+btn('สมุด','journal()')+btn('ไปที่ร้านค้า','toShop()')))}
 function visitMission(i){closeBox();if(zone===2)return i===3?projectBoard():P.go(i);focusAt(i)}
 function projectBoard(){
  let d=P.d
@@ -217,11 +216,11 @@ function projectBoard(){
 }
 function playerTag(w){
  let tag=$('#myNick');if(!tag||!w?.player)return
- let v=w.player.getWorldPosition(new T.Vector3());v.y+=2.26;v.project(w.camera)
+ let v=w.player.getWorldPosition(new T.Vector3());v.y+=w.sitting?2.04:2.26;v.project(w.camera)
  tag.hidden=!w.player.visible||v.z>1||v.z<0||Math.abs(v.x)>1||v.y< -1
  tag.style.left=(v.x+1)*50+'%';tag.style.top=Math.max(30,(1-v.y)*.5*innerHeight-4)+'px'
 }
-function toShop(){if(world?.boutique)return Boutique.tryOn(0);if(modal.open)closeBox();if(!world?.town)lobby();if(!world?.town)return shop();walkTo(3)}
+function toShop(){if(exitGuard(toShop,'ไปร้านค้า'))return;if(world?.boutique)return Boutique.tryOn(0);if(modal.open)closeBox();if(!world?.town)lobby();if(!world?.town)return shop();walkTo(3)}
 function trade(i,op){
  let w=world;if(!w?.boutique||!w.trying||i!==w.selection||!stock[i]||!['buy','sell','wear'].includes(op)||w.original)return
  let p=purse(),[name,k,v,c]=stock[i],owned=p.owned.includes(i)
@@ -233,8 +232,8 @@ function trade(i,op){
  visitor.look=look;visitor.color=String(paint(look,4));save();send({op:'look',look});tone(880)
  Boutique.switchLook(w,look);Boutique.panel((op==='sell'?'ขายคืนแล้ว • ได้รับ '+c/2+' เบี้ย':op==='buy'?'ซื้อและสวมแล้ว • '+name:'สวมแล้ว • '+name))
 }
-const locals=[[-3.8,4.2,'มะลิ','ชอบวาดรูปไหม ลองแวะท่าน้ำบัวหลวงแล้ววาดกลีบลงในสมุดภาพสิ',0],[4,-11.8,'พี่กล้า','ได้ยินเสียงฆ้องไหม เดินไปที่สวนฆ้องวง ลองแตะลูกฆ้องดูนะ',3],[-4.4,-24.7,'แก้ว','จากระเบียงจะเห็นยอดวังจำลอง ถัดจากสวนไปเป็นเรือนอากงแล้ว',5]]
-function localTalk(i){keys={};let [x,z,n,text,d]=locals[i];openBox(n+' • ชาวเมืองจำลอง','<p>'+text+'</p>'+row(btn('ไป'+detours[d][2],'wanderTo('+d+')','main')+btn('ชวนเพื่อน','talkRoom()')+btn('ขอบใจนะ','closeBox()')))}
+// ผู้คนในเมืองมาจากรายการภารกิจระหว่างทางใน errands.js
+const locals=[]
 let messages=[],unread=0
 function talkRoom(){
  if(!room)return groupBox()
@@ -249,7 +248,7 @@ function incoming(m){if(blocked.has(m.from)||!room)return;messages.push(m);if(me
 function noteMode(){return mode==='cloud'?'บันทึกในเครื่องและส่งให้ครูทางชีตเมื่อมีเครือข่าย':'บันทึกในเครื่องเท่านั้น • ต้องเชื่อมชีตและลงทะเบียนเพื่อส่งให้ครู'}
 function writeNote(s){
  visitor.notes=s.slice(0,1000);save();if(mode!=='cloud')return
- visitor.flags.rev=Math.max(Date.now(),(visitor.flags.rev||0)+1);save();let item={op:'note',rev:visitor.flags.rev,id:visitor.id,token:visitor.token,event:uid(),text:visitor.notes}
+ visitor.flags.rev=Math.max(Date.now(),(visitor.flags.rev||0)+1);save();let item={op:'note',rev:visitor.flags.rev,id:visitor.id,token:visitor.token,event:uid(),text:noteBundle()}
  let i=outbox.findIndex((q,j)=>q.op==='note'&&q.id===item.id&&(!sending||j>0))
  if(i<0)outbox.push(item);else outbox[i]=item
  db.set('pending',outbox);noteStatus();clearTimeout(writeNote.timer);writeNote.timer=setTimeout(flush,950)
@@ -259,9 +258,14 @@ function creditPanel(){return '<section class="credit"><b>ออกแบบแ�
 
 
 function mapArt(){
- let tx=world?.town?320+world.x*17.4:320,tz=world?.town?24+(world.z+34)*5.96:310
- return '<svg viewBox="0 0 640 340" preserveAspectRatio="none" aria-hidden="true"><defs><pattern id="wave" width="20" height="12" patternUnits="userSpaceOnUse"><path d="M0 6Q5 0 10 6T20 6" fill="none" stroke="#b8e1ce" opacity=".44"/></pattern><linearGradient id="park" x2="0" y2="1"><stop stop-color="#e9d99e"/><stop offset="1" stop-color="#acae73"/></linearGradient></defs><rect width="640" height="340" fill="url(#wave)"/><path fill="url(#park)" stroke="#f6df9b" stroke-width="6" d="M56 5H584Q619 35 596 88T614 185Q585 235 611 282L568 335H90Q37 322 47 277T39 186Q56 140 33 88T56 5Z"/>'+Array.from({length:42},(_,i)=>{let x=60+(i*71)%530,y=20+(i*113)%300;if(Math.abs(x-320)<29)return '';return '<g transform="translate('+x+' '+y+')"><circle r="12" fill="#606b36"/><circle cy="-5" r="11" fill="#51805a"/><circle cx="-3" cy="-9" r="6" fill="#799651"/></g>'}).join('')+
- '<path id="paths" d="M320 318V16M108 302L173 255L320 275H530M120 80H520M226 140H457M320 283L192 197M320 283L514 204" fill="none" stroke="#a57245" stroke-width="24"/><use href="#paths" stroke-width="18" style="stroke:#ffeac0"/><path fill="none" stroke="#ffedb9" stroke-width="16" d="M320 318V16M108 302L173 255L320 275H530M120 80H520M226 140H457M320 283L192 197M320 283L514 204"/><path d="M320 310V10" stroke="#9e5430" stroke-width="3" stroke-dasharray="3 7"/><circle cx="'+tx+'" cy="'+tz+'" stroke="white" stroke-width="3" fill="#bc3f36" r="8"/></svg>'
+ let hex=c=>'#'+c.toString(16).padStart(6,'0'),me=world?.town?[world.x,world.z]:[0,11]
+ let x0=-TOWN.x-1.6,z0=TOWN.top-1.6,w=2*TOWN.x+3.2,h=TOWN.bottom-TOWN.top+3.2
+ let trees=solids.filter(a=>a[3]).map(([x,z])=>'<circle cx="'+x+'" cy="'+z+'" r="1.25" fill="#3f7a4f"/><circle cx="'+(x-.3)+'" cy="'+(z-.4)+'" r=".7" fill="#6fa86c"/>').join('')
+ return '<svg viewBox="'+[x0,z0,w,h].join(' ')+'" preserveAspectRatio="none" aria-hidden="true"><rect x="'+x0+'" y="'+z0+'" width="'+w+'" height="'+h+'" fill="#2b7f92"/><rect x="'+-TOWN.x+'" y="'+TOWN.top+'" width="'+2*TOWN.x+'" height="'+(TOWN.bottom-TOWN.top)+'" rx="2" fill="#a9cf8f"/>'+
+ roads.map(r=>'<rect x="'+(r.x-r.w/2)+'" y="'+(r.z-r.l/2)+'" width="'+r.w+'" height="'+r.l+'" fill="'+hex(r.tint)+'" stroke="#fff3cf" stroke-width=".25"/>').join('')+
+ crossX.map(x=>crossZ.map(z=>'<rect x="'+(x-(x?1.6:2))+'" y="'+(z-1.6)+'" width="'+(x?3.2:4)+'" height="3.2" fill="#f1dfb0"/>').join('')).join('')+
+ '<circle cx="0" cy="-16" r="5.2" fill="#f1dfb0" stroke="#d8a23f" stroke-width=".5"/><circle cx="'+POND[0]+'" cy="'+POND[1]+'" r="'+POND[2]+'" fill="#4aa7b5" stroke="#f1dfb0" stroke-width=".5"/>'+trees+
+ '<circle cx="'+me[0]+'" cy="'+me[1]+'" r="1.35" fill="#d8322a" stroke="#fff" stroke-width=".5"/></svg>'
 }
 
 

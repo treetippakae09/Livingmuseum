@@ -189,12 +189,12 @@ function setupWorld(){
  let dx=vx*Math.cos(w.angle)+vz*Math.sin(w.angle),dz=vx*Math.sin(w.angle)-vz*Math.cos(w.angle)
  if(vx||vz)w.goal=null;if(w.goal){dx=w.goal[0]-w.x;dz=w.goal[1]-w.z;if(Math.hypot(dx,dz)<.18)w.goal=null}
  let l=Math.hypot(dx,dz)
- if(l>.01){let x=w.x+dx/l*dt*3.45,z=w.z+dz/l*dt*3.45,ox=w.x,oz=w.z;if(can(x,w.z))w.x=x;if(can(w.x,z))w.z=z;if(ox===w.x&&oz===w.z)w.goal=null;else if(t-foot>410){tone(95,.06,.018);foot=t}}
+ if(l>.01){let speed=Math.min(l,dt*(movingFast(w)?5.95:3.45)),x=w.x+dx/l*speed,z=w.z+dz/l*speed,ox=w.x,oz=w.z;if(can(x,w.z))w.x=x;if(can(w.x,z))w.z=z;if(ox===w.x&&oz===w.z)w.goal=null;else if(t-foot>410){tone(95,.06,.018);foot=t}}
  if(zone===1&&w.z< -9.99&&Math.abs(w.x)<2.1){onward(1);return}
  let sn=Math.sin(w.angle),cs=Math.cos(w.angle)
  movingShadow.visible=!!camStyle;movingShadow.position.set(w.x,.052,w.z)
- player.position.set(w.x,0,w.z);player.rotation.y=l>.01?Math.atan2(dx,dz):PI-w.angle;player.visible=camStyle===1
- player.pose(t,l>.01?1:0,t<(w.wave||0))
+ player.position.set(w.x,0,w.z);player.visible=camStyle===1
+ stride(w,t,l>.01,l>.01?Math.atan2(dx,dz):PI-w.angle)
  if(!camStyle){camera.position.set(w.x,1.72,w.z);camera.rotation.order='YXZ';camera.rotation.set(-w.pitch,-w.angle,0)}
  else if(camStyle===1){camera.position.set(w.x-3.95*sn,2.98+2.6*(w.pitch-.13),w.z+3.95*cs);camera.lookAt(w.x+sn,1.06,w.z-cs)}
  else{camera.position.set(0,4.2,11.18);camera.lookAt(0,.64,-2);player.visible=true}

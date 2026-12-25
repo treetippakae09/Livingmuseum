@@ -29,18 +29,18 @@ function settings(){
 function setQuality(i){quality=i;if(world?.boutique&&world.flat)return settings();if(world?.paper||world?.boutique){world.r.setPixelRatio(Math.min(devicePixelRatio,[.8,1.35,2][i]));world.size()}else if(world?.town){let {x,z}=world;lobby();if(world)Object.assign(world,{x,z})}else if(world){let {x,z,angle}=world;setupWorld();if(world)Object.assign(world,{x,z,angle})}settings()}
 function motion(){still=!still;document.body.classList.toggle('still',still)}
 function cleanup(){if(Mat.opened)Mat.close();leaveStory();keys={};if(world)world.goal=null;hush();dropPreview();stopBeats();if(act===6&&room)send({op:'release'});act=-1;document.body.append(msg);msg.textContent='';window.exportRows=null;modal.innerHTML=''}
-function closeBox(){cleanup();modal.close();mixTune();if(zone>=0)statusLine();else if(visitor&&$('#lobbyMode'))$('#lobbyMode').textContent=modeText()}
+function closeBox(){entrance=-1;cleanup();modal.close();mixTune();if(zone>=0)statusLine();else if(visitor&&$('#lobbyMode'))$('#lobbyMode').textContent=modeText()}
 function openBox(title,html,wide=false,which=-1){
- let keep=which===6&&act===6;if(keep)act=-1;cleanup();act=which;modal.className=wide?'wide':'';modal.innerHTML=btn('×','closeBox()','circle close','aria-label="ปิด"')+'<h2>'+title+'</h2>'+html+'<div class="caption" aria-live="polite"></div>';if(!modal.open)modal.showModal();modal.scrollTop=0;mixTune()
+ let keep=which===6&&act===6;if(keep)act=-1;cleanup();act=which;modal.className=wide?'wide':'';modal.innerHTML=btn('×','closeBox()','circle close','aria-label="ปิด"')+'<h2>'+title+'</h2>'+html+'<div class="caption" aria-live="polite"></div>';if(!modal.open)modal.showModal();modal.scrollTop=0;(modal.querySelector('button.main')||modal.querySelector('.close'))?.focus?.({preventScroll:true});mixTune()
 }
 modal.oncancel=e=>{e.preventDefault();closeBox()}
-function help(){return '<p>W A S D หรือปุ่มลูกศรเพื่อเดิน • คลิกพื้นเพื่อเดินไปยังจุดนั้น • ลากเมาส์มองรอบตัว • คลิกป้ายหรือกด Enter ใกล้คนหรือวัตถุ • V เปลี่ยนมุมกล้อง • M แผนที่ • P สมุด • B กระเป๋า • C ถ่ายภาพ • Esc ปิดหน้าต่าง • ขณะคุยกด R ฟังซ้ำ แตะพื้นบนมือถือเพื่อเดิน ลากชิ้นงานไปยังเส้นประ หรือเขียนตามรอยจากจุดเขียวไปหาดาว</p>'}
+function help(){return '<p>W A S D หรือปุ่มลูกศรเพื่อเดิน • คลิกพื้นเพื่อเดินไปยังจุดนั้น • ลากเมาส์มองรอบตัว • คลิกป้ายหรือกด Enter หรือ Space bar ใกล้คนหรือวัตถุ • V เปลี่ยนมุมกล้อง • M แผนที่ • P สมุด • B กระเป๋า • C ถ่ายภาพ • X นั่งหรือลุก • Shift วิ่ง • Esc ปิดหน้าต่าง • ขณะคุยกด R ฟังซ้ำ แตะพื้นบนมือถือเพื่อเดิน • ในโต๊ะลงมือทำ คลิกจุดเรืองแสงเพื่อตัด พับ หรือวางชิ้นงาน</p>'}
 function start(){
  still=!!matchMedia('(prefers-reduced-motion: reduce)').matches;document.body.classList.toggle('still',still);window.speechSynthesis?.getVoices()
  $('#sparkles').innerHTML=Array.from({length:54},()=>'<i style="top:'+Math.random()*98+'%;left:'+Math.random()*99+'%;animation-delay:-'+Math.random()*6+'s"></i>').join('')
  outbox=db.get('pending',[]);flush();home()
 }
-function home(){stopFitting();leaveStory();
+function home(){if(exitGuard(home,'กลับหน้าหนังสือ'))return;clearTimeout(pulseTimer);clearTimeout(followUpTimer);if(autoBallot)dismissSurvey();stopFitting();leaveStory();
  if(zone>=0)eventLog('ออก');zone=-1;leaveRoom();destroyWorld();closeBox();hud.innerHTML='';tools()
  coverPage()
 }
@@ -49,15 +49,15 @@ function cast(){startTune();let m=$('#magic');if(!m.hidden)return;m.hidden=false
  if(!still)[523,784,1046,1318,1568].forEach((v,i)=>setTimeout(()=>tone(v,.7,.082),130*i));setTimeout(register,still?0:1400);setTimeout(()=>m.hidden=true,still?0:1880)}
 function generalVisitor(on){let org=$('#orgInput');org.disabled=on;org.required=!on;org.placeholder=on?'บุคคลทั่วไป':'หน่วยงานหรือโรงเรียน'}
 function register(){
- stage.innerHTML='<div class="center"><form id="reg" class="panel"><div class="eyebrow">สมุดเยี่ยม</div><h2>ลงทะเบียนเข้าชม</h2><small>'+(SETTINGS.sheetsURL?'เก็บชื่อ องค์กรหรือประเภทผู้ชม ความคืบหน้า และสรุปความรู้ในชีตของครู ใช้ชื่อเล่นสำหรับแสดงในเกมและแชท':'โหมดทดลอง • บันทึกในเบราว์เซอร์นี้เท่านั้น')+'</small><label>ชื่อผู้ใช้<input name="name" required maxlength="22" autocomplete="off" placeholder="ชื่อเล่นที่ผู้เล่นอื่นเห็น"></label><label>องค์กร<input id="orgInput" name="org" required maxlength="120" placeholder="หน่วยงานหรือโรงเรียน"></label><label class="general"><input type="checkbox" name="general" value="yes" onchange="generalVisitor(this.checked)">บุคคลทั่วไป <small>ไม่ต้องระบุองค์กร</small></label><p id="regError" class="bad"></p><button class="main">ลงทะเบียนและแต่งตัว '+icon('arrow')+'</button><br>'+btn('เข้าชมแบบแขก ไม่ลงทะเบียน','checkin($("#reg"),true)','plain')+'<br>'+btn('กลับหน้าหนังสือ','home()','sm')+'</form></div>'
+ stage.innerHTML='<div class="center"><form id="reg" class="panel"><div class="eyebrow">สมุดเยี่ยม</div><h2>ลงทะเบียนเข้าชม</h2><small>'+(SETTINGS.sheetsURL?'เก็บชื่อ องค์กรหรือประเภทผู้ชม ความคืบหน้า คำตอบเช็กเอาต์ และสรุปความรู้ในชีตของครู ใช้ชื่อเล่นสำหรับแสดงในเกมและแชท':'โหมดทดลอง • บันทึกในเบราว์เซอร์นี้เท่านั้น')+'</small><label>ชื่อผู้ใช้<input name="name" required maxlength="22" autocomplete="off" placeholder="ชื่อเล่นที่ผู้เล่นอื่นเห็น"></label><label>องค์กร<input id="orgInput" name="org" required maxlength="120" placeholder="หน่วยงานหรือโรงเรียน"></label><label class="general"><input type="checkbox" name="general" value="yes" onchange="generalVisitor(this.checked)">บุคคลทั่วไป <small>ไม่ต้องระบุองค์กร</small></label><p id="regError" class="bad"></p><button class="main">ลงทะเบียนและแต่งตัว '+icon('arrow')+'</button><br>'+btn('เข้าชมแบบแขก ไม่ลงทะเบียน','checkin($("#reg"),true)','plain')+'<br>'+btn('กลับหน้าหนังสือ','home()','sm')+'</form></div>'
  $('#reg').onsubmit=e=>{e.preventDefault();checkin(e.target)}
 }
 function modeText(){return (room?'ห้อง '+room+' • '+(Object.keys(peers).length+1)+' คน':'โหมดเดี่ยว')+' · '+(mode==='cloud'?(outbox.length?'รอส่ง '+outbox.length+' รายการ':'เชื่อมชีตแล้ว'):mode==='local'?'ทดลองในเครื่อง':'แขก')}
-function endVisit(){if(zone>=0)eventLog('ออก');zone=-1;db.set('active',null);visitor=null;home()}
+function endVisit(){if(exitGuard(endVisit,'สิ้นสุดการชม'))return;if(zone>=0)eventLog('ออก');zone=-1;db.set('active',null);visitor=null;home()}
 const connections=[1,2,null]
-function onward(i){let next=connections[i];if(next==null)return lobby();if(next===2)P.fx();enter(next)}
+function onward(i){if(exitGuard(()=>onward(i),i===1?'ไปโซน 3':'กลับเมือง'))return;let next=connections[i];if(next==null)return lobby();enter(next)}
 function portalLink(){return zone===1?btn('โซน 3 • วิเศษสุดเครื่องกระดาษ','onward(1)','main'):btn('ไปอีกเรือน','enter('+(1-zone)+')')}
-function enter(i){if(i===3)return toShop();if(i===2)return P.enter();stopFitting();leaveStory();camStyle=1;startTune();
+function beginZone(i){if(i===2)return P.enter();stopFitting();leaveStory();camStyle=1;startTune();
  if(zone>=0)eventLog('ออก');destroyWorld();zone=i;closeBox();guide=false;tools();stage.innerHTML='<canvas id="walk" class="walk"></canvas><section id="fallback" class="center" hidden><div class="panel"><h2>'+zones[i]+'</h2><p>เครื่องนี้แสดง WebGL 2 ไม่ได้ เลือกกิจกรรมด้านล่างแทนการเดินได้</p>'+links()+'</div></section>'
  hud.innerHTML='<div class="glass status"><strong>'+rooms[i]+'</strong><small id="progress"></small></div>'+spots[i].map((v,j)=>btn(j===4?(zone?'คุณตาตะโพน':'คุณตาอิน'):'', 'focusAt('+j+')','label','id="tag'+j+'" hidden')).join('')+'<div class="glass mini">'+spots[i].map(([x,z],j)=>btn(j===4?'✦':j+1,'focusAt('+j+')','','style="left:'+(50+x*4.1)+'%;top:'+(50+z*3.71)+'%"')).join('')+'<i id="dot">▲</i></div><div class="arrowpad"><span></span>'+['↑','','←','↓','→'].map((v,j)=>v?btn(v,'','','onpointerdown="keys.Key'+'W ASD'[j]+'=1" onpointerup="keys={}" onpointerleave="keys={}"'):'<span></span>').join('')+'</div><div class="dock glass">'+[['map','แผนที่','mapBox()'],['book','สมุด','journal()'],['bag','กระเป๋า','bag()'],['group','กลุ่ม','groupBox()'],['camera','มุมมอง','viewMode()'],['home','กลับเมือง','lobby()']].map(([ic,t,f])=>btn(icon(ic)+t,f)).join('')+'</div>'
  installHUD();setupWorld();statusLine();eventLog('เข้า');welcome()
@@ -65,26 +65,28 @@ function enter(i){if(i===3)return toShop();if(i===2)return P.enter();stopFitting
 function statusLine(){if(zone===2)return;if(world?.town&&$('#lobbyMode'))$('#lobbyMode').textContent=modeText();if(!$('#progress')||zone<0||!visitor)return;$('#progress').textContent=counts(visitor.done)[zone]+'/4 • '+modeText()+(guide?' • เปิดตัวช่วย':'')
  for(let i=0;i<4;i++){let k=zone*4+i;$('#tag'+i).innerHTML='<b>'+(visitor.done.includes(k)?'✓':i+1)+'</b> '+stations[k]}}
 function links(){return grid(stations.slice(zone*4,zone*4+4).map((s,i)=>btn((visitor.done.includes(zone*4+i)?'✓ ':i+1+' • ')+s,'focusAt('+i+')')).join(''))}
-function nextPoint(){for(let j=0;j<4;j++)if(!visitor.done.includes(zone*4+j))return focusAt(j);journal()}
+function nextPoint(){if(guide&&zone>=0&&zone<2)return guideNext();if(needsExit())return showExit(zone);for(let j=0;j<4;j++)if(!visitor.done.includes(zone*4+j))return focusAt(j);journal()}
 function mapBox(){openBox(rooms[zone],routeMap()+'<small>▲ คุณอยู่ที่นี่　✦ คุณตา　✓ ผ่านแล้ว</small>'+links()+row(btn('ภารกิจ','missionBoard()')+portalLink())+drawer('วิธีเดินชม',help()))}
 function viewMode(){camStyle=camStyle===1?2:1;notify(['สายตาผู้ชม','ติดตามตัวละคร','กล้องนิ่ง • ใช้ป้ายเพื่อเยี่ยมชม'][camStyle])}
 function download(url,n){let a=document.createElement('a');a.href=url;a.download=n;a.click()}
 function photo(){if(world){world.r.render(world.s,world.camera);download(world.el.toDataURL(),'journey.png')}}
-function journal(){let s=counts(visitor.done)
- openBox('สมุดเดินทาง',(visitor.flags.folds?.memory?info('ความทรงจำจากเรือนช่าง • '+esc(visitor.flags.folds.memory)):'')+grid(zones.map((n,i)=>'<div class="tile centered"><span class="stamp">'+(s[i]===4?(i===2?paperSeal():i?'◉':'✿')+'<br>'+n:s[i]+' / 4')+'</span><p>'+rooms[i]+'</p>'+btn('เยี่ยมชม','enter('+i+')','sm')+'</div>').join(''))+row(rateButton()+btn('สมุดภาพ','Mat.album()')+btn('สมุดคำศัพท์','glossary()')+btn('รวมสื่อจากหนังสือ','mediaList()')+btn('กระเป๋า','bag()'))+(visitor.flags.note?info(esc(visitor.flags.note)):'')+'<label>สรุปความรู้ของฉัน • ไม่เกิน 1,000 ตัวอักษร<textarea id="memo" rows="4" maxlength="1000" placeholder="วันนี้ได้เรียนรู้อะไรบ้าง" oninput="writeNote(this.value)">'+esc(visitor.notes)+'</textarea></label><small id="noteStatus">'+noteMode()+'</small>'+row(btn('บันทึกสรุป','writeNote($("#memo").value);flush();noteStatus()','main'))+'<small>ไม่ส่งบันทึกให้เพื่อนในห้องแชท</small>'+(s[0]+s[1]+s[2]===12?row(btn('พิมพ์เกียรติบัตรการเข้าชม','certificate()','main')):''))}
-function certificate(){let paper=$('#paper')||document.createElement('div');paper.id='paper';paper.innerHTML='<h2>จารึกรัก จำหลักลาย</h2><p>เกียรติบัตรการเข้าชมพิพิธภัณฑ์เสมือนจริง</p><h1>'+esc(visitor.nick)+'</h1><p>ได้ร่วมกิจกรรมครบทั้ง ๑๒ จุด</p><h3>'+zones.join(' • ')+'</h3><p>'+new Date().toLocaleDateString('th-TH',{dateStyle:'long'})+'</p>';document.body.append(paper);closeBox();window.print();paper.remove()}
+function passport(){let s=counts(visitor.done)
+ openBox('สมุดเดินทาง',(visitor.flags.folds?.memory?info('ความทรงจำจากเรือนช่าง • '+esc(visitor.flags.folds.memory)):'')+grid(zones.map((n,i)=>'<div class="tile centered"><span class="stamp">'+(s[i]===4&&hasExit(i)?(i===2?paperSeal():i?'◉':'✿')+'<br>'+n:s[i]+' / 4')+'</span><p>'+rooms[i]+'</p>'+exitLink(i)+btn('เยี่ยมชม','enter('+i+')','sm')+'</div>').join(''))+row(rateButton()+btn('สมุดภาพ','Mat.album()')+btn('สมุดคำศัพท์','glossary()')+btn('รวมสื่อจากหนังสือ','mediaList()')+btn('กระเป๋า','bag()'))+(visitor.flags.note?info(esc(visitor.flags.note)):'')+row(btn('เปิดหน้าบันทึก','journal()','main'))+(s[0]+s[1]+s[2]===12&&[0,1,2].every(hasExit)?row(btn('พิมพ์เกียรติบัตรการเข้าชม','certificate()','main')):''))}
+function certificate(){if(![0,1,2].every(hasExit))return passport();let paper=$('#paper')||document.createElement('div');paper.id='paper';paper.innerHTML='<h2>จารึกรัก จำหลักลาย</h2><p>เกียรติบัตรการเข้าชมพิพิธภัณฑ์เสมือนจริง</p><h1>'+esc(visitor.nick)+'</h1><p>ได้ร่วมกิจกรรมครบทั้ง ๑๒ จุด และสรุปความรู้ครบ ๓ โซน</p><h3>'+zones.join(' • ')+'</h3><p>'+new Date().toLocaleDateString('th-TH',{dateStyle:'long'})+'</p>';document.body.append(paper);closeBox();window.print();paper.remove()}
 function bag(){let has=visitor.done.includes(3);openBox('กระเป๋าของฉัน',(visitor.flags.folds?.book?info(visitor.flags.folds.rack?'สมุดโน้ตเพลง • คืนให้เปียโนแล้ว':'สมุดโน้ตเพลง • รอวางที่ศาลาเริง'):'')+(has?plot+info('ดอกไม้จันทน์ ๑ ดอก • '+(visitor.flags.placed?'วางไว้ในพื้นที่รำลึกแล้ว':'เก็บไว้เพื่อรำลึก'))+(visitor.flags.placed?'':btn('วางดอกไม้เพื่อรำลึก','visitor.flags.placed=true;save();bag()')):'เมื่อประดิษฐ์ดอกไม้จันทน์เสร็จ ดอกไม้จะเก็บไว้ที่นี่'+row(btn('ไปโต๊ะประดิษฐ์','if(zone!==0)enter(0);focusAt(3)'))));if(has)showModel('flower')}
 function glossary(){openBox('สมุดถ้อยคำของฉัน',btn('กลับสมุดเดินทาง','journal()')+'<p class="muted">เสียงสังเคราะห์จากเครื่อง • คำอ่านที่ยังไม่ตรวจควรฟังประกอบข้อความ</p>'+words.concat(extra,heavens.map(h=>[h[0],'',h[1]]),faith.map(h=>[h[0],'',h[1]])).map(([w,r,d])=>drawer(w,(r?'<b>'+r+'</b> ':'')+listen(r||w)+listen(r||w,'ช้า',true)+'<p>'+d+'</p>')).join(''))}
 let tabKey=false
 addEventListener('pointerdown',()=>tabKey=false,true)
 function controlMuseum(e){
+ if(autoBallot)return
  if(e.code==='Tab')tabKey=true
  if(e.target.matches('input,textarea,select')||e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.defaultPrevented||Mat.opened)return
- if(modal.open){if(act===6&&!e.repeat)padKey(e.code);return}
+ if(modal.open){if(act===6&&!e.repeat)padKey(e.code);else if(isActionKey(e)&&!e.repeat&&!e.target.matches('button,a,summary')){e.preventDefault();modal.querySelector('button.main')?.click()}return}
  let use=isActionKey(e)
  if(use&&e.target.matches('button,a')&&(tabKey||!world&&!fitting||world?.trying||e.target.closest?.('#conversation,#foldTalk,#tools')))return
  if(use&&(world||story||zone>=0)){e.preventDefault();if(e.repeat)return}
  if(storyKeys(e))return
+ if(world&&!world.trying&&!(world.paper&&P.active)&&e.code==='KeyX'){if(!e.repeat)toggleMotion(true);return}
  if(!world&&fitting&&use&&!e.repeat){e.preventDefault();wear();return}
  if(use&&usePrompt())return
  if(zone===2){if(e.code.startsWith('Arrow'))e.preventDefault();keys[e.code]=1;P.key(e);return}
