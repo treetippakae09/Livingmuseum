@@ -636,6 +636,32 @@ body.still :is(.beater,#ranat,.notebook .leaf){animation:none}
 .lampTalk p{line-height:1.6;margin:.2em 0 .6em;font-size:18px}#modal .lampMap{display:block;width:100%;max-width:min(100%,102vh);height:auto;aspect-ratio:54/23;margin:0 auto;box-sizing:border-box;border:3px solid #d49a3d;border-radius:14px}.lampTalk ol{margin:12px 0 4px;padding-left:1.4em;line-height:1.7}.lampMap .ping{animation:deskPulse .8s ease-in-out infinite alternate}
 @media(prefers-reduced-motion:reduce){.lampMap .ping{animation:none}}
 
+/* ---------- ร้านค้า: หน้าต่างสินค้าตามตู้ ---------- */
+.shelfTop{display:flex;align-items:center;gap:12px;margin-bottom:10px;flex-wrap:wrap}.shelfTop>span:last-child{flex:1;min-width:200px;line-height:1.5}.shelfTop b{color:#ffda8a}
+.shelfTabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.shelfTabs button{padding:8px 13px;font-size:15px;border-radius:10px}.shelfTabs button.on{background:#f5d192;color:#362619;border-color:#fff0c4}
+.shelfList{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;max-height:50svh;overflow:auto;padding:4px}
+.shelfItem{display:grid;grid-template-columns:86px 1fr;gap:6px 12px;align-items:center;background:linear-gradient(#fffaf0,#f6e3b8);border:2px solid #d9b16a;border-radius:14px;padding:9px 11px;color:#3b1c0c}
+.shelfItem img{width:86px;height:86px;border-radius:11px;background:radial-gradient(#fffdf6,#d8e4d6);object-fit:cover}.shelfItem>i{font-style:normal;font-size:44px;text-align:center}
+.shelfItem b{color:#3b1c0c;font-size:17px}.shelfItem small{display:block;color:#6d452a;line-height:1.45;font-size:14px}.shelfItem .use{color:#17645b!important;font-weight:600}
+.shelfAct{grid-column:1/-1;display:flex;align-items:center;gap:8px;justify-content:flex-end}.shelfAct .cowrie{margin-right:auto}.shelfAct button{padding:8px 16px}.shelfAct .good{color:#17645b}.shelfAct .short{color:#a32c1c}
+.shelfItem.want{border-color:#e06a1b;box-shadow:0 0 0 4px #ffb84d88}
+.buySteps{list-style:none;padding:0!important;margin:12px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.buySteps li{background:#fff6df;color:#5a3217;border-radius:14px;padding:12px;text-align:center;line-height:1.45;font-size:15px}.buySteps i{display:block;font-style:normal;font-size:32px}.buySteps b{display:block;color:#3b1c0c;font-size:17px}
+.caseGo{display:flex;flex-wrap:wrap;gap:8px}.caseGo button{padding:9px 14px;font-size:15px}
+.swatch .faceTile.locked i{opacity:.72}.swatch .faceTile small{color:#ffda8a;font-size:12.5px;line-height:1.2}
+.sevenBar{position:relative;height:30px;border-radius:15px;background:#0005;border:1px solid #d9b16a;overflow:hidden;margin:4px 0 14px}.sevenBar i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#1d7a6c,#35a08d)}.sevenBar b{position:relative;display:grid;place-items:center;height:100%;color:#fff;font-size:15px}
+/* ---------- เวทีซ้อมโขน ---------- */
+.khStage{position:relative;height:min(50svh,430px);border-radius:14px;overflow:hidden;border:3px solid #caac73;background:#2b1420}.khStage canvas{width:100%;height:100%;display:block}
+.khName{position:absolute;bottom:8px;background:#2b1420d9;color:#fff3d3;border:1px solid #e5ae54;border-radius:12px;padding:2px 12px;font-size:15px}.khName.a{left:28%;transform:translateX(-50%)}.khName.b{left:72%;transform:translateX(-50%)}
+.khArrow{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;background:#ffd34f;color:#3b1c0c;border-radius:18px;padding:6px 20px 6px 14px;box-shadow:0 4px 20px #0008,0 0 0 4px #fff6;z-index:2;animation:khPop .5s ease-in-out infinite alternate}@keyframes khPop{to{transform:translateX(-50%) scale(1.07)}}.khArrow b{font-size:44px;line-height:1;color:#a32c1c}.khArrow span{font-weight:700;font-size:20px;line-height:1.25}.khArrow small{display:block;font-size:14px;font-weight:500}
+.khTurn{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#17645bf2;color:#fff;border-radius:16px;padding:8px 22px;font-size:20px;font-weight:700;white-space:nowrap}
+.khLife{position:absolute;right:10px;bottom:8px;left:auto;color:#ffe2a6;font-size:14px;display:none}.khArrow[hidden],.khTurn[hidden],.khIntro[hidden]{display:none}
+.khIntro{position:absolute;inset:0;background:#1d0d16e8;color:#fff3d3;display:grid;align-content:center;justify-items:center;gap:8px;padding:14px 22px;text-align:left;overflow:auto}.khIntro h3{margin:0;color:#ffda8a;font-size:22px}.khIntro ol{margin:0;padding-left:22px;max-width:620px;line-height:1.6;font-size:17px}.khIntro li b{color:#ffda8a}.khIntro p{margin:2px 0}
+.khPad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}.khPad button{display:grid;justify-items:center;gap:0;padding:8px 4px;border-radius:14px}.khPad b{font-size:28px;line-height:1.1}.khPad span{font-size:15px}.khPad .go{background:#ffd34f;color:#3b1c0c;box-shadow:0 0 0 4px #ffd34f66}.khPad .on{background:#f5d192;color:#3b1c0c}.khPad .go b,.khPad .on b{color:#a32c1c}.khPad .go span,.khPad .on span{color:#3b1c0c}.khPad .hush{opacity:.5}
+@media(max-width:740px){.shelfList{grid-template-columns:1fr}.buySteps{grid-template-columns:1fr;gap:7px}.buySteps li{display:grid;grid-template-columns:40px 1fr;text-align:left;align-items:center;padding:7px 10px;font-size:14px}.buySteps i{grid-row:span 2;font-size:26px}.shelfTabs button{padding:6px 10px;font-size:13.5px}.khStage{height:44svh}.khIntro ol{font-size:15px;line-height:1.45}.khIntro{padding:8px 12px}.khArrow b{font-size:32px}.khArrow span{font-size:16px}.khTurn{font-size:16px;padding:6px 14px}.khPad{gap:6px}.khPad span{font-size:13px}}
+.shelfAct button:not(.main){background:#17645b;color:#fff!important;border-color:#0e4a43}.shelfAct button.main{color:#3b1c0c}
+.shelf .shelfAct strong.good{background:none;color:#17645b;padding:0;opacity:1}
+.khArrow:not(.look) small,.khArrow small{color:#5a2a12!important}
+
 </style></head>
 <body>
 <div id="sky"></div><div id="sparkles" aria-hidden="true"></div>
@@ -1033,9 +1059,13 @@ setInterval(syncState,200)
 function leaveRoom(){messages=[];unread=0;refreshHUD();let old=socket;socket=null;old?.close();peers={};room='';seat=-1;shared={};myId='';invitation=null;statusLine()}
 function joinRoom(code){
  if(!/^[A-Za-z0-9]{5,12}$/.test(code))return notify('ใช้ตัวอักษรอังกฤษหรือตัวเลข 5–12 ตัว')
- if(!/^wss:\/\//.test(SETTINGS.roomURL)&&!/^ws:\/\/(localhost|127\.0\.0\.1):/.test(SETTINGS.roomURL))return notify('ยังไม่ได้เชื่อมเซิร์ฟเวอร์กลุ่ม')
- leaveRoom();let ws=socket=new WebSocket(SETTINGS.roomURL)
- ws.onopen=()=>send({op:'join',room:code.toUpperCase(),nick:visitor.nick,color:Number(visitor.color),look:outfit(visitor.look),zone})
+ let url=String(SETTINGS.roomURL||'').trim().replace(/^https:/,'wss:')
+ if(!/^wss:\/\//.test(url)&&!/^ws:\/\/(localhost|127\.0\.0\.1):/.test(url))return notify('ยังไม่ได้เชื่อมเซิร์ฟเวอร์กลุ่ม')
+ leaveRoom();let ws=socket=new WebSocket(url),opened=false
+ notify('กำลังเชื่อมต่อห้อง '+code.toUpperCase())
+ // เซิร์ฟเวอร์ฟรีจะหลับเมื่อไม่มีคนใช้ ครั้งแรกจึงอาจรอราวหนึ่งนาที
+ let slow=setTimeout(()=>{if(socket===ws&&!opened)notify('กำลังปลุกเซิร์ฟเวอร์ห้อง ครั้งแรกอาจรอราวหนึ่งนาที เล่นต่อได้ระหว่างรอ')},4000)
+ ws.onopen=()=>{opened=true;clearTimeout(slow);send({op:'join',room:code.toUpperCase(),nick:visitor.nick,color:Number(visitor.color),look:outfit(visitor.look),zone})}
  ws.onmessage=e=>{if(ws!==socket)return;let m=JSON.parse(e.data)
  if(m.op==='state'){
  let changed=room!==m.room||JSON.stringify(Object.keys(peers))!==JSON.stringify(Object.keys(m.peers))
@@ -1048,7 +1078,7 @@ function joinRoom(code){
  if(m.op==='action'&&!blocked.has(m.from))receiveAction(m)
  if(m.op==='play'){for(let k of Object.keys(m.tracks))if(blocked.has(shared.seats?.[k]))delete m.tracks[k];groupPlayback(m)}
  }
- ws.onclose=()=>{if(socket===ws){leaveRoom();notify('ขาดการเชื่อมต่อ • เล่นต่อคนเดียวได้')}}
+ ws.onclose=()=>{clearTimeout(slow);if(socket===ws){leaveRoom();notify(opened?'ขาดการเชื่อมต่อ • เล่นต่อคนเดียวได้':'เข้าห้องไม่ได้ ลองกดเข้ากลุ่มอีกครั้ง หรือแจ้งผู้ดูแลให้ตรวจเซิร์ฟเวอร์')}}
 }
 function groupBox(){
  let list=Object.entries(peers).map(([id,p])=>'<div class="row">'+esc(p.nick)+' • '+(p.zone===-2?'ร้านค้าเรือนพิกุล':p.zone<0?'เมืองจารึกรัก':rooms[p.zone])+btn(blocked.has(id)?'เลิกบล็อก':'บล็อก','blockUser(\''+id+'\')','sm')+btn('รายงาน','reportUser(\''+id+'\')','sm')+'</div>').join('')
@@ -1682,7 +1712,7 @@ function avatar(s,look,old=false){
    if(sleeve===3){cyl(elbow,shirt,0,-.047,0,.1,.107,.092);trim(elbow,-.104,.094,tailor?blend(shirt,0,.2):silk)}
    if(sleeve===4){ball(elbow,shirt,0,0,0,.1);cyl(elbow,shirt,0,-.105,0,.098,.215,.08);trim(elbow,-.206,.083,man?blend(shirt,0,.18):silk)}
    else if(!man)trim(elbow,-.18,.079)
-   ball(elbow,skin,0,-.24,.008,.064,.066,.058);for(let k=0;k<4;k++){ball(elbow,skin,h*.004,-.288-(k===1||k===2?.006:0),.05-k*.029,.03,.043,.0165);ball(elbow,skin,h*-.012,-.32-(k===1||k===2?.006:0),.052-k*.029,.02,.026,.015)}ball(elbow,skin,h*-.052,-.25,.05,.022,.044,.022);hands.push(group(elbow,0,-.249,.06))
+   Grip.hand(elbow,h,skin,h<0?Grip.mode(a[8]):'');hands.push(group(elbow,0,-.249,.06))
    let leg=group(root,.141*h,.62,0),knee=group(leg,0,-.263,0);legs.push(leg);knees.push(knee)
    cyl(leg,skin,0,-.133,0,.098,.268,.09);ball(knee,skin,0,0,0,.09);cyl(knee,skin,0,-.139,0,.089,.28,.079)
    if(lower!==1){cyl(leg,cloth,0,-.124,0,.153,.27,.125)
@@ -1756,15 +1786,16 @@ function avatar(s,look,old=false){
   for(let y of [.35,.401])trim(lap,y,.325).scale.z=.49,lap.children.at(-1).position.z=.278
  }
  if(!tailor||fit.belt){trim(body,.655,tailor?.295:.299).scale.set(1,2,.85);around(22,(i,q)=>{if(Math.cos(q)>.93)return;let u=group(body,Math.sin(q)*.3,.655,Math.cos(q)*.256);u.rotation.y=q;box(u,i%2?0xfff0c0:R,0,0,0,.026,.026,.012).rotation.z=PI/4});around(10,(i,q)=>ball(body,i%2?0xfff0c0:R,Math.sin(q)*.062,.655+Math.cos(q)*.049,.272,.009));ball(body,G,0,.655,.246,.079,.063,.028);ball(body,tailor?R:shirt,0,.655,.274,.043,.039,.015)}
- let prop=hands[0]
- if(a[8]===1){for(let i=-5;i<=5;i++){let z=group(prop);z.rotation.z=i*.184;box(z,i%2?R:0xd45643,0,.201,0,.077,.244,.021);box(z,G,0,.135,.014,.014,.31,.017)}}
- if(a[8]===2){ring(prop,G,0,-.1,0,.094,.013).rotation.x=0;cyl(prop,0xffb63f,0,-.303,0,.142,.305,.142,8);for(let y of [-.15,-.452])trim(prop,y,.15);cyl(prop,R,0,-.55,0,.024,.16,.047)}
- if(a[8]===3){bloom(prop,.235,4,0xffbbb7).position.y=.273;cyl(prop,0x4d8a51,0,.125,0,.016,.264)}
- extras3D(a,head,prop)
+ 
+ let grip=Grip.mode(a[8]),hold=null,bend=Grip.angle(a[8])
+ if(grip){hold=group(elbows[0],...(grip==='palm'?[0,-.3,.032]:[.03,-.285,0]));Grip.shape(hold,a[8]);batch(hold)}
+ extras3D(a,head)
+ wearGems(a,{head,body,arms,elbows,knees,sleeve,man})
+ if(hold)elbows[0].remove(hold)
  // Batch each limb segment separately to keep the joints mobile.
  for(let [i,u] of legs.entries()){
   u.remove(knees[i]);batch(u);batch(knees[i]);u.add(knees[i])
-  arms[i].remove(elbows[i]);batch(arms[i]);batch(elbows[i]);arms[i].add(elbows[i])
+  arms[i].remove(elbows[i]);batch(arms[i]);batch(elbows[i]);if(!i&&hold)elbows[0].add(hold);arms[i].add(elbows[i])
  }
  // รวมชิ้นส่วนศีรษะและลำตัว เหลือเฉพาะส่วนที่ขยับแยกไว้
  {head.remove(live);batch(head);head.add(live)
@@ -1778,7 +1809,7 @@ function avatar(s,look,old=false){
   Thai.dress([head,body,robe,lap,...legs,...knees,...arms,...elbows],k)}
  const phase=Math.random()*6.28,period=2980+Math.random()*1950
  let stool,prev=0,gait=0,weight=0,down=0
- Object.assign(root,{hand:arms[1],head,look:a,arms,knees,eyes,elbows})
+ Object.assign(root,{hand:arms[1],head,look:a,arms,knees,eyes,elbows,legs,body,hold})
  root.pose=(t,move=0,waving=false,talking=false,seated=false)=>{
   let dt=Math.min(.09,Math.max(0,t-prev)/1000);prev=t
   let rush=move>1.15?1:0
@@ -1800,10 +1831,11 @@ function avatar(s,look,old=false){
    let h=j?1:-1,v=h*sway,leg=legs[j]
    leg.position.y=.62+rise-shift;leg.rotation.x=(.5+rush*.32)*v-1.45*sit
    knees[j].rotation.x=1.45*sit+walk*(.12+(rush?.94:.46)*Math.max(0,h*Math.cos(gait)))
-   arms[j].rotation.x=(j===0&&a[8])?.74:-.53*v-.45*sit
-   elbows[j].rotation.x=(j===0&&a[8]===4)?0:-.09-(rush?.8:.17)*walk-.63*sit
-   arms[j].rotation.z=h*(.17+.052*walk+.027*breath+.064*sit)
+   let own=j===0&&hold;arms[j].rotation.x=own?bend[0]-.07*v:-.53*v-.45*sit
+   elbows[j].rotation.x=own?bend[2]-.05*Math.abs(v):-.09-(rush?.8:.17)*walk-.63*sit
+   arms[j].rotation.z=h*((own?bend[1]:.17)+.052*walk+.027*breath+.064*sit)
   }
+  if(hold&&!root.fixHold){hold.quaternion.setFromEuler(arms[0].rotation).multiply(turnQ.setFromEuler(elbows[0].rotation)).invert().multiply(turnQ.setFromEuler(turnE.set(bend[3]+(grip==='hang'&&!still?.1*sway+.03*breath:0),0,bend[4])))}
   if(waving)arms[1].rotation.z=2.09+(still?0:.26*Math.sin(t*.013))
   else if(talking)arms[1].rotation.z=.63+.12*breath
   head.rotation.x=still?0:(talking?.06*Math.sin(t*.008):.02*breath)-.08*walk
@@ -1816,6 +1848,7 @@ function avatar(s,look,old=false){
  }
  root.pose(0);return root
 }
+const turnQ=new T.Quaternion(),turnE=new T.Euler()
 let fitting=null,tabDress=0,trial=[],spin=.18,fitIndex=0
 function stopFitting(){if(!fitting)return;cancelAnimationFrame(fitting.frame);dispose(fitting.r,fitting.s);fitting=null}
 function wardrobe(){
@@ -1849,14 +1882,14 @@ function randomDress(){let g=trial[9],keep=trial,list=dressFor(g);trial=dressOpt
 function changeDress(i,j){if(i===9)return pickGender(j);if(i===10)return pickDress(j);if(!unlocked(i,j))return notify("แลกชิ้นนี้ด้วยเบี้ยที่ร้านค้าก่อน");trial[i]=j;dressMenu()}
 function dressMenu(change=true){
  let keepAt=$('#wardChoices')?.scrollTop||0;setTimeout(()=>{let e=$('#wardChoices');if(e&&change)e.scrollTop=keepAt})
- let g=trial[9],sections=[[9,0],[11,12,13,14,15,16,17],[1,2],[10,4,...(g?[5]:[]),6],[7,8]],v=thaiDress[trial[10]]
- let show=(i,j)=>unlocked(i,j)&&(i===1?hairFor[g].includes(j):i===10?dressFor(g).includes(j):i===5?j!==1:true)
+ let g=trial[9],sections=[[9,0],[11,12,13,14,15,16,17],[1,2],[10,4,...(g?[5]:[]),6],[7,18,19,8]],v=thaiDress[trial[10]]
+ let show=(i,j)=>(Gems.slots.includes(i)||unlocked(i,j))&&(i===1?hairFor[g].includes(j):i===10?dressFor(g).includes(j):i===5?j!==1:true)
  $('#wardChoices').innerHTML='<div class="wardTabs">'+['ตัวละคร','ใบหน้า','ทรงผม','ชุดไทย','ของตกแต่ง'].map((v,i)=>btn(v,'switchDress('+i+')',tabDress===i?'lit':'plain')).join('')+'</div>'+
  (tabDress===3?'<div class="dressInfo" role="status"><small>คุณกำลังเลือกสวม</small><b>'+v[0]+'</b><p>'+v[1]+'</p><p><strong>ใช้ใน</strong> '+v[2]+'</p></div>':'')+
  sections[tabDress].map(i=>{
  let [title,list]=dressOptions[i];if(i===10)title=g?'เสื้อพระราชทาน ๓ แบบ':'ชุดไทยพระราชนิยม ๘ แบบ'
- let pic=[1,11,12,14,15,16].includes(i);
- return '<div class="swatch'+(pic?' faces6':'')+'"><b>'+title+'</b><div>'+list.map((name,j)=>!show(i,j)?'':pic?btn('<i data-pic="'+i+','+j+'"></i><span>'+name+'</span>','changeDress('+i+','+j+')','faceTile '+(trial[i]===j?'active':''),'aria-pressed="'+(trial[i]===j)+'"'):btn(name[0]==='#'?(trial[i]===j?'✓':''):i===10?name.replace('ชุดไทย','').replace('เสื้อพระราชทาน ',''):i===9?['👩 หญิง','👨 ชาย'][j]:name,'changeDress('+i+','+j+')',(name[0]==='#'?'paint ':'sm ')+(trial[i]===j?'active':''),'aria-pressed="'+(trial[i]===j)+'" aria-label="'+(name[0]==='#'?title+' '+(j+1):name)+'" '+(name[0]==='#'?'style="background:'+name+'"':''))).join('')+'</div></div>'}).join('')+
+ let gem=Gems.slots.includes(i),pic=gem||[1,11,12,14,15,16].includes(i),cost=j=>{let q=stock.find(q=>q[1]===i&&q[2]===j);return gem&&!unlocked(i,j)&&q?q[3]:0};
+ return '<div class="swatch'+(pic?' faces6':'')+'"><b>'+title+'</b><div>'+list.map((name,j)=>!show(i,j)?'':pic?btn('<i data-pic="'+i+','+j+'"></i><span>'+name+(cost(j)?'<small>🔒 '+cost(j)+' เบี้ย</small>':'')+'</span>','changeDress('+i+','+j+')','faceTile '+(cost(j)?'locked ':'')+(trial[i]===j?'active':''),'aria-pressed="'+(trial[i]===j)+'"'):btn(name[0]==='#'?(trial[i]===j?'✓':''):i===10?name.replace('ชุดไทย','').replace('เสื้อพระราชทาน ',''):i===9?['👩 หญิง','👨 ชาย'][j]:name,'changeDress('+i+','+j+')',(name[0]==='#'?'paint ':'sm ')+(trial[i]===j?'active':''),'aria-pressed="'+(trial[i]===j)+'" aria-label="'+(name[0]==='#'?title+' '+(j+1):name)+'" '+(name[0]==='#'?'style="background:'+name+'"':''))).join('')+'</div></div>'}).join('')+
  (tabDress===3?'<small class="dressNote">ยูเนสโกขึ้นทะเบียน “ชุดไทย: ความรู้ งานช่างฝีมือ และแนวปฏิบัติในการแต่งกายชุดไทยประจำชาติ” เป็นมรดกวัฒนธรรมที่จับต้องไม่ได้ของมนุษยชาติ เมื่อ ๒ ธันวาคม ๒๕๖๙</small>':'')
  Portrait.tiles()
  if(!change)return
@@ -2640,7 +2673,7 @@ const P={
  },
  farm(){
  let d=this.d,i=this.index-3,[opts,good,test,hint,why]=experiments[i],level=d.phase[i]
- if(level===2)return this.call(143+i*5,[[this.before?'ดูหลังทดลอง':'เทียบก่อนทำ','compare'],['ดูใกล้ ๆ','why'],['กระดานโครงการ','projects'],...(d.done.length>=2?[['พับเก็บและทบทวน','more']]:[])],why,'field')
+ if(level===2)return this.call(143+i*5,[[this.before?'ดูหลังทดลอง':'เทียบก่อนทำ','compare'],['ดูใกล้ ๆ','why'],['กระดานโครงการ','projects'],...(d.done.length>=paperNames.length?[['พับเก็บและทบทวน','more']]:[])],why,'field')
  if(level===1)return this.call(['เลื่อนเครื่องบินถึงกลุ่มเมฆแล้ว ลองดูว่าเกิดอะไรขึ้น','วงล้อพร้อมแล้ว ลองหมุนให้ซองตักน้ำดู','วางฝายแล้ว ลองปล่อยน้ำให้ไหลผ่าน','ลองส่งผักจากแปลงไปที่จุดรับซื้อ','น้ำมันพืชต้องผ่านกระบวนการก่อนใช้เป็นเชื้อเพลิง','ลองดูใต้แนวหญ้าเมื่อฝนตก','เวลาผ่านไป หัวมันจะเป็นอย่างไร'][i],[[test,'test'],['ย้ายชิ้นใหม่','resetFarm']],hint,'field')
  this.call(141+i*5,opts.map((name,k)=>[name,'opt'+k]),hint,'field')
  },
@@ -2709,12 +2742,12 @@ const P={
  let ex=experiments[j]
  if(k.startsWith('opt')){let a=+k.slice(3);if(!ex[1].includes(a)){d.phase[j]=-1;return this.miss(j===1&&a===1?'หญ้าแฝกช่วยยึดดินริมลาด บ่อนี้ต้องตักน้ำให้สัมผัสอากาศ':142+j*5,k)}
  d.phase[j]=1;this.wrong='';return this.farm()}
- if(k==='test'){if(j===1||j===2)this.splash();d.phase[j]=2;if(!d.done.includes(j)){win(12+j);d.done.push(j)};if(d.done.length>=2)this.stampIt(3);this.fx(1);return this.farm()}
+ if(k==='test'){if(j===1||j===2)this.splash();d.phase[j]=2;if(!d.done.includes(j)){win(12+j);d.done.push(j)};if(d.done.length>=paperNames.length)this.stampIt(3);this.fx(1);return this.farm()}
  if(k==='compare'){this.before=!this.before;this.farm();return this.speak(this.before?'นี่คือภาพก่อนลงมือ สังเกตความต่างแล้วสลับกลับดู':ex[4])}
  if(k==='why')return call(ex[4],[['กลับมุมนี้','backFarm'],['ทดลองใหม่','resetFarm'],['เปิดสมุด','notes']])
  if(k==='backFarm')return this.farm()
  if(k==='resetFarm'){this.before=false;d.phase[j]=0;return this.farm()}
- if(k==='more'){if(d.done.length<2)return this.map();return call(176,[['เก็บไว้ซ่อม','keep0'],['ใช้เท่าที่ขาด','keep1'],['ดูก่อนว่าพังตรงไหน','keep2']])}
+ if(k==='more'){if(d.done.length<paperNames.length)return this.map();return call(176,[['เก็บไว้ซ่อม','keep0'],['ใช้เท่าที่ขาด','keep1'],['ดูก่อนว่าพังตรงไหน','keep2']])}
  if(k.startsWith('keep')){d.thought=+k.slice(-1);return call(['เก็บแผ่นไว้สำรอง คือเตรียมรับการเปลี่ยนแปลง มีภูมิคุ้มกัน','ตัดเท่าที่ใช้ เป็นการเลือกอย่างพอประมาณ','ตรวจรอยเสียหายก่อนเลือกวิธีซ่อม นี่คือการใช้เหตุผล'][d.thought],[['หลักคิดนี้คืออะไร','wisdom'],['กลับโต๊ะช่าง','final']])}
  if(k==='wisdom')return call(178,[['พับกลับสู่โต๊ะ','final'],['เศรษฐกิจพอเพียง','notes']])
  if(k==='final')return this.end()
@@ -2776,7 +2809,7 @@ const P={
  pins(){
  $('#pins').innerHTML=paperSpots.map((v,i)=>btn((i<3?i+1+' • ':this.d.done.includes(i-3)?'✓ ':'')+paperLabels[i],'P.go('+i+')','pin3','id="p3pin'+i+'" hidden')).join('')+btn('อากงชุน','talkGuide()','pin3 guide3','id="p3guide" hidden')
  },
- map(){let d=this.d;openBox('เรือนช่างของอากงชุน',exitLink(2)+row(btn('กระดานพระราชกรณียกิจ','projectBoard()')+btn('ไปจุดถัดไป','closeBox();P.next()','main')+btn(this.fixed?'ใช้กล้องเดินตาม':'ใช้กล้องนิ่ง','P.d.fixed=P.fixed=!P.fixed;save();P.map()')+btn('กลับเมือง','lobby()'))+'<p>ประมาณ 8 นาที • ไม่มีการจับเวลา • เลือกจุดที่ต้องการได้เลย</p>'+grid(paperLabels.slice(0,3).map((n,i)=>btn((visitor.done.includes(8+i)?'✓ ':'')+(i+1)+' '+n,'P.go('+i+')')).join(''),'third')+'<h3>4　ลานโครงการ • ผ่าน '+d.done.length+'/7 มุม</h3><p>เลือกสองมุมที่ต่างกัน จากนั้นลองมุมที่เหลือได้ตามใจชอบ</p>'+grid(paperNames.map((n,j)=>btn(d.done.includes(j)?'✓ '+n:n+' • '+paperLabels[j+3],'P.go('+(j+3)+')')).join(''))+row((d.done.length>=2?btn('พับเก็บและทบทวน','closeBox();P.open(3+P.d.done[0]);P.apply("more")','main'):'')+btn('เปิดสมุด','P.notes()')+btn('ไปเรือนดนตรี','enter(1)'))+'<small>เส้นทางย่อส่วนออกแบบเพื่อเรียนรู้ • ไม่ใช่แผนผังจริงของเขตพระราชฐาน</small>')},
+ map(){let d=this.d;openBox('เรือนช่างของอากงชุน',exitLink(2)+row(btn('กระดานพระราชกรณียกิจ','projectBoard()')+btn('ไปจุดถัดไป','closeBox();P.next()','main')+btn(this.fixed?'ใช้กล้องเดินตาม':'ใช้กล้องนิ่ง','P.d.fixed=P.fixed=!P.fixed;save();P.map()')+btn('กลับเมือง','lobby()'))+'<p>ประมาณ 8 นาที • ไม่มีการจับเวลา • เลือกจุดที่ต้องการได้เลย</p>'+grid(paperLabels.slice(0,3).map((n,i)=>btn((visitor.done.includes(8+i)?'✓ ':'')+(i+1)+' '+n,'P.go('+i+')')).join(''),'third')+'<h3>4　ลานโครงการ • ผ่าน '+d.done.length+'/7 มุม</h3><p>เลือกสองมุมที่ต่างกัน จากนั้นลองมุมที่เหลือได้ตามใจชอบ</p>'+grid(paperNames.map((n,j)=>btn(d.done.includes(j)?'✓ '+n:n+' • '+paperLabels[j+3],'P.go('+(j+3)+')')).join(''))+row((d.done.length>=paperNames.length?btn('พับเก็บและทบทวน','closeBox();P.open(3+P.d.done[0]);P.apply("more")','main'):'')+btn('เปิดสมุด','P.notes()')+btn('ไปเรือนดนตรี','enter(1)'))+'<small>เส้นทางย่อส่วนออกแบบเพื่อเรียนรู้ • ไม่ใช่แผนผังจริงของเขตพระราชฐาน</small>')},
  init(el,r){
  let s=new T.Scene(),camera=new T.PerspectiveCamera(48,1,.05,70)
  let w=world={s,r,camera,el,others:new Map(),x:0,z:6.6,angle:0,pitch:.28,dir:PI,near:0,effects:[],paper:true,route:[]}
@@ -3356,16 +3389,13 @@ const stock=[
  ['ต่างหูหยก',7,8,10,'#229e83'],['กิ๊บโบคราม',7,9,12,'#3669b7'],['สร้อยมุกทับทิม',7,10,16,'#ad364b'],['แว่นทองดอกแก้ว',7,11,18,'#c9862a']
 ]
 dressOptions[4][1].push(stock[0][4],stock[2][4]);dressOptions[6][1].push(stock[1][4]);dressOptions[7][1].push(stock[3][0],stock[5][0],...stock.slice(6).map(q=>q[0]));dressOptions[8][1].push(stock[4][0])
-function extras3D(a,head,prop){
+function extras3D(a,head){
  if(a[7]===8)for(let h of [-1,1])jewelShape(group(head,h*.394,-.077,.044),6)
  if(a[7]===9)jewelShape(group(head,-.284,.284,.22),7)
  if(a[7]===10)jewelShape(group(head.parent,0,1.231,.061),8)
  if(a[7]===11)jewelShape(group(head,0,.016,.383),9)
  if(a[7]===6)for(let j of [-1,1]){let p=group(head,.305*j,.304,.135);p.rotation.x=1.24;bloom(p,.174,4,0xffda79);cyl(p,G,0,.02,0,.048,.084)}
  if(a[7]===7){cyl(head,G,0,.411,0,.316,.095,.326);around(8,(_,t)=>{let x=.29*Math.cos(t),z=.29*Math.sin(t);cyl(head,G,x,.521,z,.003,.182,.084,5);ball(head,R,x,.615,z,.028)})}
- if(a[8]===4){let p=group(prop);p.quaternion.setFromEuler(new T.Euler(.74,0,-.18)).invert().multiply(new T.Quaternion().setFromEuler(new T.Euler(-.08,0,.47)))
- cyl(p,D,0,.73,0,.017,1.86);cyl(p,0xe46a89,0,1.62,0,.044,.315,.728,12);cyl(p,G,0,1.47,0,.728,.034,.728,12);ball(p,G,0,1.83,0,.05)
- around(12,(i,t)=>{let rib=group(p);rib.rotation.y=t;cyl(rib,G,0,1.625,.366,.009,.785).rotation.x=-1.15;ball(rib,G,0,1.45,.721,.025)})}
 }
 function purse(){let f=visitor.flags;if(!f.bag){let wins={};for(let i of visitor.done)wins[i]=10;for(let j of f.folds?.done||[])wins[12+j]=5;f.bag={wins,coins:Object.values(wins).reduce((a,b)=>a+b,0),faults:{},owned:[]}}return f.bag}
 function unlocked(i,j){let n=stock.findIndex(a=>a[1]===i&&a[2]===j);return n<0||purse().owned.includes(n)}
@@ -3416,7 +3446,7 @@ function missionBoard(){let done=visitor.done,idx=[0,1,2,3].find(i=>!done.includ
 function visitMission(i){closeBox();if(zone===2)return i===3?projectBoard():P.go(i);focusAt(i)}
 function projectBoard(){
  let d=P.d
- openBox('กระดานพระราชกรณียกิจ',info('จากของใช้ส่วนพระองค์ ช่างยังจำลองการทรงงานเพื่อให้เห็นว่าสิ่งใดเปลี่ยนชีวิตผู้คน')+'<p>ทดลอง 2 โครงการเพื่อผ่านภารกิจที่ 4 • ทุกโครงการมีเบี้ยเพิ่ม 5–15 เบี้ย • ผ่านแล้ว '+d.done.length+'/7</p><div class="projects">'+paperNames.map((n,i)=>btn(cut(['plane','fan','house','grass','cup','grass','grass'][i])+'<span>'+n+'<small>'+paperLabels[i+3]+'</small></span><b>'+(d.done.includes(i)?'✓ +'+purse().wins[12+i]:'เริ่ม')+'</b>','P.warp('+i+')')).join('')+'</div>'+row(btn('ปิดกระดาน','closeBox()')+(d.done.length>=2?btn('พับเก็บและทบทวน','closeBox();P.open(3+P.d.done[0]);P.apply("more")','main'):'')),true)
+ openBox('กระดานพระราชกรณียกิจ',info('จากของใช้ส่วนพระองค์ ช่างยังจำลองการทรงงานเพื่อให้เห็นว่าสิ่งใดเปลี่ยนชีวิตผู้คน')+'<p><b>ต้องเข้าไปลงมือทำให้ครบทั้ง 7 เรื่อง จึงจะผ่านด่านนี้</b> • แต่ละเรื่องได้ 5–15 เบี้ย</p><div class="sevenBar"><i style="width:'+d.done.length/7*100+'%"></i><b>ทำแล้ว '+d.done.length+' จาก 7 เรื่อง</b></div><div class="projects">'+paperNames.map((n,i)=>btn(cut(['plane','fan','house','grass','cup','grass','grass'][i])+'<span>'+n+'<small>'+paperLabels[i+3]+'</small></span><b>'+(d.done.includes(i)?'✓ +'+purse().wins[12+i]:'เริ่ม')+'</b>','P.warp('+i+')')).join('')+'</div>'+row(btn('ปิดกระดาน','closeBox()')+(d.done.length>=paperNames.length?btn('พับเก็บและทบทวน','closeBox();P.open(3+P.d.done[0]);P.apply("more")','main'):'')),true)
 }
 function playerTag(w){
  let tag=$('#myNick');if(!tag||!w?.player)return
@@ -3489,6 +3519,143 @@ function voiceMenu(){
  return drawer('เสียงตัวละคร',vs.length?['คุณตาอิน','คุณตาตะโพน','อากงชุน'].map((t,i)=>'<label>'+t+'<select onchange="db.set(&quot;thaiVoice'+i+'&quot;,this.value)"><option value="">อัตโนมัติ</option>'+vs.map(v=>'<option value="'+esc(v.name)+'" '+(db.get('thaiVoice'+i,'')===v.name?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select></label>').join(''):'ยังไม่พบเสียงภาษาไทยในเครื่อง ใช้คำบรรยายภาษาไทยระหว่างเล่นได้')
 }
 
+
+</script><script>/* gems.js */
+// เครื่องประดับ ของถือ และมือที่กำของได้จริง
+// ช่อง 7 = ศีรษะและหู  8 = ของถือ  18 = คอและเข็มกลัด  19 = แขนและข้อมือ
+const moreGems={
+ 7:['มาลัยครอบผม','รัดเกล้ายอด','ชฎาทอง','ลั่นทมทัดหู','อุบะข้างผม','ผ้าโพกศีรษะ','หมวกงอบ','ต่างหูระย้าทอง','ต่างหูห่วงทอง','ผ้าคาดผมแดง','ปิ่นมุกสามดอก','กระบังหน้าทอง'],
+ 8:['สมุดไทย','พวงมาลัย','ตะกร้าดอกไม้','ว่าวจุฬา','พานดอกไม้','ขลุ่ยไทย','ดาบไม้','พัดใบตาล','โคมดาว','ช่อดอกไม้จันทน์','ธงชาติไทย','กังหันลม']
+}
+for(let k in moreGems)dressOptions[k][1].push(...moreGems[k])
+dressOptions[7][0]='เครื่องประดับศีรษะและหู'
+dressOptions.push(['สร้อยและเข็มกลัด',['ไม่ใส่','สร้อยลูกประคำทอง','สร้อยมุกสองชั้น','จี้หยก','สังวาลทอง','กรองคอทับทิม','เข็มกลัดพิกุล','โบไว้อาลัย','สร้อยเพชรน้ำค้าง','มาลัยคล้องคอ']],
+ ['กำไลและแหวน',['ไม่ใส่','กำไลทองคู่','กำไลหยก','กำไลเงินสลัก','กำไลนพเก้า','กำไลข้อเท้าทอง','แหวนพลอยแดง','มาลัยข้อมือ','พาหุรัดทอง']])
+defaultLook.push(0,0)
+const stockMore=[
+ ['ชฎาทอง',7,14,44,'#e2a336','ชฎายอดแหลมแบบตัวพระในโขน ประดับพลอยแดง'],['รัดเกล้ายอด',7,13,34,'#e8b444','เครื่องประดับรอบมวยผม มียอดเล็กตรงกลาง'],['กระบังหน้าทอง',7,23,30,'#d99b32','แผงทองเหนือหน้าผาก เรียงเป็นรูปกลีบบัว'],
+ ['ต่างหูระย้าทอง',7,19,14,'#f0c75c','ต่างหูยาวสามชั้น แกว่งเบา ๆ เวลาเดิน'],['ปิ่นมุกสามดอก',7,22,14,'#efe5cf','ปิ่นสามก้าน ปลายเป็นดอกไม้มุก'],['อุบะข้างผม',7,16,10,'#fff6df','พวงมะลิห้อยข้างผม ปลายเป็นดอกรัก'],
+ ['สังวาลทอง',18,4,28,'#e8b444','สายทองไขว้กลางอก มีดอกประจำยามตรงจุดตัด'],['กรองคอทับทิม',18,5,32,'#b92f45','แผงคอทองประดับทับทิม ใช้คู่กับชุดราตรี'],['สร้อยเพชรน้ำค้าง',18,8,24,'#bfe4ef','สร้อยเพชรเม็ดเล็ก มีหยดน้ำค้างตรงกลาง'],
+ ['กำไลนพเก้า',19,4,22,'#7b4f9e','กำไลทองประดับพลอยเก้าสี'],['กำไลข้อเท้าทอง',19,5,14,'#e0a33a','กำไลข้อเท้าแบบนางรำ'],['แหวนพลอยแดง',19,6,12,'#c2334c','แหวนทองฝังพลอยแดงเม็ดใหญ่'],['พาหุรัดทอง',19,8,20,'#d79b34','เครื่องประดับต้นแขน'],
+ ['พานดอกไม้',8,9,18,'#e78387','พานทองวางดอกไม้ ใช้ถือไปไหว้พระ'],['โคมดาว',8,13,16,'#f3a33c','โคมกระดาษรูปดาวห้อยปลายไม้']
+]
+stock.push(...stockMore.map(v=>v.slice(0,5)))
+
+const Grip=(()=>{
+ // แบบการถือ: up = กำด้ามตั้ง  hang = หิ้ว  palm = หงายมือรอง
+ const mode=k=>!k?'':[2,6,7,13].includes(k)?'hang':[5,9].includes(k)?'palm':'up'
+ const cap=(p,c,x,y,z,r,l,rx=0,rz=0)=>{let o=mesh(p,new T.CapsuleGeometry(r,l,4,9),c,x,y,z);o.rotation.set(rx,0,rz);return o}
+ // มือหนึ่งข้างในพิกัดของท่อนแขนล่าง ปลายแขนชี้ลงแกน -y ฝ่ามือหันเข้าหาตัว
+ function hand(elbow,h,skin,kind){
+  let q=group(elbow),dark=blend(skin,0x7a3018,.13),nail=blend(skin,0xffd9d0,.55)
+  if(kind==='palm')q.rotation.y=h*PI/2
+  cyl(q,skin,0,-.217,0,.045,.05,.043,14)
+  if(kind==='up'||kind==='hang'){
+   let c=-h*.03 // ด้ามอยู่ตรงนี้
+   ball(q,skin,h*.012,-.258,0,.043,.05,.064);ball(q,skin,h*.02,-.285,0,.034,.034,.066)
+   for(let k=0;k<4;k++){
+    let z=.05-k*.0325,r=.0425-(k===3?.004:0),o=mesh(q,new T.TorusGeometry(r,.0182-(k===3?.002:0),8,16,PI*1.3),skin,c,-.285,z)
+    o.rotation.z=h<0?PI-.35:.35-PI*1.3
+    let a=h<0?PI*1.3+PI-.35:.35-PI*1.3;ball(q,skin,c+Math.cos(a)*r,-.285+Math.sin(a)*r,z,.018)
+    ball(q,nail,c+Math.cos(a)*(r+.013),-.285+Math.sin(a)*(r+.013),z,.009,.009,.011)
+    ball(q,dark,h*.053,-.29,z-.0163,.003,.02,.003)}
+   cap(q,skin,c-h*.018,-.243,.058,.0195,.05,0,h*1.05);ball(q,nail,c-h*.052,-.262,.066,.012,.009,.01)
+  }else{
+   ball(q,skin,0,-.262,0,.029,.056,.055)
+   let len=[.05,.06,.055,.04],bend=kind==='palm'?.04:.16
+   for(let k=0;k<4;k++){let z=.041-k*.0273,L=len[k],f=group(q,0,-.301+(k===3?.006:0),z);f.rotation.x=(1.5-k)*-.05;f.rotation.z=-h*bend
+    cap(f,skin,0,-L*.5,0,.0158,L*.75);let u=group(f,0,-L,0);u.rotation.z=-h*bend*1.8;cap(u,skin,0,-L*.4,0,.0142,L*.62);ball(u,nail,h*.012,-L*.72,0,.006,.011,.009)}
+   let t=group(q,-h*.006,-.243,.046);t.rotation.set(-.62,0,-h*.25);cap(t,skin,0,-.028,0,.0185,.045);let v=group(t,0,-.058,0);v.rotation.x=.35;cap(v,skin,0,-.018,0,.0165,.026);ball(v,nail,h*.012,-.028,.004,.007,.012,.01)
+  }
+  return q
+ }
+ const flat=(p,c,pts,d=.02)=>{let s=new T.Shape();pts.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();return mesh(p,new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false}),c)}
+ const star=(r,k=.45,n=5)=>Array.from({length:n*2},(_,i)=>{let a=i*PI/n,q=i%2?r*k:r;return [Math.sin(a)*q,Math.cos(a)*q]})
+ // รูปของถือ จุดเริ่มอยู่กลางกำมือ แกน +y ชี้ขึ้น
+ function shape(p,k){
+  if(k===1){ball(p,G,0,0,.012,.026);for(let i=-5;i<=5;i++){let z=group(p);z.rotation.z=i*.2;box(z,i%2?R:0xd45643,0,.235,i*.002,.083,.25,.012);box(z,G,0,.17,.012+i*.002,.013,.36,.01);box(z,G,0,.352,i*.002,.086,.018,.014)}}
+  if(k===2){cyl(p,D,0,0,.16,.014,.6).rotation.x=PI/2;let q=group(p,0,0,.42);cyl(q,G,0,-.07,0,.004,.14);cyl(q,0xffb63f,0,-.28,0,.125,.27,.125,8);for(let i=0;i<8;i++)box(q,G,Math.sin((i+.5)*PI/4)*.122,-.28,Math.cos((i+.5)*PI/4)*.122,.008,.27,.008);for(let y of [-.14,-.42])cyl(q,G,0,y,0,.13,.03,.13,8);cyl(q,R,0,-.51,0,.02,.15,.04)}
+  if(k===3){cyl(p,0x4d8a51,0,.08,0,.016,.5);let f=bloom(p,.23,3,0xffbbb7);f.position.y=.36;f.rotation.x=.25;let l=ball(p,0x5f9c56,.06,.2,0,.075,.012,.045);l.rotation.z=.6}
+  if(k===4){cyl(p,D,0,.66,0,.017,1.72);cyl(p,0xe46a89,0,1.46,0,.04,.3,.728,12);cyl(p,0xf5a9bb,0,1.312,0,.72,.02,.72,12);ring(p,G,0,1.31,0,.722,.012);ball(p,G,0,1.64,0,.045);cyl(p,G,0,-.2,0,.026,.05)
+   around(12,(i,t)=>{let rib=group(p);rib.rotation.y=t;cyl(rib,G,0,1.465,.366,.009,.785).rotation.x=-1.15;ball(rib,G,0,1.29,.721,.024)})}
+  if(k===5){let q=group(p,0,.03,.06);q.rotation.x=.1;for(let i=0;i<5;i++)box(q,i%2?0xf3e3bd:0xe0c992,0,i*.017,0,.21,.016,.42);box(q,0x231a1c,0,.088,0,.222,.018,.43);for(let h of [-1,1])box(q,G,h*.1,.099,0,.008,.006,.42);for(let h of [-1,1])box(q,G,0,.099,h*.2,.21,.006,.008);let d=box(q,G,0,.099,0,.075,.006,.075);d.rotation.y=PI/4}
+  if(k===6){for(let i=0;i<22;i++){let a=i/22*TAU;ball(p,i%11===5?0xd8415f:0xfffaf0,0,-.13-Math.cos(a)*-.13,Math.sin(a)*.115,.026)}cyl(p,0xd8415f,0,-.285,0,.03,.035);for(let i=0;i<3;i++){let q=group(p,0,-.3,(i-1)*.03);for(let j=0;j<4;j++)ball(q,j===3?0xd8415f:0xfffaf0,0,-.03-j*.035,0,.016,.02,.016)}}
+  if(k===7){let r=mesh(p,new T.TorusGeometry(.17,.014,8,24,PI),0x8a5a2b,0,-.17,0);r.rotation.y=PI/2;cyl(p,0xc18b4b,0,-.27,0,.2,.2,.145,16);for(let y of [-.175,-.24,-.31])cyl(p,0x8a5a2b,0,y,0,.2-(-.175-y)*.27+.004,.016,.2-(-.175-y)*.27+.002,16);around(6,(i,a)=>{bloom(p,.075,2,[0xfff6df,0xe5637d,0xf7b62f][i%3]).position.set(Math.sin(a)*.11,-.13,Math.cos(a)*.11)});bloom(p,.085,2,0xffd86b).position.y=-.1}
+  if(k===8){cyl(p,0xc79b5e,0,.26,0,.01,.95);let q=group(p,0,.42,.012);flat(q,0xfff3d6,star(.46,.42),.008);flat(q,R,star(.3,.42),.012);flat(q,G,star(.14,.42),.018);for(let h of [-1,1]){let t=box(q,0xd8415f,h*.2,-.58,0,.03,.42,.006);t.rotation.z=h*.1}}
+  if(k===9){cyl(p,G,0,.03,0,.09,.04,.11,20);cyl(p,G,0,.075,0,.035,.06,.06,16);cyl(p,G,0,.115,0,.19,.04,.07,24);ring(p,0xfff0c0,0,.137,0,.185,.01);around(7,(i,a)=>{bloom(p,.095,3,[0xfff6df,0xe5637d,0xf7b62f][i%3]).position.set(Math.sin(a)*.115,.185,Math.cos(a)*.115)});let b=bloom(p,.14,3,0xffbbb7);b.position.y=.25}
+  if(k===10){cyl(p,0xa9672f,0,.1,0,.022,.74);for(let y of [-.22,0,.24,.42])cyl(p,G,0,y,0,.025,.022);for(let i=0;i<5;i++)ball(p,0x2c1810,0,.08+i*.055,.021,.008)}
+  if(k===11){cyl(p,R,0,-.005,0,.021,.21);ball(p,G,0,-.12,0,.03);box(p,G,0,.115,0,.17,.028,.05);let b=flat(p,0xd7a96c,[[-.03,.12],[.03,.12],[.036,.66],[.0,.82],[-.03,.7]],.02);b.position.z=-.01;let e=flat(p,0xf1d3a0,[[-.004,.15],[.006,.15],[.006,.7],[-.004,.7]],.026);e.position.z=-.013}
+  if(k===12){cyl(p,0x9c6330,0,.03,0,.016,.36);let f=ball(p,0xe3c37c,0,.38,0,.19,.21,.012);for(let i=-4;i<=4;i++){let q=group(p,0,.19,0);q.rotation.z=i*.2;box(q,0xb98d45,0,.18,.011,.006,.32,.006)}ball(p,R,0,.19,.012,.035,.035,.012)}
+  if(k===13){cyl(p,D,0,0,.16,.013,.6).rotation.x=PI/2;let q=group(p,0,-.33,.42);cyl(q,G,0,.25,0,.004,.18);for(let a of [0,PI/2]){let u=group(q);u.rotation.y=a;let s=flat(u,a?0xf08a2e:0xffc04d,star(.2,.5),.03);s.position.z=-.015}for(let i=-1;i<=1;i++)box(q,R,i*.03,-.24,0,.012,.16,.008)}
+  if(k===14){for(let i=-1;i<=1;i++){let u=group(p);u.rotation.z=-i*.28;cyl(u,0x6f8d4a,0,.09,0,.009,.4);let f=bloom(u,.095,3,i?0xfff3d6:0xffe9b0);f.position.set(0,.3,.02);f.rotation.x=.55}cyl(p,0xc23b22,0,.05,0,.022,.05);for(let h of [-1,1])box(p,0xc23b22,h*.035,.03,.015,.055,.024,.008).rotation.z=h*.4}
+  if(k===15){cyl(p,0xb98045,0,.25,0,.013,.86);ball(p,G,0,.69,0,.026);[0xc8102e,0xffffff,0x24408e,0x24408e,0xffffff,0xc8102e].forEach((c,i)=>{for(let j=0;j<6;j++)box(p,c,-.055-j*.075,.63-i*.047,Math.sin(j*1.1)*.018,.077,.048,.008)})}
+  if(k===16){cyl(p,0xc79b5e,0,.17,0,.012,.7);let q=group(p,0,.5,.03);[R,G,J,0x4d62bd].forEach((c,i)=>{let u=group(q);u.rotation.z=i*PI/2;flat(u,c,[[0,0],[.2,.02],[.17,.17]],.008);let v=flat(u,blend(c,0xffffff,.45),[[0,0],[.2,.02],[.1,.05]],.016)});ball(q,G,0,0,.02,.026)}
+ }
+ // มุมแขนข้างที่ถือ [ต้นแขน x, ต้นแขน z, ข้อศอก x, เอียงของ x, เอียงของ z]
+ const angle=k=>{let m=mode(k);return m==='hang'?[-.14,.3,-.42,0,0]:m==='palm'?[-.12,.16,-1.48,0,0]:k===4?[-.2,.34,-1.35,-.06,.1]:k===8?[-.2,.36,-1.35,0,.08]:k===11?[-.12,.26,-1.42,.42,.12]:[-.18,.2,-1.5,.1,.06]}
+ return {mode,hand,shape,angle}
+})()
+
+// วางเครื่องประดับบนตัวละคร เรียกก่อนรวมชิ้นส่วน
+function wearGems(a,{head,body,arms,elbows,knees,sleeve,man}){
+ let k=a[7],pearl=0xfff3df,front=(x,y,d=.03)=>{let r=chestR(Math.min(1.24,y))+.006;return Math.sqrt(Math.max(.002,r*r-x*x))*.76+d}
+ let gemRow=(p,n,r,y,z,cols,size=.02)=>around(n,(i,t)=>ball(p,cols[i%cols.length],Math.sin(t)*r,y,z+Math.cos(t)*r,size))
+ if(k===12)around(26,(i,t)=>{let f=ball(head,i%6===0?0xe5637d:0xfffaf0,Math.sin(t)*.352,.235+Math.cos(t)*-.02,-.02+Math.cos(t)*.35,.04,.036,.04)})
+ if(k===13){cyl(head,G,0,.42,-.02,.2,.06,.23,20);around(10,(i,t)=>{let u=group(head,Math.sin(t)*.2,.49,-.02+Math.cos(t)*.2);u.rotation.y=t;ball(u,G,0,0,0,.035,.07,.016);ball(u,i%2?R:0x2f9e83,0,-.01,.016,.015)});for(let i=0;i<4;i++)cyl(head,i%2?R:G,0,.5+i*.06,-.02,.075-i*.017,.07,.1-i*.017,14);cyl(head,G,0,.8,-.02,.002,.17,.03)}
+ if(k===14){cyl(head,G,0,.31,-.01,.325,.06,.345,30);gemRow(head,20,.345,.31,-.01,[R,pearl,0x2f9e83],.018);for(let i=0;i<6;i++){let r=.29-i*.042;cyl(head,i%2?0xb8302a:G,0,.38+i*.072,-.01,r-.03,.078,r,24);gemRow(head,12,r-.01,.355+i*.072,-.01,[pearl,G],.011)}cyl(head,G,0,.99,-.01,.002,.42,.05,12);ball(head,R,0,.82,-.01,.04)
+  for(let h of [-1,1]){let u=group(head,h*.355,.13,.04);u.rotation.z=-h*.12;ball(u,G,0,0,0,.028,.13,.075);ball(u,R,h*.02,.02,.02,.016,.03,.03);ball(u,G,0,.15,-.02,.018,.075,.03)}
+  around(9,(i,t)=>{let q=(i-4)*.2;let u=ball(head,G,Math.sin(q)*.33,.36+.05*Math.cos(q*1.6),-.01+Math.cos(q)*.33,.03,.055,.014);u.rotation.y=q})}
+ if(k===15){let u=group(head,-.375,.17,.2);u.rotation.set(1.25,0,.75);bloom(u,.17,2,0xfffaf0);ball(u,0xf7c93e,0,.02,0,.045,.03,.045)}
+ if(k===16){let u=group(head,.33,.2,.13);u.rotation.set(1.1,0,-.9);bloom(u,.12,3,0xfffaf0);for(let j=0;j<3;j++)for(let i=0;i<5-j%2;i++)ball(head,i===4-j%2?0xe5637d:0xfffaf0,.37+j*.006,.12-i*.05,.1+j*.035,.02,.026,.02)}
+ if(k===17){let c=0xb7352c;for(let i=0;i<3;i++){let o=cyl(head,blend(c,0xffffff,i*.08),0,.26+i*.05,-.01,.345-i*.018,.062,.362-i*.012,30);o.rotation.x=-.12}ball(head,c,0,.37,-.03,.31,.09,.31);ball(head,blend(c,0,.15),-.28,.27,.24,.06,.045,.05);for(let h of [0,1]){let q=box(head,c,-.34-h*.03,.19-h*.02,.21,.07,.15,.02);q.rotation.z=-.4-h*.25}cyl(head,G,0,.243,-.01,.366,.012,.366,30)}
+ if(k===18){cyl(head,0xd9b46d,0,.33,0,.24,.17,.56,28);cyl(head,0xe7cd90,0,.45,0,.2,.13,.22,24);cyl(head,0xb98d45,0,.515,0,.2,.012,.2,24);for(let r of [.32,.42,.52])ring(head,0xb98d45,0,.43-(r-.22)*.5,0,r,.006)}
+ if(k===19)for(let h of [-1,1]){ball(head,G,h*.386,-.085,.03,.026);for(let i=0;i<3;i++){ball(head,i===1?R:G,h*.39,-.14-i*.052,.035,.026-i*.004,.026,.02);for(let j of [-1,1])ball(head,G,h*.39,-.155-i*.052,.035+j*.026,.008,.018,.008)}cyl(head,G,h*.39,-.31,.035,.012,.07,.002)}
+ if(k===20)for(let h of [-1,1]){let o=ring(head,G,h*.385,-.15,.03,.06,.0105);o.rotation.set(0,PI/2,0)}
+ if(k===21){let o=mesh(head,new T.TorusGeometry(.388,.028,8,44,PI),0xb7352c,0,.03,.03);o.scale.y=1.09;for(let i=0;i<9;i++){let t=PI*(.1+.1*i);ball(head,G,Math.cos(t)*.414,.03+Math.sin(t)*.452,.035,.012)}for(let h of [-1,1])ball(head,0xb7352c,.25+h*.05,.36,.08,.055,.04,.03).rotation.z=h*.4;ball(head,G,.25,.36,.1,.022)}
+ if(k===22)for(let i of [-1,0,1]){let u=group(head,.24+i*.045,.33-i*.07,-.06);u.rotation.z=-.75-i*.28;cyl(u,G,0,.1,0,.009,.34);around(6,(j,t)=>ball(u,pearl,Math.sin(t)*.036,.29,Math.cos(t)*.036,.021));ball(u,G,0,.3,0,.022)}
+ if(k===23)for(let i=-5;i<=5;i++){let q=i*.215,u=group(head,Math.sin(q)*.35,.24+.025*Math.cos(q),Math.cos(q)*.345-.005);u.rotation.y=q;ball(u,G,0,.035,0,.045,.085-.005*Math.abs(i),.016);ball(u,i%2?R:0x2f9e83,0,.02,.016,.016,.024,.01);ball(u,pearl,0,-.04,.012,.016)}
+ // คอและอก
+ let n=a[18],loop=(drop,wide,m,fn)=>{for(let i=0;i<m;i++){let q=(i/(m-1)-.5)*2,x=q*wide,y=1.232-drop*(1-q*q);fn(i,x,y,front(x,y),q)}}
+ if(n===1)loop(.17,.13,17,(i,x,y,z)=>ball(body,G,x,y,z,.019))
+ if(n===2){loop(.1,.125,15,(i,x,y,z)=>ball(body,pearl,x,y,z,.018));loop(.18,.14,21,(i,x,y,z)=>ball(body,pearl,x,y,z,.018))}
+ if(n===3){loop(.16,.12,23,(i,x,y,z)=>ball(body,G,x,y,z,.009));let z=front(0,1.04);ball(body,G,0,1.035,z,.043,.052,.014);ball(body,0x2fae86,0,1.035,z+.01,.031,.04,.018)}
+ if(n===4){for(let s of [-1,1])for(let i=0;i<=20;i++){let t=i/20,x=s*(-.2+.42*t),y=1.18-.42*t;ball(body,i%4===2?R:G,x,y,front(x,y,.045),.015,.015,.012)}let z=front(0,.98,.05);for(let h of [0,1]){let o=box(body,G,0,.98,z,.085,.085,.014);o.rotation.z=h*PI/4}ball(body,R,0,.98,z+.012,.026,.026,.014)}
+ if(n===5)for(let r=0;r<3;r++)loop(.05+r*.045,.135+r*.025,13+r*3,(i,x,y,z)=>{ball(body,i%2?(r===1?0xc2334c:G):G,x,y,z,.022,.024,.014);if(i%2)ball(body,r===1?G:0xd63356,x,y,z+.012,.011)})
+ if(n===6){let u=group(body,.135,1.1,front(.135,1.1,.055));u.rotation.x=1.35;bloom(u,.08,2,0xffe9a8);ball(u,G,0,.03,0,.02)}
+ if(n===7){let u=group(body,.13,1.09,front(.13,1.09,.035));u.rotation.y=.35;for(let h of [-1,1]){ball(u,0x17171b,h*.033,.012,0,.034,.022,.012).rotation.z=h*.35;box(u,0x17171b,h*.02,-.04,0,.02,.08,.008).rotation.z=h*.28}ball(u,0x2b2b31,0,.01,.01,.014)}
+ if(n===8){loop(.13,.125,19,(i,x,y,z)=>ball(body,i%2?0xeaf8ff:0xbfe4ef,x,y,z,.014));let z=front(0,1.06);ball(body,0xbfe4ef,0,1.06,z,.022,.036,.016);ball(body,0xffffff,.005,1.066,z+.012,.008)}
+ if(n===9){loop(.36,.15,31,(i,x,y,z)=>ball(body,i===15?0xd8415f:i%5===0?0xf7b62f:0xfffaf0,x,y,z,.027));ball(body,0xd8415f,0,.83,front(0,.83),.035)}
+ // แขน ข้อมือ และข้อเท้า
+ let w=a[19],r=sleeve===4?.09:.062,wy=-.206,band=(p,y,q,c,t=.014)=>{let o=ring(p,c,0,y,0,q,t);return o}
+ for(let j of [0,1]){let h=j?1:-1,e=elbows[j]
+  if(w===1)for(let i of [0,1])band(e,wy+i*.03,r+.006,G)
+  if(w===2)band(e,wy,r+.01,0x2fae86,.018)
+  if(w===3){band(e,wy,r+.006,0xd5dce2,.013);band(e,wy+.034,r+.006,0xd5dce2,.013);around(10,(i,t)=>ball(e,0xaab4bd,Math.sin(t)*(r+.012),wy+.017,Math.cos(t)*(r+.012),.013))}
+  if(w===4&&(j||a[8]!==1)){cyl(e,G,0,wy+.01,0,r+.01,.036,r+.01);around(9,(i,t)=>ball(e,[0xd63356,0x2fae86,0x4d62bd,0xffd84a,0xffffff,0xe58b2a,0x7b4f9e,0xff9fbc,0x8fd6e8][i],Math.sin(t)*(r+.015),wy+.01,Math.cos(t)*(r+.015),.013))}
+  if(w===5&&knees[j]){for(let i of [0,1])band(knees[j],-.205+i*.028,.088,G,.013);around(8,(i,t)=>ball(knees[j],G,Math.sin(t)*.098,-.226,Math.cos(t)*.098,.012))}
+  if(w===6&&j){band(e,-.318,.021,G,.006).position.z=.014;ball(e,0xd63356,h*.022,-.318,.014,.014,.017,.017)}
+  if(w===7)around(12,(i,t)=>ball(e,i%6?0xfffaf0:0xe5637d,Math.sin(t)*(r+.014),wy,Math.cos(t)*(r+.014),.02))
+  if(w===8){let y=-.12,q=sleeve?.114:.09;cyl(arms[j],G,0,y,0,q,.035,q);for(let i of [-1,1])band(arms[j],y+i*.024,q,0xfff0c0,.007);ball(arms[j],G,h*(q+.002),y+.01,.0,.022,.055,.036);ball(arms[j],R,h*(q+.022),y+.005,0,.01,.02,.018)}
+ }
+}
+
+// ภาพตัวอย่างสำหรับห้องแต่งตัวและหน้าต่างร้านค้า
+const Gems=(()=>{
+ const base=()=>{let a=outfit(typeof trial!=='undefined'&&trial.length?trial:visitor?.look);a[8]=a[7]=a[18]=a[19]=0;return a}
+ function frame(shot,key,i,j,look,size=150){return shot('gem'+key+i+'/'+j+size,size,size,(s,c)=>{
+  if(i===8){let q=group(s);if(j)Grip.shape(q,j);else ring(q,0x8fa39b,0,0,0,.2,.03).rotation.x=0;fit(q,s,c,j===4?.35:.25);return}
+  let a=look.slice();a[i]=j;let d=avatar(s,a);d.lookAhead=true;d.pose(400,0)
+  if(i===7){d.rotation.y=.5;let tall=[13,14].includes(j);c.position.set(0,tall?1.9:1.73,tall?2.5:2.05);c.lookAt(0,tall?1.86:1.69,0)}
+  if(i===18){c.position.set(0,1.12,1.42);c.lookAt(0,1.08,0)}
+  if(i===19){let foot=j===5,up=j===8;let p=new T.Vector3();s.updateMatrixWorld(true);(foot?d.knees[1]:up?d.arms[1]:d.elbows[1]).localToWorld(p.set(0,foot?-.2:up?-.1:-.24,0));d.rotation.y=0;c.position.set(p.x+.5,p.y+.12,p.z+.72);c.lookAt(p)}
+  if(i===4||i===6||i===3){c.position.set(0,1.35,3.7);c.lookAt(0,1.05,0)}
+ })}
+ function fit(q,s,c,turn){q.rotation.y=turn;s.updateMatrixWorld(true);let b=new T.Box3().setFromObject(q),m=b.getCenter(new T.Vector3()),d=b.getSize(new T.Vector3()),r=Math.max(d.x,d.y,d.z*.8)*2.35+d.z/2;c.position.set(m.x,m.y+r*.22,m.z+r);c.lookAt(m)}
+ const slots=[7,8,18,19]
+ return {slots,tile:(shot,i,j)=>{let b=base();return frame(shot,i===8?'':b.join('.'),i,j,b)},
+  stock:i=>{let [,k,v]=stock[i],b=dressed(i,visitor.look);if(k!==8)b[8]=0;return frame(Portrait.shot,b.join('.'),k,v,b)},
+  gear:id=>Portrait.shot('gear'+id,150,150,(s,c)=>{let q=group(s);gearShape(q,id);fit(q,s,c,.35)})}
+})()
 
 </script><script>/* visit.js */
 // Title folio. Content and primary action appear only after the cover turns.
@@ -3611,8 +3778,8 @@ function shopSet(w){
  w.exhibits=shelves.map(([x,z],i)=>{
  let q=group(s,x,0,z);q.userData.shelf=i
  cyl(q,teak,0,.25,0,.97,.45,1.07,16);cyl(q,G,0,.49,0,1,.069,1.03);cyl(q,velvet,0,.55,0,.96,.07)
- let doll=avatar(q,dressed(i,[1,i%2?1:3,0,0,6,1,2,0,0]));doll.position.y=.61;doll.rotation.y=x<0?.88:-.88
- doll.pose(0);batch(q)
+ batch(q);let doll=avatar(q,dressed(i,[1,i%2?1:3,0,0,6,1,2,0,0]));doll.position.y=.61;doll.rotation.y=x<0?.88:-.88
+ doll.pose(0)
  return q})
  w.player=avatar(s,visitor.look);w.player.position.set(0,0,w.z)
 }
@@ -3717,7 +3884,7 @@ const Boutique={
  if(len>.02){
  let d=Math.min(len,dt*(movingFast(w)?6.8:4.5)),x=w.x+dx/len*d,z=w.z+dz/len*d
  if(z>16.9&&Math.abs(x)<1.75)return this.leave()
- let ok=(x,z)=>Math.abs(x)<5.89&&z> -5.5&&z<16.86&&caseSpots.every(([u,v])=>Math.abs(u-x)>1.08||Math.abs(v-z)>2.2)&&!(z< -2.95&&Math.abs(x)<2.64)&&shelves.every(([u,v])=>Math.hypot(u-x,v-z)>1.17)
+ let ok=(x,z)=>Math.abs(x)<5.89&&z> -5.5&&z<16.86&&caseSpots.every(([u,v])=>Math.abs(u-x)>1.08||Math.abs(v-z)>2.2)&&!(z< -2.95&&Math.abs(x)<2.64)&&shelves.every(([u,v])=>Math.hypot(u-x,v-z)>1.17)&&gemSpots.every(([u,v])=>Math.abs(u-x)>1.02||Math.abs(v-z)>1)&&Math.hypot(GREETER[0]-x,GREETER[1]-z)>.55
  let px=w.x,pz=w.z;if(ok(x,w.z))w.x=x;if(ok(w.x,z))w.z=z
  if(w.x===px&&w.z===pz)w.goal=null
  w.dir=Math.atan2(dx,dz)}
@@ -4084,6 +4251,7 @@ function guidePaper(step){
 }
 
 const shopDetails=['ผ้าไหมสีเขียวเข้ม ตัดกับขอบทองได้สวย','โจงกระเบนสีน้ำเงิน เหมาะกับเสื้อสีอ่อน','สไบสีบัวบานพาดจากไหล่ลงมาถึงเอว','ปิ่นดอกพิกุลสีทองสองข้าง','ร่มบัวสีชมพู ประดับปลายซี่ด้วยลูกปัดทอง','มงกุฎยอดดาวประดับพลอยแดง','ต่างหูหยกรูปหยดน้ำ ห้อยจากหมุดทองเล็ก ๆ','กิ๊บผูกโบสีคราม แต้มมุกตรงกลาง','สร้อยมุกสีงาช้างกับจี้ทับทิม','กรอบแว่นทองทรงกลม ประดับดอกไม้ด้านข้าง']
+shopDetails.push(...stockMore.map(v=>v[5]))
 function jewelShape(target,i){
  if(i===6){ball(target,G,0,0,0,.043);cyl(target,G,0,-.075,0,.009,.119);ball(target,0x43e1be,0,-.14,0,.058,.085,.057);ball(target,W,.019,-.115,.04,.016)}
  if(i===7){for(let h of [-1,1]){ball(target,0x3866c2,h*.083,.018,0,.088,.069,.042).rotation.z=h*.46;box(target,0x28479e,.046*h,-.07,0,.062,.151,.02).rotation.z=h*.33}ball(target,W,0,0,.044,.045)}
@@ -4239,7 +4407,7 @@ const missions=[
  {goal:'ฟังเรื่องกงเต๊ก แล้วพับก้อนทองกระดาษ',why:'ต้องรู้ก่อนว่าคนจีนทำของกระดาษส่งให้ใคร และทำเพราะอะไร',learn:'กง คือการกระทำ เต๊ก คือบุญกุศล เครื่องกระดาษแทนความกตัญญูต่อผู้ล่วงลับ',line:'อากงกำลังพามุกกับฉันท์มาทำบุญให้ในหลวงรัชกาลที่เก้า | มานั่งฟังด้วยกัน ว่ากงเต๊กคืออะไร และกระดาษแผ่นหนึ่งมีไว้ทำไม',btn:'นั่งฟังอากงเล่า',gift:['gold','🪙','ก้อนทองกระดาษ']},
  {goal:'พับพระตำหนักและจัดห้องทรงงาน',why:'ช่างจำลองที่ประทับและของใช้ เพราะอยากถวายสิ่งที่พระองค์ทรงคุ้นเคย',learn:'กงเต๊กหลวงมีพระตำหนักเปี่ยมสุขจำลอง ห้องทรงงาน และสุนัขทรงเลี้ยงที่ปั้นจากดินญี่ปุ่น',line:'ในกงเต๊กหลวง ช่างทำพระตำหนักเปี่ยมสุขจำลอง ที่วังไกลกังวล หัวหิน | เราจะพับจากกระดาษหนึ่งแผ่น แล้วจัดห้องทรงงานข้างใน',btn:'พับพระตำหนัก',gift:['house','🏠','พระตำหนักกระดาษ']},
  {goal:'พับสมุดโน้ตและบรรเลงในศาลาเริง',why:'ของจิ๋วในศาลานี้เล่าว่าพระองค์ทรงรักดนตรี',learn:'พระองค์ทรงพระราชนิพนธ์เพลง ๔๘ เพลง ทรงได้รับการถวายพระราชสมัญญา อัครศิลปิน',line:'ศาลาเริงมีวงแจ๊สกระดาษ มีเปียโน แต่สมุดโน้ตหายไป | พับเล่มใหม่ให้หน่อย แล้วลองเล่นดู มีผู้ฟังตัวน้อยซ่อนอยู่ด้วยนะ',btn:'พับสมุดโน้ต',gift:['note','🎼','สมุดโน้ตจิ๋ว']},
- {goal:'ลงมือทำโครงการพระราชดำริอย่างน้อย 2 โครงการ',why:'ช่างใส่โครงการลงในกงเต๊ก เพราะงานเหล่านี้คือสิ่งที่พระองค์ทำให้ประชาชน',learn:'แต่ละโครงการเริ่มจากปัญหาจริง ฝนแล้ง น้ำเสีย ดินพัง แล้วหาวิธีแก้ที่ชาวบ้านทำเองได้',line:'',btn:'ลงมือทำโครงการ',gift:['king','🌾','สมุดพระราชกรณียกิจ']}
+ {goal:'ลงมือทำพระราชกรณียกิจให้ครบทั้ง 7 เรื่อง',why:'ช่างใส่โครงการลงในกงเต๊ก เพราะงานเหล่านี้คือสิ่งที่พระองค์ทำให้ประชาชน',learn:'แต่ละโครงการเริ่มจากปัญหาจริง ฝนแล้ง น้ำเสีย ดินพัง แล้วหาวิธีแก้ที่ชาวบ้านทำเองได้',line:'',btn:'ลงมือทำโครงการ',gift:['king','🌾','สมุดพระราชกรณียกิจ']}
 ]
 const farmWork=[
  ['ไร่นาแห้งแล้ง ฝนไม่ตกตามฤดู','พับเครื่องบิน แล้วบินไปทำฝน','พระองค์ทรงเริ่มคิดเรื่องฝนหลวงเมื่อ พ.ศ. ๒๔๙๘ ทดลองจนช่วยให้ฝนตกในพื้นที่แห้งแล้งได้'],
@@ -4270,7 +4438,7 @@ function cardAfter(k){resultCard(k);refreshHUD()}
 function projectCard(j,full){
  let d=P.d,left=paperNames.map((_,i)=>i).filter(i=>!d.done.includes(i))
  if(full)return resultCard(11,farmWork[j][2])
- openBox('โครงการสำเร็จ • '+paperNames[j],'<div class="resultCard"><div class="giftPop"><i>'+['🌧️','💧','🪨','🥬','⛽','🌾','🍠'][j]+'</i><small>ทดลองแล้ว</small><b>'+d.done.length+' / 7</b></div><div><p><b>ปัญหา</b>'+farmWork[j][0]+'</p><p><b>สิ่งที่ลงมือทำ</b>'+farmWork[j][1]+'</p><p><b>ได้รู้ว่า</b>'+farmWork[j][2]+'</p></div></div>'+row((left.length?btn('กลับไปที่กระดาน','P.toBoard()','main'):'')+(needsExit()?exitLink(2):btn('เดินชมต่อ','closeBox()'))))
+ openBox('โครงการสำเร็จ • '+paperNames[j],(left.length&&!visitor.done.includes(11)?info('เหลืออีก '+left.length+' เรื่องจึงจะผ่านด่าน: '+left.map(i=>paperNames[i]).join(' • ')):'')+'<div class="resultCard"><div class="giftPop"><i>'+['🌧️','💧','🪨','🥬','⛽','🌾','🍠'][j]+'</i><small>ทดลองแล้ว</small><b>'+d.done.length+' / 7</b></div><div><p><b>ปัญหา</b>'+farmWork[j][0]+'</p><p><b>สิ่งที่ลงมือทำ</b>'+farmWork[j][1]+'</p><p><b>ได้รู้ว่า</b>'+farmWork[j][2]+'</p></div></div>'+row((left.length?btn('กลับไปที่กระดาน','P.toBoard()','main'):'')+(needsExit()?exitLink(2):btn('เดินชมต่อ','closeBox()'))))
 }
 // ---------- โซน 3: เล่าเรื่องในฉาก แล้วเปิดโต๊ะลงมือทำ ----------
 Mat.kind=()=>''
@@ -4328,7 +4496,7 @@ const Desk={
   this.draw();el.focus?.({preventScroll:true})
   if(o.tick){let last=0,go=t=>{if(this.o!==o||!Mat.opened)return;requestAnimationFrame(go);if(t-last<24)return;let dt=Math.min(.08,(t-(last||t))/1000);last=t;o.tick(dt,o.st);if(this.o===o)this.draw()};requestAnimationFrame(go)}
  },
- draw(){let o=this.o,el=$('#desk');if(!o||!el)return;el.innerHTML=o.draw(o.st);let s=typeof o.say==='function'?o.say(o.st):o.say||'';if($('#deskSay').innerHTML!==s)$('#deskSay').innerHTML=s},
+ draw(){let o=this.o,el=$('#desk');if(!o||!el)return;if(!o.paint||!el.firstChild)el.innerHTML=o.draw(o.st);o.paint?.(o.st,el);let s=typeof o.say==='function'?o.say(o.st):o.say||'';if($('#deskSay').innerHTML!==s)$('#deskSay').innerHTML=s},
  hit(id,p){let o=this.o;if(!o)return;o.hit?.(id,o.st,p||[]);if(this.o===o)this.draw()},
  oops(text){let k=this.o?.k;tone(187,.26);if(k>=0)penalty(false,k);Mat.msg(text)},
  good(text,hz=740){tone(hz,.24);if(text!=null)Mat.msg(text)},
@@ -4338,7 +4506,7 @@ const Desk={
 document.addEventListener('keydown',e=>{
  if(isActionKey(e)&&e.repeat&&!e.target.matches?.('input,textarea')){e.preventDefault();return}
  let o=Desk.o;if(!o||!Mat.opened)return
- if(o.keys&&/^(Arrow|Key[ADWS])/.test(e.code)){e.preventDefault();o.keys(e.code,o.st);if(Desk.o===o)Desk.draw();return}
+ if(o.keys&&/^(Arrow|Key[ADWS])/.test(e.code)&&!(e.repeat&&o.noRepeat)){e.preventDefault();o.keys(e.code,o.st);if(Desk.o===o)Desk.draw();return}
  if(!isActionKey(e)||tabKey&&e.target.closest('.matHead,.matFoot'))return
  e.preventDefault();e.stopPropagation()
  let h=tabKey&&e.target.closest('[data-h]')||$('#desk .go')
@@ -4629,7 +4797,7 @@ const Hands=(()=>{
    hit:(id,s)=>{if(id!=='cat')return Desk.oops('นี่คือ'+list.find(v=>v[0]===id)[1]+' ลองมองให้สูงกว่าคีย์เปียโน');s.found=1;tone(900,.2);tone(700,.4,.1);Mat.msg('เจอคุณติโตแล้ว');setTimeout(()=>{if(Desk.o?.st===s)Desk.end(()=>{let d=P.d;Object.assign(d,{book:true,rack:true,cat:true,unfold:true});P.part='notes';P.layer='jazz';P.stampIt(2);P.sync();cardAfter(10,'P.hall()')})},900)}
   })
  }
- const farmDone=j=>()=>{let d=P.d,first=!d.done.includes(j);d.phase[j]=2;if(first){win(12+j);d.done.push(j)}save();let full=!visitor.done.includes(11)&&d.done.length>=2;if(full)P.stampIt(3);P.sync();projectCard(j,full)}
+ const farmDone=j=>()=>{let d=P.d,first=!d.done.includes(j);d.phase[j]=2;if(first){win(12+j);d.done.push(j)}save();let full=!visitor.done.includes(11)&&d.done.length>=paperNames.length;if(full)P.stampIt(3);P.sync();projectCard(j,full)}
  const veg=(x,y)=>[-1,0,1].map(h=>E(x+h*9,y-6-(h?0:5),8,11,h?'#6faf4e':'#9acb63','stroke="#3f7a35"')).join('')
  const farms=[
   ()=>fold({k:12,title:'พับเครื่องบินฝนหลวง',goal:'ช่างจำลองเครื่องบินฝนหลวงไว้ในเครื่องกระดาษ พับให้เสร็จ แล้วพาไปบินเหนือไร่ที่แห้งแล้ง',paper:['#fffdf4','#7fb7c9'],steps:folds.plane,bg:sky(),done:rain}),
@@ -4724,7 +4892,7 @@ const Hands=(()=>{
   })
   function check(s){if(s.n>=18&&!s.busy){s.busy=true;setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},700)}}
  }
- return {wordsTask,meru,faiths,calendar,sandalwood,tuneIn,drumClock,stages,kong,house,hall,farm:i=>farms[i](),lotus,garland,archery,khon,garden,fishes,mask,sweep,fold,folds,sentences}
+ return {art:{R,C,E,L,X,Q,at,halo,table,range},wordsTask,meru,faiths,calendar,sandalwood,tuneIn,drumClock,stages,kong,house,hall,farm:i=>farms[i](),lotus,garland,archery,khon,garden,fishes,mask,sweep,fold,folds,sentences}
 })()
 
 </script><script>/* errands.js */
@@ -4738,7 +4906,7 @@ const errands=[
  {id:'bow',icon:'🏹',who:'ครูราม',name:'ซ้อมยิงธนูแบบพระราม',at:[12.2,-15.2],need:['bow'],pay:30,look:[2,0,0,0,2,0,1,0,0],ask:'รู้ไหมว่าทำไมฝรั่งเรียกพระมหากษัตริย์ไทยว่า King Rama ยิงให้โดนเป้า แล้วครูจะเล่าให้ฟังทีละเรื่อง',lack:'ต้องมีธนูไม้ไผ่ของตัวเองก่อน ดูในตู้อาวุธฝึกซ้อมที่ร้านนะ',learn:'พระรามคืออวตารของพระนารายณ์ ใช้ศรเป็นอาวุธ ชื่อ King Rama มาจากความเชื่อเรื่องสมมติเทพ',gift:['🎯','ตราศิษย์ครูราม'],go:q=>Hands.archery(()=>doneErrand(q))},
  {id:'garden',icon:'🌻',who:'ตาปลูก',name:'ปลูกดาวเรืองริมทาง',at:[-21.4,-30.2],need:['hoe'],pay:20,look:[2,1,6,1,1,2,3,0,0],ask:'ตาอยากให้ทางเดินเป็นสีเหลือง สีวันพระราชสมภพของในหลวงรัชกาลที่ ๙ ช่วยตาปลูกดาวเรืองทีสิ',lack:'ดินแข็งนะหลาน ใช้มือขุดไม่ไหว ต้องมีจอบน้อยสักเล่ม',learn:'ก่อนงานถวายพระเพลิง คนไทยปลูกดาวเรืองให้บานพร้อมกันทั่วประเทศ',gift:['🌻','เมล็ดดาวเรือง'],go:q=>Hands.garden(()=>doneErrand(q))},
  {id:'mask',icon:'👹',who:'ช่างขวัญ',name:'ลงสีหัวโขน',at:[17.6,-41.2],need:['brush'],pay:20,look:[0,2,3,1,4,1,2,1,0],ask:'คืนนี้โขนขึ้นเวที แต่หัวทศกัณฐ์ยังไม่ได้ลงสีเลย ช่วยฉันหน่อยได้ไหม',lack:'พู่กันฉันขนหลุดหมดแล้ว ต้องใช้พู่กันช่างเขียนของเธอ',learn:'สีหัวโขนบอกตัวละคร ทศกัณฐ์หน้าเขียว หนุมานหน้าขาว',gift:['👹','หัวโขนจิ๋ว'],go:q=>Hands.mask(()=>doneErrand(q))},
- {id:'khon',icon:'🗡️',who:'พี่เขน',name:'ซ้อมโขนยกรบ',at:[6.2,-37.8],need:['sword'],pay:25,look:[1,0,0,0,0,0,6,2,0],ask:'พี่ซ้อมชุดยกรบอยู่ แต่คู่ซ้อมไม่มา มารับดาบให้พี่หน่อย',lack:'มือเปล่าซ้อมไม่ได้ ต้องมีดาบไม้ฝึกโขน ถ้ามีโล่หวายด้วยจะพลาดได้มากขึ้น',learn:'โขนในงานมหรสพสมโภชเล่นเรื่องรามเกียรติ์ ท่ารบต้องซ้อมให้ตรงกันทุกจังหวะ',gift:['🎭','ผ้าคาดเอวนักรบ'],go:q=>Hands.khon(()=>doneErrand(q))},
+ {id:'khon',icon:'🗡️',who:'พี่เขน',name:'ซ้อมโขนยกรบ',at:[9,-38.4],need:['sword'],pay:25,look:[1,6,0,2,6,0,1,0,11,1,0],ask:'พี่กำลังซ้อมท่ารบอยู่บนเวที ขึ้นมาซ้อมด้วยกันไหม สามรอบแรกพี่จะบอกท่าให้ ต่อจากนั้นต้องจำเองนะ',lack:'มือเปล่าซ้อมไม่ได้ ต้องมีดาบไม้ฝึกโขน ถ้ามีโล่หวายด้วยจะพลาดได้มากขึ้น',learn:'โขนในงานมหรสพสมโภชเล่นเรื่องรามเกียรติ์ ท่ารบต้องซ้อมให้ตรงกันทุกจังหวะ',gift:['🎭','ผ้าคาดเอวนักรบ'],go:q=>Hands.khon(()=>doneErrand(q))},
  {id:'lamp',icon:'🏮',who:'ลุงโคม',name:'จุดโคมก่อนถึงเรือนอากง',at:[-6.2,-41],need:['lamp'],pay:20,look:[1,1,6,0,2,0,3,0,0],ask:'ทางไปเรือนอากงมืด ช่วยลุงจุดโคมริมถนนให้ครบหกดวงที',lack:'ต้องมีโคมต่อไฟไว้ต่อเปลวไปแต่ละดวง',learn:'โคมแดงของชาวจีนสื่อถึงความสว่างและความเป็นมงคล ชุมชนจีนในไทยร่วมถวายอาลัยด้วยพิธีกงเต๊ก',gift:['🏮','โคมแดงจิ๋ว'],count:[()=>visitor.flags.lit?.length||0,6,'โคม'],go:q=>doneErrand(q)}
 ]
 locals.push(...errands.map((q,i)=>[q.at[0],q.at[1],q.who,q.name,i]))
@@ -4762,7 +4930,7 @@ function localTalk(i){
 function startErrand(i){
  let q=errands[i],f=visitor.flags;if(!q.need.every(hasGear))return localTalk(i)
  f.started??={};let first=!f.started[q.id];f.started[q.id]=true;save()
- if(q.count&&!f.side?.[q.id]&&q.count[0]()<q.count[1]){closeBox();refreshHUD();return notify(q.id==='lamp'?'เดินไปที่โคมมืดบนถนนหน้าเรือนอากง แล้วกด Space bar':'มองหาดอกไม้เรืองแสงข้างทาง เดินผ่านแล้วเก็บได้เลย')}
+ if(q.count&&!f.side?.[q.id]&&q.count[0]()<q.count[1]){closeBox();refreshHUD();return notify(q.id==='lamp'?'เดินไปที่โคมมืดบนถนนหน้าเรือนอากง แล้วกด Space bar':'มองหาดอกไม้ที่มีประกายไฟพุ่ง ลูกศรจะชี้ให้แค่ดอกแรก เดินผ่านแล้วเก็บได้เลย')}
  closeBox();q.go(q)
 }
 function doneErrand(q){
@@ -4948,7 +5116,7 @@ function gearShop(c=0){
   let own=hasGear(g.id),use=errands.filter(q=>q.need.includes(g.id)).map(q=>q.name).join(' / ')
   return '<div class="gearCard '+(own?'own':'')+(visitor.flags.want&&errands.find(q=>q.id===visitor.flags.want)?.need.includes(g.id)&&!own?' want':'')+'"><i>'+g.icon+'</i><div><b>'+g.name+'</b><small>'+g.desc+'</small>'+(use?'<small class="use">ใช้กับงาน: '+use+'</small>':'')+'</div>'+shellMoney(g.price)+(own?'<strong class="good">มีแล้ว</strong>':b.coins>=g.price?btn('ซื้อ','buyGear(\''+g.id+'\')','main'):'<strong class="short">ขาด '+(g.price-b.coins)+' เบี้ย</strong>')+'</div>'}).join('')+'</div>'+row(btn('หาเบี้ยได้จากไหน','coinHelp()','sm')+btn('เดินดูต่อ','closeBox()')+(world?.boutique?btn('ออกจากร้าน','Boutique.leave()'):'')),true)
 }
-function coinHelp(){openBox('วิธีหาเบี้ย',info('ภารกิจหลักในเรือน ได้ 10–30 เบี้ย')+info('ภารกิจระหว่างทาง ได้ 15–25 เบี้ย')+info('เบี้ยหอยที่หมุนอยู่บนถนนในเมือง เดินผ่านแล้วเก็บได้ ชิ้นละ 2 เบี้ย')+info('ขายเครื่องแต่งกายคืนให้แม่ค้าพิกุลได้ครึ่งราคา')+row(btn('เข้าใจแล้ว','closeBox()','main')))}
+function coinHelp(){openBox('วิธีหาเบี้ย',info('ภารกิจหลักในเรือน ได้ 10–30 เบี้ย')+info('ภารกิจระหว่างทาง ได้ 15–25 เบี้ย')+info('เบี้ยหอยที่ส่องประกายอยู่บนถนนในเมือง เดินผ่านแล้วเก็บได้ ชิ้นละ 2 เบี้ย')+info('ขายเครื่องแต่งกายคืนให้แม่ค้าพิกุลได้ครึ่งราคา')+row(btn('เข้าใจแล้ว','closeBox()','main')))}
 function buyGear(id){
  let g=gearOf(id),b=purse();if(!g||hasGear(id)||b.coins<g.price)return
  b.coins-=g.price;b.gear.push(id);save();tone(880);setTimeout(()=>tone(1174),120);refreshHUD();drawCard()
@@ -5839,12 +6007,12 @@ const Portrait=(()=>{
  const body=look=>{let a=outfit(look);return shot('b'+a,560,760,(s,c)=>{let d=avatar(s,a);d.lookAhead=true;d.rotation.y=.16;d.pose(400,0);c.position.set(0,1.36,3.35);c.lookAt(0,1.27,0)})}
  const face=look=>{let a=outfit(look);return shot('f'+a,128,128,(s,c)=>{let d=avatar(s,a);d.lookAhead=true;d.rotation.y=.12;d.pose(400,0);c.position.set(0,1.72,2.05);c.lookAt(0,1.66,0)})}
  const views={1:[0,-.03,2.35],11:[0,-.01,1.75],12:[0,.03,.95],14:[0,.08,.95],15:[0,-.05,.72],16:[0,-.14,.68]}
- function sample(i,j){let a=trial.slice();a[i]=j;let key='s'+i+'/'+[a[0],a[1],a[2],a[4],a[9],...a.slice(11)].join();return shot(key,150,150,(s,c)=>{let q=group(s);Thai.bust(q,a);let [x,y,z]=views[i];q.rotation.y=i===1?.5:i===15?.55:0;if(i===1&&[3,10,13,19].includes(j))q.rotation.y=2.35;c.position.set(x,y,z*1.08);c.lookAt(x,y,0)})}
+ function sample(i,j){if(Gems.slots.includes(i))return Gems.tile(shot,i,j);let a=trial.slice();a[i]=j;let key='s'+i+'/'+[a[0],a[1],a[2],a[4],a[9],...a.slice(11)].join();return shot(key,150,150,(s,c)=>{let q=group(s);Thai.bust(q,a);let [x,y,z]=views[i];q.rotation.y=i===1?.5:i===15?.55:0;if(i===1&&[3,10,13,19].includes(j))q.rotation.y=2.35;c.position.set(x,y,z*1.08);c.lookAt(x,y,0)})}
  function work(){busy=true;let q=queue.shift();if(!q){busy=false;return}
   if(q.isConnected){let [i,j]=q.dataset.pic.split(',').map(Number),u=sample(i,j);if(u)q.style.backgroundImage='url('+u+')'}
   setTimeout(work,8)}
  function tiles(){queue=[...document.querySelectorAll('[data-pic]')];if(!busy)work()}
- return {body,face,tiles}
+ return {body,face,tiles,shot}
 })()
 
 // ---------- พลุ ----------
@@ -5993,13 +6161,13 @@ function lampMap(){
 }
 function lampGuide(){
  visitor.flags.lampGuide=true;save()
- let i=nextLamp(),line='โคมหกดวงอยู่บนถนนขวางหน้าเรือนช่างอากงชุน | อยู่ฝั่งซ้ายสามดวง ฝั่งขวาสามดวง | มองหาลำแสงสีทองเหนือโคมที่ยังมืด'
- openBox('ลุงโคมบอกทาง','<div class="lampTalk"><p>'+line.replaceAll(' | ',' ')+'</p>'+lampMap()+'<ol><li>เดินไปที่โคมดวงที่ '+(i+1)+' ซึ่งใกล้ที่สุด ลูกศรมุมขวาบนบอกทิศ</li><li>เข้าไปใกล้เสาโคม แล้วกด Enter, Space bar หรือแตะปุ่ม “จุดโคม”</li><li>จุดให้ครบหกดวง งานจะสำเร็จทันที</li></ol></div>'+row(btn('ไปจุดโคม','closeBox()','main')+btn(icon('sound')+' ฟังเสียง','say('+JSON.stringify(line.replaceAll(' | ','-'))+')','sm hear')),true)
+ let i=nextLamp(),line='โคมหกดวงอยู่บนถนนขวางหน้าเรือนช่างอากงชุน | อยู่ฝั่งซ้ายสามดวง ฝั่งขวาสามดวง | ลุงจะชี้ลูกศรให้แค่ดวงแรก ดวงที่เหลือมองหาเองนะ'
+ openBox('ลุงโคมบอกทาง','<div class="lampTalk"><p>'+line.replaceAll(' | ',' ')+'</p>'+lampMap()+'<ol><li>เดินไปที่โคมดวงที่ '+(i+1)+' ซึ่งใกล้ที่สุด'+(visitor.flags.lampHint?'':' มีลูกศรชี้เฉพาะดวงแรก')+'</li><li>เข้าไปใกล้เสาโคม แล้วกด Enter, Space bar หรือแตะปุ่ม “จุดโคม”</li><li>จุดให้ครบหกดวง งานจะสำเร็จทันที</li></ol></div>'+row(btn('ไปจุดโคม','closeBox()','main')+btn(icon('sound')+' ฟังเสียง','say('+JSON.stringify(line.replaceAll(' | ','-'))+')','sm hear')),true)
  if(autoVoice())say(line.replaceAll(' | ','-'))
 }
 {let old=startErrand;startErrand=function(i){
  old(i);let q=errands[i];if(q.id!=='lamp'||!active('lamp')||!lampLeft().length)return
- msg.textContent='';if(visitor.flags.lampGuide)notify('จุดแล้ว '+(6-lampLeft().length)+' จาก 6 ดวง เดินตามลำแสงสีทองไปโคมที่เหลือ');else lampGuide()}}
+ msg.textContent='';if(visitor.flags.lampGuide)notify('จุดแล้ว '+(6-lampLeft().length)+' จาก 6 ดวง มองหาโคมที่ยังมืดริมถนนสายนี้');else lampGuide()}}
 // คุยกับลุงโคมระหว่างทำงาน = ขอดูแผนที่โคมอีกครั้ง
 {let old=localTalk;localTalk=function(i){if(errands[i].id==='lamp'&&active('lamp')&&hasGear('lamp')&&lampLeft().length)return lampGuide();return old(i)}}
 {let old=nextAim;nextAim=function(){
@@ -6047,5 +6215,398 @@ function paperSigns(w){
  w.way.arrows.forEach((o,i)=>{o.visible=free&&Math.abs(o.position.z-w.z)<17;if(o.visible)o.material.opacity=.3+.62*Math.pow(.5+.5*Math.sin(t*1.6-i*.72),3)})
  w.way.signs.forEach(g=>g.visible=free&&(g.userData.z-w.z)*(g.userData.z-cz)>0)
 }}
+
+</script><script>/* workshop.js */
+// โต๊ะงานฝีมือ: ตัดกระดาษด้วยการลากตามรอยประ ทากาว และซ้อมโขนกับพี่เขนบนเวที
+{
+const {R:rect,C,E,L,X,Q,at,halo,table,range}=Hands.art
+const r1=n=>Math.round(n*10)/10
+// ---------- กรรไกร: ลากตามรอยประ ----------
+// pts = จุดบนเส้นรอบรูป ลากออกนอกแนวเกิน tol ถือว่าตัดเบี้ยว ต้องเริ่มแผ่นใหม่
+function smooth(p,n=9){let out=[],N=p.length;for(let i=0;i<N;i++){let [a,b,c,d]=[p[(i+N-1)%N],p[i],p[(i+1)%N],p[(i+2)%N]];for(let j=0;j<n;j++){let t=j/n,q=k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t);out.push([q(0),q(1)])}}return out}
+function dense(p){let out=[];p.forEach((a,i)=>{let b=p[(i+1)%p.length],n=Math.max(1,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/4));for(let j=0;j<n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])});out.push(p[0]);return out}
+const pathOf=p=>'M'+p.map(q=>r1(q[0])+' '+r1(q[1])).join('L')
+const Cut={
+ make(shape){return {pts:dense(smooth(shape)),i:0,way:[],off:0,n:0,on:false,bad:0,cur:null,dir:0}},
+ tol(){let w=$('#desk')?.clientWidth||600;return Math.max(12,13*600/w)},
+ down(c,x,y){if(c.bad||c.ok)return;let p=c.way.at(-1)||c.pts[0],near=Math.hypot(p[0]-x,p[1]-y)<this.tol()*2.1;if(!near)return Mat.msg(c.way.length?'ตัดต่อจากปลายกรรไกรที่ค้างไว้':'เริ่มที่จุดสีส้ม แล้วลากไปตามรอยประ');c.on=true;if(!c.way.length)c.way.push(c.pts[0].slice());c.cur=[x,y]},
+ move(c,x,y){
+  if(!c.on||c.bad||c.ok||!c.way.length)return
+  let a=c.way.at(-1),L0=Math.hypot(x-a[0],y-a[1]),n=Math.ceil(L0/4);if(L0<2)return
+  for(let k=1;k<=n;k++){
+   let q=[a[0]+(x-a[0])*k/n,a[1]+(y-a[1])*k/n],N=c.pts.length-1
+   if(!c.dir){let fw=Math.hypot(c.pts[4][0]-q[0],c.pts[4][1]-q[1]),bw=Math.hypot(c.pts[N-4][0]-q[0],c.pts[N-4][1]-q[1]);if(Math.hypot(q[0]-c.pts[0][0],q[1]-c.pts[0][1])>9){if(bw<fw)c.pts.reverse();c.dir=1}}
+   let best=1e9,bi=c.i;for(let i=Math.max(0,c.i-4);i<=Math.min(N,c.i+12);i++){let d=Math.hypot(c.pts[i][0]-q[0],c.pts[i][1]-q[1]);if(d<best){best=d;bi=i}}
+   c.way.push(q);if(best>this.tol()){c.bad=1;c.on=false;c.badAt=q;return 'bad'}
+   if(bi>c.i)c.i=bi;c.off+=best;c.n++
+   if(c.n%5===0)tone(1500+Math.random()*500,.03,.035,'square')
+   if(c.i>=N-2){c.on=false;if(c.off/c.n>this.tol()*.55){c.bad=1;c.badAt=q;return 'bad'}c.ok=true;return 'ok'}
+  }
+ },
+ up(c){if(c.on&&!c.bad&&!c.ok){c.on=false;Mat.msg('ยกกรรไกรแล้ว กดที่ปลายรอยตัดเพื่อตัดต่อ')}},
+ // แป้นพิมพ์: ลูกศรเลื่อนกรรไกรทีละนิด
+ key(c,code){if(c.bad||c.ok)return;if(!c.way.length)c.way.push(c.pts[0].slice());c.on=true;let [x,y]=c.way.at(-1),v=/Up|KeyW/.test(code)?[0,-5]:/Down|KeyS/.test(code)?[0,5]:/Left|KeyA/.test(code)?[-5,0]:[5,0];return this.move(c,x+v[0],y+v[1])},
+ score:c=>Math.max(60,Math.round(100-c.off/Math.max(1,c.n)/Cut.tol()*55)),
+ draw(c,fill='#fff1cf'){
+  let p=c.way.at(-1)||c.pts[0],i=Math.min(c.pts.length-1,c.i+3),v=c.pts[i],a=Math.atan2(v[1]-p[1],v[0]-p[0])*180/Math.PI,out=''
+  if(c.ok)return L(pathOf(c.pts)+'Z',fill,'#a5672f',2.5)
+  out+=L(pathOf(c.pts)+'Z','none','#ffe39a',Math.min(26,this.tol()*1.5),'opacity=".45"')+L(pathOf(c.pts)+'Z','none','#c23b22',2.5,'stroke-dasharray="8 7"')
+  if(c.way.length>1)out+=L(pathOf(c.way),'none',c.bad?'#d8322a':'#4a2412',4)
+  if(!c.way.length){let k=c.pts[14];out+=C(p[0],p[1],17,'#ff9d1e55','stroke="#ff7a1e" stroke-width="3" class="pulse"')+X(p[0],p[1]-34,'เริ่มตรงนี้',15,'#a5441a')}
+  if(c.bad)out+=C(c.badAt[0],c.badAt[1],22,'none','stroke="#d8322a" stroke-width="4"')+at(300,150,rect(-120,-26,240,52,'#fff4f0','rx="14" stroke="#d8322a" stroke-width="3"')+X(0,8,'ตัดเบี้ยวแล้ว',24,'#b3261e'))
+  else out+='<g pointer-events="none">'+at(p[0],p[1],L('M2 0L-30 -9M2 0L-30 9','none','#8c9aa3',6)+C(-39,-14,10,'none','stroke="#c23b22" stroke-width="6"')+C(-39,14,10,'none','stroke="#c23b22" stroke-width="6"'),a)+'</g>'
+  return out}
+}
+// จับคู่ Cut กับ Desk: คืนชุดฟังก์ชันรับการลาก
+function cutting(get,done,again){
+ let after=(c,r)=>{let o=Desk.o,st=o?.st
+  if(r==='bad'){tone(170,.3);Mat.msg('ลากออกนอกรอยประ กระดาษเบี้ยว ใช้ไม่ได้ หยิบแผ่นใหม่แล้วลองช้า ๆ');setTimeout(()=>{if(Desk.o?.st===st&&c.bad){again();Desk.draw()}},1500)}
+  if(r==='ok'){tone(784,.3);Mat.msg('ตัดตรงตามรอย '+Cut.score(c)+'%');setTimeout(()=>{if(Desk.o?.st===st){done(c);if(Desk.o?.st===st)Desk.draw()}},800)}}
+ return {down:(x,y)=>{let c=get();if(c){Cut.down(c,x,y);Desk.draw()}},move:(x,y)=>{let c=get();if(c)after(c,Cut.move(c,x,y))},up:()=>{let c=get();if(c)Cut.up(c)},keys:code=>{let c=get();if(c)after(c,Cut.key(c,code))}}
+}
+window.CutTool=Cut
+const petalShape=[[0,72],[-30,46],[-45,6],[-34,-38],[0,-74],[34,-38],[45,6],[30,46]].map(([x,y])=>[300+x*1.5,146+y*1.5])
+
+// ---------- ดอกไม้จันทน์ ----------
+Hands.sandalwood=function({k=-1,sheets=1,label=false,title,goal,done}){
+ let st={stage:0,sheet:0,c:Cut.make(petalShape),scores:[],curl:[],put:[],wind:0}
+ let petal=(x,y,rot,s=1,c='#fff6df')=>at(x,y,L('M0 0Q-34 -34 -18 -78Q0 -100 18 -78Q34 -34 0 0Z',c,'#c79a5e',2)+L('M0 -8Q-4 -46 0 -84','none','#dfc091',2),rot,s)
+ let tools=cutting(()=>st.stage===0?st.c:null,c=>{st.scores.push(Cut.score(c));if(++st.sheet>=sheets)st.stage=1;else st.c=Cut.make(petalShape)},()=>st.c=Cut.make(petalShape))
+ Desk.run({k,st,title,goal,...tools,tip:'ลากช้า ๆ ให้ปลายกรรไกรอยู่ในแถบสีเหลือง ยกมือพักได้ แล้วตัดต่อจากจุดเดิม',keysText:'กดค้างแล้วลากตามรอยประ • แป้นพิมพ์ใช้ลูกศร ↑ ↓ ← → เลื่อนกรรไกร',
+  say:s=>['<b>ตัดกลีบ '+Math.min(sheets,s.sheet+1)+'/'+sheets+'</b> กดที่จุดเริ่ม แล้วลากกรรไกรตามรอยประจนรอบ <em>'+Math.round(s.c.i/(s.c.pts.length-1)*100)+'%</em>','<b>ม้วนกลีบ</b> คลิกทีละกลีบให้ปลายงอน <em>'+s.curl.length+'/5</em>','<b>จัดกลีบ</b> คลิกตำแหน่งรอบเกสร <em>'+s.put.length+'/5</em>','<b>มัดก้าน</b> คลิกแกนด้ายเพื่อพันรอบก้าน <em>'+s.wind+'/6</em>','<b>เขียนป้าย</b> ชื่อดอกไม้นี้สะกดอย่างไร'][s.stage],
+  draw:s=>{let out=table
+   if(s.stage===0){out+=rect(195,14,210,270,'#fffaf0','stroke="#d9c39a" stroke-width="2"');for(let i=0;i<s.sheet;i++)out+=petal(80+i*50,250,0,.8);out+=Cut.draw(s.c)}
+   if(s.stage===1)for(let i=0;i<5;i++){let x=90+i*105,on=s.curl.includes(i);out+=on?petal(x,240,0,1.1)+L('M'+(x-18)+' 146Q'+x+' 128 '+(x+20)+' 150','none','#c79a5e',4):L('M'+(x-30)+' 236L'+(x-40)+' 180L'+x+' 128L'+(x+40)+' 180L'+(x+30)+' 236Z','#fffaf0','#c79a5e',2);if(!on)out+=Q(i,halo(x,186,34),i===range(5).find(j=>!s.curl.includes(j)),'ม้วนกลีบที่ '+(i+1))}
+   if(s.stage>=2){let cx=300,cy=150;out+=L('M300 158V300','none','#7f9a4e',9);for(let i=0;i<5;i++){let a=i*72,on=s.put.includes(i);if(on||s.stage>2)out+=petal(cx,cy,a,1.15);else{let q=a*Math.PI/180;out+=Q(i,halo(cx+Math.sin(q)*68,cy-Math.cos(q)*68,24),i===range(5).find(j=>!s.put.includes(j)),'วางกลีบที่ '+(i+1))}}
+    out+=C(cx,cy,17,'#e8b444','stroke="#9b6a2b" stroke-width="2"')+range(7).map(i=>C(cx+Math.sin(i)*9,cy+Math.cos(i)*9,2.4,'#fff2b8')).join('')
+    for(let i=0;i<s.wind;i++)out+=L('M290 '+(196+i*8)+'q10 8 20 0','none','#c23b22',4)
+    if(s.stage===3)out+=Q('wind',rect(414,190,52,60,'#c23b22','rx="8"')+rect(406,184,68,10,'#8a5a35')+rect(406,246,68,10,'#8a5a35')+halo(440,220,44)+L('M414 214Q360 190 312 '+(196+s.wind*8),'none','#c23b22',3),true,'พันด้าย')
+    if(s.stage===4)out+=L('M318 240L372 226H560V286H372Z','#fff8e4','#a5672f',3)+X(466,264,'ดอกไม้จัน…',26)+Q('ทน์',rect(80,170,110,58,'#ffd277','rx="12" stroke="#8b4a1c" stroke-width="2"')+X(135,208,'…ทน์',26),false,'สะกดด้วย ท น การันต์')+Q('ทร์',rect(80,92,110,58,'#ffd277','rx="12" stroke="#8b4a1c" stroke-width="2"')+X(135,130,'…ทร์',26),false,'สะกดด้วย ท ร การันต์')}
+   return out},
+  hit:(id,s)=>{
+   if(s.stage===1&&!s.curl.includes(+id)){s.curl.push(+id);Desk.good('');if(s.curl.length===5)s.stage=2;return}
+   if(s.stage===2&&!s.put.includes(+id)){s.put.push(+id);Desk.good('');if(s.put.length===5)s.stage=3;return}
+   if(s.stage===3){s.wind++;tone(420+s.wind*40,.12);if(s.wind>=6){s.wind=6;if(label)s.stage=4;else if(!s.busy){s.busy=true;setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},700)}}return}
+   if(s.stage===4)id==='ทน์'?Desk.end(done):Desk.oops('“จันทร์” คือดวงจันทร์บนฟ้า ดอกไม้นี้ได้ชื่อจากไม้จันทน์หอม')}
+ })
+}
+
+// ---------- ดอกบัวกระดาษ: พับ → ตัด → เลือกกาว → ทากาว → ติด ----------
+const lotusShape=[[0,78],[-24,56],[-46,14],[-34,-34],[0,-84],[34,-34],[46,14],[24,56]].map(([x,y])=>[300+x*1.45,150+y*1.45])
+const kit=[['scissors','กรรไกร','ตัดกลีบเสร็จแล้ว ตอนนี้ต้องหาอะไรมายึดกลีบให้ติดกัน'],['glue','กาวแป้งเปียก',''],['brush','พู่กันลงสี','พู่กันเปล่า ๆ ยึดกลีบไม่ได้'],['thread','ด้ายแดง','ด้ายใช้มัดก้าน กลีบบัวต้องติดกับฐานทีละกลีบ']]
+const kitArt=(id,x,y)=>at(x,y,id==='scissors'?L('M-4 6L16 -30M4 6L-16 -30','none','#8c9aa3',6)+C(-9,17,10,'none','stroke="#c23b22" stroke-width="6"')+C(9,17,10,'none','stroke="#c23b22" stroke-width="6"'):id==='glue'?rect(-20,-18,40,46,'#fff','rx="8" stroke="#6b8f88" stroke-width="2"')+rect(-20,-4,40,18,'#3f8f80')+rect(-8,-32,16,16,'#c23b22','rx="4"')+X(0,10,'กาว',13,'#fff'):id==='brush'?L('M-18 26L12 -16','none','#a3512d',6)+L('M10 -12L24 -34L18 -6Z','#2c2422'):rect(-15,-18,30,40,'#c23b22','rx="5"')+rect(-21,-25,42,8,'#8a5a35')+rect(-21,20,42,8,'#8a5a35'))
+const kitSay='กลีบพร้อมแล้ว จะติดเป็นดอกต้องใช้อะไร เลือกจากถาดด้านล่าง'
+Hands.lotus=function(done){Hands.fold({title:'พับกลีบบัวกระดาษ',goal:'ดอกบัวใช้บูชาพระและแทนความเคารพ พับกระดาษเป็นทรงกลีบก่อน แล้วค่อยตัดและติดกาว',paper:['#ffc2d1','#ee86a4'],poly:[[0,-1],[1,0],[0,1],[-1,0]],steps:Hands.folds.petal,scale:118,done:()=>assemble(done)})}
+function assemble(done){
+ // ขั้น: 0 ตัดกลีบใหญ่ 1 ตัดกลีบเล็ก 2 เลือกกาว 3 ทากาวชั้นนอก 4 ติดชั้นนอก 5 ทากาวชั้นใน 6 ติดชั้นใน 7 เกสร
+ let small=lotusShape.map(([x,y])=>[300+(x-300)*.8,150+(y-150)*.8]),fresh=i=>Cut.make(i?small:lotusShape)
+ let st={stage:0,c:fresh(0),glue:[],put:[],hold:false,at:[470,210],brush:false}
+ let ringAt=(n,r)=>range(n).map(i=>{let a=i*Math.PI*2/n;return [300+Math.sin(a)*r,150-Math.cos(a)*r]}),spots=s=>s.stage<5?ringAt(8,66):ringAt(5,38)
+ let tools=cutting(()=>st.stage<2?st.c:null,()=>{st.stage++;if(st.stage<2)st.c=fresh(1);else st.c=null},()=>st.c=fresh(st.stage))
+ let pet=(x,y,c,d)=>at(300,150,L(d,c,'#b34d70',2),Math.atan2(x-300,150-y)*180/Math.PI),big='M0 0Q-34 -44 0 -112Q34 -44 0 0Z',little='M0 0Q-24 -32 0 -78Q24 -32 0 0Z'
+ let brushTo=(x,y)=>{if(st.stage!==3&&st.stage!==5)return;st.at=[x,y];if(!st.brush)return;spots(st).forEach(([a,b],i)=>{if(!st.glue.includes(i)&&Math.hypot(a-x,b-y)<24){st.glue.push(i);tone(300+st.glue.length*25,.08,.06)}});if(st.glue.length===spots(st).length){st.stage++;st.put=[];st.brush=false;Desk.good('กาวชุ่มทั่วแล้ว วางกลีบตอนกาวยังเหนียว')}}
+ Desk.run({st,title:'ประดิษฐ์ดอกบัวกระดาษ',goal:'ตัดกลีบให้ตรงแบบ เลือกกาวมาทา แล้วติดกลีบสลับชั้นจนเป็นดอก',tip:'ตัดช้า ๆ ในแถบสีเหลือง ก่อนติดกลีบทุกชั้นต้องทากาวใหม่',keysText:'กดค้างแล้วลากเพื่อตัดและทากาว • แป้นพิมพ์ใช้ลูกศรเลื่อนกรรไกร และ Space bar',
+  down:(x,y)=>{tools.down(x,y);if(st.hold&&(st.stage===3||st.stage===5)){st.brush=true;brushTo(x,y)}},move:(x,y)=>{tools.move(x,y);brushTo(x,y)},up:()=>{tools.up();st.brush=false},keys:c=>tools.keys(c),
+  say:s=>[()=>'<b>ตัดกลีบใหญ่</b> ลากกรรไกรตามรอยประจนรอบ <em>'+Math.round(s.c.i/(s.c.pts.length-1)*100)+'%</em>',()=>'<b>ตัดกลีบเล็ก</b> ลากกรรไกรตามรอยประจนรอบ <em>'+Math.round(s.c.i/(s.c.pts.length-1)*100)+'%</em>',()=>'<b>เลือกอุปกรณ์</b> '+kitSay,()=>'<b>ทากาวชั้นนอก</b> กดค้างแล้วปาดพู่กันกาวให้ทั่ววง <em>'+s.glue.length+'/8</em>',()=>'<b>ติดกลีบชั้นนอก</b> คลิกวางกลีบบนรอยกาว <em>'+s.put.length+'/8</em>',()=>'<b>ทากาวชั้นใน</b> ปาดกาวรอบใจกลางอีกครั้ง <em>'+s.glue.length+'/5</em>',()=>'<b>ติดกลีบชั้นใน</b> <em>'+s.put.length+'/5</em>',()=>'<b>ติดเกสร</b> คลิกกลางดอก'][s.stage](),
+  draw:s=>{let out=table
+   if(s.stage<2)return out+rect(190,10,220,278,s.stage?'#f7a9bd':'#ffd3de','stroke="#c98499" stroke-width="2"')+(s.stage?at(96,230,L(big,'#ffc2d1','#b34d70',2),0,.9):'')+Cut.draw(s.c,s.stage?'#ee86a4':'#ffc2d1')
+   out+=C(300,150,96,'#e4f0cf','stroke="#7fa35c" stroke-width="3"')
+   if(s.stage>=4)ringAt(8,66).forEach(([x,y],i)=>{if(s.stage>4||s.put.includes(i))out+=pet(x,y,i%2?'#ffb3c6':'#ffc9d7',big)})
+   if(s.stage>=6)ringAt(5,38).forEach(([x,y],i)=>{if(s.stage>6||s.put.includes(i))out+=pet(x,y,'#ee86a4',little)})
+   if([3,4,5,6].includes(s.stage)){let sp=spots(s);sp.forEach(([x,y],i)=>{let wet=s.stage%2===0||s.glue.includes(i);if(s.stage%2===0&&s.put.includes(i))return;out+=E(x,y,19,14,wet?'#fffef2':'#ffffff33',wet?'stroke="#cfd8a8" stroke-width="2"':'stroke="#8b6a48" stroke-width="2" stroke-dasharray="5 5"');if(s.stage%2===0)out+=Q('p'+i,C(x,y,24,'#fff0'),i===sp.findIndex((_,j)=>!s.put.includes(j)),'วางกลีบที่ '+(i+1))})
+    if(s.stage%2)out+='<g pointer-events="none">'+at(s.at[0],s.at[1],L('M4 -8L38 -58','none','#a3512d',8)+L('M-7 3L0 -16L13 -7Z','#fffef2','#b9b38c',2))+'</g>'}
+   if(s.stage===7)out+=Q('mid',halo(300,150,28),true,'ติดเกสร')
+   if(s.done)out+=C(300,150,20,'#f3bf45','stroke="#a5672f" stroke-width="2"')+range(7).map(i=>C(300+Math.sin(i*.9)*11,150+Math.cos(i*.9)*11,2.6,'#8a5a1f')).join('')
+   if(s.stage===2)out+=rect(66,254,468,82,'#7a4a2a','rx="16"')+kit.map(([id,n],i)=>Q('k'+i,rect(84+i*112,260,96,70,'#fff6df','rx="12" stroke="#d9b16a" stroke-width="2"')+at(132+i*112,286,kitArt(id,0,0),0,.72)+X(132+i*112,325,n,13),false,n)).join('')
+   return out},
+  hit:(id,s)=>{let n=+id.slice(1)
+   if(s.stage===2&&id[0]==='k'){if(kit[n][0]!=='glue'){tone(187,.2);return Mat.msg(kit[n][2])}s.hold=true;s.stage=3;return Desk.good('ถูกแล้ว จุ่มพู่กันในกาวแป้งเปียก แล้วปาดให้ทั่ววง')}
+   if((s.stage===4||s.stage===6)&&id[0]==='p'&&!s.put.includes(n)){s.put.push(n);Desk.good(null,460+s.put.length*35);if(s.put.length===spots(s).length){s.stage++;s.glue=[];s.at=[400,220];Mat.msg(s.stage===5?'ชั้นนอกติดแน่นแล้ว ทากาวรอบในก่อนติดชั้นต่อไป':'เหลือเกสรตรงกลาง')}return}
+   if(s.stage===7&&!s.done){s.done=true;Desk.good('ดอกบัวเสร็จแล้ว');setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},1100)}},
+  key:s=>{if(s.stage===3||s.stage===5){let i=spots(s).findIndex((_,j)=>!s.glue.includes(j));s.brush=true;brushTo(...spots(s)[i]);s.brush=false}else Mat.msg('ใช้ลูกศรเลื่อนกรรไกร หรือเลือกอุปกรณ์จากถาด')}
+ })
+}
+
+// ---------- ซ้อมโขนกับพี่เขนบนเวที ----------
+const moves=[
+ {n:'เงื้อดาบ',a:'▲',k:/Up|KeyW/,hint:'ชูดาบขึ้น ยกขา'},
+ {n:'ก้าวซ้าย',a:'◀',k:/Left|KeyA/,hint:'ก้าวและฟันไปทางซ้าย'},
+ {n:'ก้าวขวา',a:'▶',k:/Right|KeyD/,hint:'ก้าวและฟันไปทางขวา'},
+ {n:'ย่อเหลี่ยม',a:'▼',k:/Down|KeyS/,hint:'ย่อเข่า กางแขนตั้งวง'}
+]
+// ท่า: a=แขนดาบ b=แขนอีกข้าง [กางออก, x, ศอก] l=ขา [กาง, x, เข่า, เข่ากาง] dy=ย่อ dx=ก้าว lean=เอียง s=มุมดาบ hy=หันหน้า
+const stance={
+ idle:{a:[.5,-.35,-1],b:[.62,-.25,-1.15],l:[.14,-.05,.12,-.1],m:[.14,.05,.12,-.1],dy:.012,dx:0,lean:0,s:.15,hy:0},
+ 0:{a:[2.62,-.12,-.3],b:[1.1,-.3,-1.35],l:[.06,0,.03,0],m:[.42,-1.25,1.5,-.25],dy:0,dx:0,lean:.05,s:1.15,hy:.1},
+ 1:{a:[1.5,-.2,-.12],b:[1.05,-.2,-1.3],l:[.78,-.1,.1,-.6],m:[.46,0,.05,-.1],dy:.13,dx:-.3,lean:.2,s:1.25,hy:-.6},
+ 2:{a:[-.75,-1.3,-.15],b:[1.55,-.1,-.5],l:[.46,0,.05,-.1],m:[.78,-.1,.1,-.6],dy:.13,dx:.3,lean:-.2,s:1.2,hy:.6},
+ 3:{a:[1.25,-.3,-1.45],b:[1.25,-.3,-1.45],l:[.95,-.12,.12,-.95],m:[.95,-.12,.12,-.95],dy:.2,dx:0,lean:0,s:-.2,hy:0}
+}
+const flatten=q=>[...q.a,...q.b,...q.l,...q.m,q.dy,q.dx,q.lean,q.s,q.hy]
+window.KhonPose=function(v,p,dt,t=0,rate=9){ // ปรับข้อต่อหลังเรียก v.pose()
+ let want=flatten(stance[p]||stance.idle);v.kh??=want.slice();let c=v.kh,k=still?1:1-Math.exp(-dt*rate);for(let i=0;i<c.length;i++)c[i]+=(want[i]-c[i])*k
+ let bob=still?0:Math.sin(t*.004)*.012
+ for(let j=0;j<2;j++){let h=j?1:-1,A=c.slice(j*3,j*3+3),B=c.slice(6+j*4,10+j*4);v.arms[j].rotation.set(A[1],0,h*(A[0]+bob));v.elbows[j].rotation.x=A[2];v.legs[j].rotation.set(B[1],0,h*B[0]);v.knees[j].rotation.set(B[2],0,h*B[3]);v.legs[j].position.y=.62-c[14]}
+ v.body.position.y=-c[14]+bob*.5;v.body.position.x=0;v.body.rotation.set(0,0,c[16]);v.head.rotation.y=c[18];v.head.rotation.z=-c[16]*.6;v.khX=c[15]
+ v.fixHold=true;if(v.hold)v.hold.rotation.set(PI/2+c[17],0,0)
+}
+const practice=look=>{let a=outfit(look);a[10]=0;a[3]=2;a[4]=6;a[5]=0;a[6]=1;a[8]=11;return a}
+function stageSet(s){
+ s.background=new T.Color(0x2b1420);s.add(new T.HemisphereLight(0xffe6c4,0x7a3a30,1.5));let key=put(s,new T.DirectionalLight(0xfff0d2,2.3),2.5,5,5);put(s,new T.DirectionalLight(0xff8a4a,.9),-4,3,-2);put(s,new T.PointLight(0xffc56a,14,9),0,3.6,1.6)
+ let g=group(s),wood=[0x9c5a34,0xa86540,0x94532f];for(let i=0;i<16;i++)box(g,wood[i%3],-4.7+i*.63,-.05,0,.61,.1,4.6)
+ box(g,G,0,-.04,2.34,10.2,.14,.1);box(g,0x7d2435,0,-.5,2.3,10.2,.8,.06);for(let i=-9;i<=9;i++)box(g,G,i*.52,-.42,2.35,.2,.2,.03).rotation.z=PI/4
+ box(g,0x5d1f30,0,2.2,-2,10,4.6,.1);for(let i=-12;i<=12;i++)cyl(g,i%2?0x7d2435:0x6b1f30,i*.4,2.2,-1.9,.17,4.6,.2,10)
+ // ฉากพลับพลาและแนวลายทอง
+ for(let h of [-1,1]){cyl(g,0xa83324,h*3.35,2,-1.4,.17,4.2,.2,14);for(let y of [.2,.5,3.5])cyl(g,G,h*3.35,y,-1.4,.23,.09,.23,14);let c=group(g,h*2.95,2.35,-1.5);for(let i=0;i<5;i++)cyl(c,0xe0a33a,h*-i*.12,-.05*i,0,.07,2.6-i*.3,.1,8)}
+ box(g,G,0,3.75,-1.35,7.4,.2,.2);for(let i=-7;i<=7;i++){let u=ball(g,G,i*.48,3.52,-1.3,.13,.17,.03);ball(g,R,i*.48,3.53,-1.26,.05,.07,.02)}
+ let sun=group(g,0,2.3,-1.62);cyl(sun,G,0,0,0,.78,.04,.78,40).rotation.x=PI/2;cyl(sun,0x8a2433,0,0,.03,.68,.04,.68,40).rotation.x=PI/2;around(16,(i,a)=>{let u=ball(sun,G,Math.sin(a)*.5,Math.cos(a)*.5,.06,.05,.15,.02);u.rotation.z=-a});ball(sun,G,0,0,.07,.2,.2,.05)
+ batch(g)
+}
+const plainKhon=Hands.khon
+Hands.khon=function(done){
+ let lives=hasGear('shield')?6:3,plan=[2,3,3,3,4,5]
+ let st={round:0,seq:[],n:0,phase:'intro',clock:0,step:-1,life:lives,you:-1,him:-1,arrow:-1,ok:0}
+ let make=s=>{let len=plan[s.round],q=[];while(q.length<len){let v=Math.floor(Math.random()*4);if(v!==q.at(-1))q.push(v)}s.seq=q;s.n=0;s.step=-1;s.clock=0;s.him=s.you=-1;s.arrow=-1}
+ let guided=s=>s.round<3
+ let begin=s=>{make(s);s.phase=guided(s)?'guide':'watch';s.clock=-.7;s.count=0}
+ let who=s=>s.phase==='intro'?'อ่านวิธีซ้อมก่อนเริ่ม':s.phase==='win'?'ท่ารบพร้อมเพรียงกันแล้ว':s.phase==='next'?'เยี่ยม เตรียมรอบต่อไป':s.phase==='guide'?'<b>รอบ '+(s.round+1)+'/6 มีลูกศรช่วย</b> กดตามลูกศร <em>ท่า '+(s.n+1)+'/'+s.seq.length+'</em>':s.phase==='watch'?'<b>รอบ '+(s.round+1)+'/6 จำเอง</b> 👀 ดูพี่เขนก่อน ยังไม่ต้องกด <em>'+Math.max(0,Math.min(s.step+1,s.seq.length))+'/'+s.seq.length+'</em>':'<b>รอบ '+(s.round+1)+'/6 ตาคุณ</b> ทำท่าตามลำดับที่จำได้ <em>ท่า '+Math.min(s.n+1,s.seq.length)+'/'+s.seq.length+'</em>'
+ function press(i,s){
+  if(s.phase==='intro'||s.phase==='next'||s.phase==='win')return
+  if(s.phase==='watch')return Mat.msg('ดูพี่เขนให้จบก่อน แล้วจะถึงตาคุณ')
+  s.you=i;s.youAt=.75
+  if(i!==s.seq[s.n]){
+   tone(170,.25);s.life--;let need=moves[s.seq[s.n]]
+   if(s.life<0){s.life=lives;s.round=Math.min(s.round,3);Mat.msg('พักหายใจก่อน แล้วเริ่มรอบนี้ใหม่ด้วยท่าชุดใหม่'+(hasGear('shield')?'':' • โล่หวายจากร้านช่วยให้พลาดได้มากขึ้น'));return begin(s)}
+   if(guided(s))return Mat.msg('ดูลูกศรอีกที ท่านี้คือ “'+need.n+'”')
+   Mat.msg('ลำดับไม่ตรง พี่เขนจะทำให้ดูใหม่อีกครั้ง');s.phase='watch';s.step=-1;s.clock=-1.1;s.n=0;return}
+  tone(620+s.n*70,.14,.12,'triangle');s.ok=.35;s.n++;Mat.msg(moves[i].n+' ถูกต้อง')
+  if(s.phase==='guide'){s.clock=-.55;s.arrow=-1}
+  if(s.n>=s.seq.length){
+   if(s.round===5){s.phase='win';s.clock=0;[523,659,784,1046].forEach((x,j)=>setTimeout(()=>tone(x,.4,.08),j*110));setTimeout(()=>{if(Desk.o?.st===s)Desk.end(done)},2300);return}
+   s.round++;s.phase='next';s.clock=0;Mat.msg(s.round===3?'ครบสามรอบแล้ว ต่อไปไม่มีลูกศร ต้องจำท่าของพี่เขนเอง':'รอบที่ '+s.round+' ผ่านแล้ว')}
+ }
+ function step(dt,s){
+  s.ok=Math.max(0,s.ok-dt);if(s.youAt>0&&(s.youAt-=dt)<=0)s.you=-1
+  if(s.phase==='intro')return
+  s.clock+=dt
+  if(s.phase==='guide'){if(s.clock>=0&&s.n<s.seq.length){s.him=s.arrow=s.seq[s.n]}else s.arrow=-1}
+  if(s.phase==='watch'){let gap=1.12-(s.round-3)*.1,i=Math.floor(s.clock/gap);if(s.clock<0){s.him=-1;return}
+   if(i>=s.seq.length){s.phase='turn';s.him=-1;s.n=0;tone(880,.2);return Mat.msg('ตาคุณแล้ว ทำท่าตามลำดับ')}
+   if(i!==s.step){s.step=i;tone(330+s.seq[i]*60,.14,.09)}
+   s.him=s.clock%gap<gap*.78?s.seq[i]:-1}
+  if(s.phase==='next'){s.him=-1;if(s.clock>1.7)begin(s)}
+  if(s.phase==='win'){let i=[3,1,2,0][Math.min(3,Math.floor(s.clock/.5))];s.him=s.you=i;s.youAt=.2}
+ }
+ let keysHTML='<div class="khPad">'+[1,0,3,2].map(i=>'<button type="button" data-h="d'+i+'" aria-label="'+moves[i].n+'"><b>'+moves[i].a+'</b><span>'+moves[i].n+'</span></button>').join('')+'</div>'
+ let intro='<div class="khIntro"><h3>วิธีซ้อมกับพี่เขน</h3><ol><li><b>รอบ 1–3 มีลูกศรช่วย</b> พี่เขนทำท่า ลูกศรจะขึ้น ให้กดปุ่มทิศเดียวกัน</li><li><b>รอบ 4–6 ไม่มีลูกศร</b> ดูพี่เขนทำทั้งชุดให้จบก่อน แล้วกดท่าเองตามลำดับที่จำได้</li><li>จำผิด พี่เขนจะทำให้ดูใหม่ พลาดได้ '+lives+' ครั้ง</li></ol><p>กดปุ่มบนจอ หรือลูกศร ↑ ↓ ← → บนแป้นพิมพ์</p><button type="button" class="main go" data-h="start">เริ่มซ้อม</button></div>'
+ let o={st,html:true,noRepeat:true,title:'ซ้อมโขนกับพี่เขนบนเวที',goal:'ฝึกท่ารบให้ตรงกับคู่ซ้อม ดูท่า จำลำดับ แล้วทำเอง',tip:'ท่องชื่อท่าในใจ เช่น เงื้อ ซ้าย ย่อ ขวา จะจำได้ง่ายขึ้น',keysText:'▲ เงื้อดาบ　◀ ก้าวซ้าย　▶ ก้าวขวา　▼ ย่อเหลี่ยม',say:who,
+  draw:()=>'<div class="khStage"><canvas id="khCanvas" aria-label="เวทีซ้อมโขน พี่เขนอยู่ซ้าย ตัวละครของคุณอยู่ขวา"></canvas><span class="khName a">พี่เขน</span><span class="khName b">'+esc(visitor.nick)+'</span><div class="khArrow" hidden></div><div class="khTurn" hidden></div><div class="khLife"></div>'+intro+'</div>'+keysHTML,
+  paint:(s,el)=>{
+   let q=c=>el.querySelector(c),set=(e,k,v)=>{if(e[k]!==v)e[k]=v}
+   set(q('.khIntro'),'hidden',s.phase!=='intro');let a=q('.khArrow');set(a,'hidden',s.arrow<0);if(s.arrow>=0){let t='<b>'+moves[s.arrow].a+'</b><span>'+moves[s.arrow].n+'<small>'+moves[s.arrow].hint+'</small></span>';if(a.dataset.v!==''+s.arrow+s.n){a.dataset.v=''+s.arrow+s.n;a.innerHTML=t}}
+   let u=q('.khTurn'),t=s.phase==='watch'?'👀 ดูพี่เขน จำลำดับไว้':s.phase==='turn'?'✋ ตาคุณ':s.phase==='next'?(s.round===3?'ต่อไปต้องจำเอง':'รอบต่อไป'):s.phase==='win'?'🎭 พร้อมขึ้นเวที':'';set(u,'hidden',!t);if(u.textContent!==t)u.textContent=t
+   let l='พลาดได้อีก '+Math.max(0,s.life)+' ครั้ง';if(q('.khLife').textContent!==l)q('.khLife').textContent=l
+   el.querySelectorAll('.khPad button').forEach(b=>{let i=+b.dataset.h[1];b.classList.toggle('go',s.phase==='guide'&&s.arrow===i);b.classList.toggle('on',s.you===i);b.classList.toggle('hush',s.phase==='watch')})},
+  hit:(id,s)=>{if(id==='start'){if(s.phase==='intro'){tone(523,.25);begin(s)}return}press(+id[1],s)},
+  keys:(c,s)=>{if(s.phase==='intro')return Mat.msg('กด “เริ่มซ้อม” ก่อน');let i=moves.findIndex(m=>m.k.test(c));if(i>=0)press(i,s)},
+  key:s=>{if(s.phase!=='intro')Mat.msg('ใช้ลูกศร ↑ ↓ ← → เพื่อทำท่า')},step}
+ Desk.run(o)
+ let canvas=$('#khCanvas'),r;try{r=renderer(canvas)}catch(e){Desk.o=null;Mat.close();return plainKhon(done)}
+ r.toneMapping=T.ACESFilmicToneMapping;let s=new T.Scene(),cam=new T.PerspectiveCamera(36,1,.1,60);stageSet(s)
+ let him=avatar(s,practice(errands.find(q=>q.id==='khon').look)),you=avatar(s,practice(visitor.look)),last=performance.now()
+ for(let v of [him,you])v.lookAhead=true
+ if(hasGear('shield')){let u=group(you.elbows[1],0,-.2,0);u.rotation.set(0,0,-PI/2);cyl(u,0xb98045,0,.1,0,.2,.03,.2,22);cyl(u,G,0,.12,0,.07,.03,.07,14)}
+ function loop(t){
+  if(Desk.o!==o||!canvas.isConnected){dispose(r,s);return}
+  requestAnimationFrame(loop);let dt=Math.min(.06,(t-last)/1000);if(t-last<20)return;last=t
+  if(!document.hidden)step(dt,st);Desk.draw();if(Desk.o!==o)return
+  let w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;if(r.qw!==w||r.qh!==h){r.qw=w;r.qh=h;r.setSize(w,h,false);cam.aspect=w/h;let z=Math.max(5.6,7.1/cam.aspect);cam.position.set(0,1.75,z);cam.lookAt(0,1.12,0);cam.updateProjectionMatrix()}
+  for(let [v,p,x] of [[him,st.him,-1.12],[you,st.you,1.12]]){v.pose(t,0);KhonPose(v,p,dt,t);v.position.x=x+v.khX}
+  r.render(s,cam)}
+ requestAnimationFrame(loop)
+}
+// พี่เขนซ้อมจริงบนเวทีกลางเมือง
+{let old=localPeople,prev=0;localPeople=function(w,t,project){
+ old(w,t,project);let i=errands.findIndex(q=>q.id==='khon'),p=w.people?.[i];if(!p?.a.visible){prev=t;return}
+ let dt=Math.min(.09,(t-prev)/1000);prev=t;let k=Math.floor(t/1150),near=Math.hypot(p.x-w.x,p.z-w.z)<2.5
+ p.a.position.set(9+(p.a.khX||0),.65,-40.55);p.a.rotation.y=0;KhonPose(p.a,still?-1:near&&k%3?-1:[0,1,3,2,1,0,2,3][k%8],dt,t)
+ if(!p.e.hidden)project(p.e,9,3.05,-40.55)
+}}
+}
+
+</script><script>/* market.js */
+// ร้านเรือนพิกุล: พนักงานต้อนรับ ตู้เครื่องประดับ และหน้าต่างเลือกซื้อตามตู้
+const gemSpots=[[-4.9,5.35],[4.9,5.35]],GREETER=[1.7,12.35]
+const shelfTabs=[...gearCases.map((n,i)=>({name:n.replace('ตู้',''),box:i})),{name:'เครื่องประดับศีรษะ',slot:[7]},{name:'สร้อย กำไล แหวน',slot:[18,19]},{name:'ของถือ',slot:[8]},{name:'ผ้าและชุด',slot:[4,6]}]
+const cabinets=[...caseSpots.map(([x,z],i)=>({x,z,tab:i,name:gearCases[i],half:1.85})),{x:gemSpots[0][0],z:gemSpots[0][1],tab:4,name:'ตู้เครื่องประดับ',half:.95},{x:gemSpots[1][0],z:gemSpots[1][1],tab:6,name:'ตู้ของถือและผ้า',half:.95}]
+const greeterLook=[1,13,0,1,5,1,1,15,6,0,1,1,5,0,0,0,3,0,1,1]
+const wantGear=()=>{let q=errands.find(q=>q.id===visitor.flags.want);return [q,q?.need.find(n=>!hasGear(n))]}
+
+function openShelf(t=0,text=''){
+ let b=purse(),[q,miss]=wantGear(),T0=shelfTabs[t],cards
+ if(T0.box!=null)cards=gear.filter(g=>g.box===T0.box).map(g=>{let own=hasGear(g.id),short=g.price-b.coins,use=errands.filter(e=>e.need.includes(g.id)).map(e=>e.who+' • '+e.name).join(', ')
+  return ware(Gems.gear(g.id),g.icon,g.name,g.desc,use?'ใช้กับ '+use:'',g.price,own?'<strong class="good">✓ มีแล้ว</strong>':short>0?'<strong class="short">ขาด '+short+' เบี้ย</strong>':btn('ซื้อ',"shelfBuy('"+g.id+"',"+t+')','main'),miss===g.id)})
+ else cards=stock.map(([name,k,v,c],i)=>{if(!T0.slot.includes(k))return '';let own=b.owned.includes(i),on=visitor.look[k]===v,short=c-b.coins
+  return ware(Gems.stock(i),'✦',name,shopDetails[i],'',c,(world?.boutique?btn('ลองสวม','closeBox();Boutique.tryOn('+i+')','sm'):'')+(own?on?'<strong class="good">✓ สวมอยู่</strong>':btn('สวม','shelfWear('+i+','+t+')','main'):short>0?'<strong class="short">ขาด '+short+' เบี้ย</strong>':btn('ซื้อ','shelfBuy('+i+','+t+')','main')))})
+ openBox('เลือกซื้อของ','<div class="shelfTop">'+shellMoney(b.coins)+'<span role="status">'+(text||(miss?q.who+'ฝากหา <b>'+gearOf(miss).name+'</b> อยู่หมวด'+shelfTabs[gearOf(miss).box].name:'เลือกหมวด แล้วกด “ซื้อ” ที่ชิ้นที่ต้องการ'))+'</span></div><div class="shelfTabs" role="tablist">'+shelfTabs.map((s,i)=>btn(s.name+(miss&&gearOf(miss).box===i?' ❗':''),'openShelf('+i+')',i===t?'on':'','role="tab" aria-selected="'+(i===t)+'"')).join('')+'</div><div class="shelfList">'+cards.join('')+'</div>'+row((q&&!miss?btn('ของครบแล้ว กลับไปหา'+q.who,'backToErrand()','main'):'')+btn('หาเบี้ยได้จากไหน','coinHelp()','sm')+btn('ปิด เดินดูต่อ','closeBox()')),true)
+}
+function ware(pic,icon,name,desc,use,price,act,want){return '<div class="shelfItem'+(want?' want':'')+'">'+(pic?'<img src="'+pic+'" alt="">':'<i>'+icon+'</i>')+'<div><b>'+name+'</b><small>'+desc+'</small>'+(use?'<small class="use">'+use+'</small>':'')+'</div><div class="shelfAct">'+shellMoney(price)+act+'</div></div>'}
+function shelfBuy(id,t){
+ let b=purse(),g=typeof id==='string'?gearOf(id):null,c=g?g.price:stock[id]?.[3];if(c==null||b.coins<c||(g?hasGear(id):b.owned.includes(id)))return
+ b.coins-=c;if(g)b.gear.push(id);else b.owned.push(id);save();tone(880);setTimeout(()=>tone(1174),120)
+ if(!g)return shelfWear(id,t,'ซื้อและสวม '+stock[id][0]+' แล้ว')
+ refreshHUD();drawCard();openShelf(t,'ได้ <b>'+g.name+'</b> แล้ว อยู่ในกระเป๋าของคุณ')
+}
+function shelfWear(i,t,text){
+ let look=dressed(i);visitor.look=look;visitor.color=String(paint(look,4));save();send({op:'look',look});tone(988,.2)
+ let w=world;if(w?.boutique&&!w.flat&&!w.trying)Boutique.switchLook(w,look);refreshHUD();drawCard();openShelf(t,text||'สวม '+stock[i][0]+' แล้ว')
+}
+// เดินไปที่ตู้ แล้วหน้าต่างสินค้าเปิดเอง
+gearShop=function(c=0){
+ let w=world;if(!w?.boutique||w.flat)return openShelf(c)
+ if(modal.open)closeBox();if(w.trying)Boutique.finish()
+ let k=cabinets[c];w.opened=-1;w.goal=[k.x+(k.x<0?1:-1)*(k.half>1?1.22:1.12),k.z]
+}
+browseStore=function(filter=0){openShelf(filter===1?4:7)}
+buyGear=id=>shelfBuy(id,gearOf(id)?.box||0)
+holdGear=id=>openShelf(gearOf(id)?.box||0)
+Boutique.greet=function(){welcomeShop(true)}
+function welcomeShop(pikul=false){
+ let [q,miss]=wantGear(),who=pikul?'แม่ค้าพิกุล':'พุดซ้อน พนักงานต้อนรับ',line='สวัสดีค่ะ ยินดีต้อนรับสู่เรือนพิกุล ซื้อของที่นี่ง่ายมาก เดินไปหาตู้ที่สนใจ แล้วเลือกชิ้นที่ชอบได้เลยค่ะ'
+ if(miss)line='สวัสดีค่ะ '+q.who+'ฝากหา'+gearOf(miss).name+'ใช่ไหมคะ อยู่ใน'+gearCases[gearOf(miss).box]+' กดปุ่มด้านล่างแล้วเดินไปได้เลยค่ะ'
+ visitor.flags.shopTour=true;save()
+ openBox(who,'<div class="lampTalk"><p id="greetLine">'+line+'</p><ol class="buySteps"><li><i>🚶</i><b>เดินไปที่ตู้</b>เข้าไปชิดตู้ที่สนใจ</li><li><i>🪟</i><b>เลือกสินค้า</b>หน้าต่างสินค้าเปิดให้เอง แยกเป็นหมวด</li><li><i>🐚</i><b>กด “ซื้อ”</b>จ่ายด้วยเบี้ย เครื่องประดับลองสวมก่อนได้ฟรี</li></ol><div class="caseGo">'+cabinets.map((c,i)=>btn((miss&&gearOf(miss).box===i?'❗ ':'')+c.name,'gearShop('+i+')',miss&&gearOf(miss).box===i?'main':'')).join('')+'</div></div>'+row(btn('เดินดูเอง','closeBox()','main')+btn(icon('sound')+' ฟังเสียง','say('+esc(JSON.stringify(line))+')','sm hear')),true)
+ Typer.on($('#greetLine'),line);if(autoVoice())say(line)
+}
+{let old=shopSet;shopSet=function(w){
+ old(w);let {s}=w
+ gemSpots.forEach(([x,z],c)=>{
+  let q=group(s,x,0,z),face=x<0?PI/2:-PI/2,b=group(q);q.userData.cabinet=4+c;b.rotation.y=face
+  box(b,0x5a2f22,0,.42,0,1.7,.84,1.05);box(b,G,0,.86,0,1.78,.07,1.13);box(b,c?0x6b3a5c:0x1f5a58,0,.9,0,1.64,.03,.99);for(let h of [-1,1])for(let j of [-1,1])box(b,G,h*.82,1.6,j*.48,.05,1.42,.05);box(b,G,0,2.32,0,1.78,.07,1.1);box(b,0x3b1d1a,0,1.6,-.5,1.64,1.4,.04);box(b,0xcfe6e4,0,1.56,0,1.62,.02,.86)
+  for(let k=-1;k<=1;k++)box(b,G,k*.5,.44,.54,.26,.26,.03).rotation.z=PI/4
+  let show=(k,x,y,sz)=>{let u=group(b,x,y,.05);cyl(u,0xf3e6cd,0,.03,0,.16,.06,.18,18);let p=group(u,0,sz>0?.1:.12,0);p.scale.setScalar(Math.abs(sz));return p}
+  if(!c){ // หุ่นโชว์เครื่องประดับ
+   let bust=(x,y,v7,v18)=>{let p=group(b,x,y,.02);p.scale.setScalar(.52);let head=group(p,0,.62,0),body=group(p,0,-.82,0),none=[group(p),group(p)];ball(head,0x2b2024,0,0,0,.32,.34,.31);cyl(p,0x2b2024,0,.28,0,.09,.3,.12,16);let pts=[];for(let i=0;i<=20;i++){let y=.86+i*.02;pts.push(new T.Vector2(Math.max(.1,chestR(Math.min(1.24,y))),y))}mesh(body,new T.LatheGeometry(pts,26),0x2b2024).scale.z=.76;let a=outfit([]);a[7]=v7;a[18]=v18;a[19]=0;wearGems(a,{head,body,arms:none,elbows:none,knees:none,sleeve:4,man:0});if(v7===6||v7===7)extras3D(a,head)}
+   bust(-.5,.9,14,5);bust(0,.9,23,4);bust(.5,.9,13,8);bust(-.5,1.57,19,2);bust(0,1.57,22,9);bust(.5,1.57,20,3)
+  }else{let items=[[9,-.5,.9,.85],[7,0,1.22,.8],[6,.5,1.3,.95],[13,-.5,1.98,.7],[16,0,1.7,.6],[3,.5,1.7,.7]];for(let [k,x,y,z] of items){let p=group(b,x,y,.02);p.scale.setScalar(z);if([13].includes(k))p.position.z=-.28;Grip.shape(p,k)}}
+  batch(b);mesh(q,new T.BoxGeometry(1.02,1.4,1.62),new T.MeshStandardMaterial({color:0xcdeef0,transparent:true,opacity:.13,roughness:.1,depthWrite:false}),0,1.6,0)
+  let m=placard(q,cabinets[4+c].name,0,2.64,0,1.7);if(m)m.rotation.y=face
+  put(s,new T.PointLight(0xffe2a6,8,5),x*.78,2.8,z)})
+ // พนักงานต้อนรับยืนข้างพรมทางเข้า
+ w.greeter=avatar(s,greeterLook);w.greeter.position.set(GREETER[0],.02,GREETER[1]);w.greeter.userData.greeter=true
+ let sign=group(s,GREETER[0]+.95,0,GREETER[1]-.15);sign.rotation.y=-.25;for(let h of [-1,1])cyl(sign,D,h*.42,.62,0,.028,1.24,.035,8);box(sign,G,0,.98,0,1,.66,.05);batch(sign);let t=placard(sign,'วิธีซื้อของ',0,1,.05,.92)
+}}
+{let old=Boutique.frame;Boutique.frame=function(w,t,dt){
+ let g=w.greeter;if(g){g.visible=!w.trying;let d=Math.hypot(w.x-GREETER[0],w.z-GREETER[1]);g.rotation.y=d<6?Math.atan2(w.x-GREETER[0],w.z-GREETER[1]):0;g.pose(t,0,!w.hello&&d<5,d<2.6)}
+ old.call(this,w,t,dt)
+ if(w.trying||!$('#greeterPin'))return
+ worldPin(w,$('#greeterPin'),GREETER[0],2.5,GREETER[1]);cabinets.slice(4).forEach((c,i)=>worldPin(w,$('#case'+(4+i)),c.x,3,c.z))
+ // ป้ายชื่อเหนือผู้เล่นและตู้ใกล้ตัวเท่านั้น จอจะได้ไม่รก
+ cabinets.forEach((c,i)=>{let e=$('#case'+i);if(Math.abs(c.z-w.z)>7.5)e.hidden=true});shelves.forEach(([x,z],i)=>{if(Math.hypot(x-w.x,z-w.z)>6.5)$('#item'+i).hidden=true})
+}}
+{let old=shop;shop=function(){
+ let had=world?.boutique;old();let w=world;if(had||!w?.boutique||w.flat)return
+ msg.textContent='';$('#shopWalk').insertAdjacentHTML('afterbegin',btn('🙏 พุดซ้อน • ถามวิธีซื้อ','welcomeShop()','label shopPin','id="greeterPin" hidden')+[4,5].map(i=>btn(cabinets[i].name,'gearShop('+i+')','label shopPin casePin','id="case'+i+'" hidden')).join(''))
+ w.opened=-1;let first=!visitor.flags.shopTour,[q,miss]=wantGear()
+ setTimeout(()=>{if(world!==w||modal.open)return;w.hello=true;if(first||miss)welcomeShop();else notify('พุดซ้อน: ยินดีต้อนรับค่ะ เดินเข้าไปชิดตู้ที่สนใจได้เลย')},first||miss?1500:500)
+}}
+{let old=promptAt;promptAt=function(w,...a){
+ if(w?.boutique&&!w.trying&&!w.flat){
+  if(Math.hypot(w.x-GREETER[0],w.z-GREETER[1])<1.9)return old(w,'พุดซ้อน','ถามวิธีซื้อของ',()=>welcomeShop())
+  if(w.stand>=0){let c=w.stand;return old(w,cabinets[c].name,'เปิดดูสินค้าในตู้',()=>openShelf(cabinets[c].tab))}
+ }
+ return old(w,...a)}}
+browseCases=function(w){
+ if(w.flat||!w.goods)return
+ for(let g of w.goods){let own=hasGear(g.id);g.item.visible=!own;if(own&&!g.sold&&g.tag){g.sold=true;g.tag.visible=false;let t=placard(g.a,'มีแล้ว',g.tag.position.x,-.02,0,.62);if(t)t.rotation.y=g.tag.rotation.y}}
+ w.pick=null;w.stand=w.trying?-1:cabinets.findIndex(c=>Math.abs(c.x-w.x)<2.1&&Math.abs(c.z-w.z)<c.half&&c.x*w.x>0)
+ let t=still?0:performance.now()*.002;for(let g of w.goods){let on=w.stand===g.c;g.item.position.y+=((on?.13+Math.sin(t+g.z)*.03:.06)-g.item.position.y)*.2;g.item.rotation.y=(g.x<0?PI/2:-PI/2)+(on?Math.sin(t*.8+g.z)*.3:0)}
+ let c=cabinets[w.stand],close=c&&Math.abs(c.x-w.x)<1.32
+ if(w.stand<0)w.opened=-1
+ else if(close&&w.opened!==w.stand&&!modal.open&&!w.goal){w.opened=w.stand;let k=w.stand;keys={};setTimeout(()=>{if(world===w&&!modal.open&&!w.trying)openShelf(cabinets[k].tab)},60)}
+}
+
+</script><script>/* glow.js */
+// เบี้ยหอยและดอกไม้ไฟ: รูปทรงจริง แสงจากหลอดไฟในฉาก และประกายที่พุ่งออกมา
+const Glow=(()=>{
+ const U={t:{value:0},h:{value:700}}
+ let cow=null,halo=null
+ function cowrie(){
+  if(cow)return cow
+  let g=new T.SphereGeometry(1,46,34);g.rotateX(PI/2);let p=g.attributes.position,c=[],n=(x,z)=>Math.sin(x*9.1+z*4.7)*Math.sin(z*11.3-x*6.1)
+  for(let i=0;i<p.count;i++){
+   let x=p.getX(i),y=p.getY(i),z=p.getZ(i),wide=.7+.09*z,low=y<0,mid=Math.max(0,1-Math.abs(x)/.24),run=Math.max(0,1-Math.pow(Math.abs(z)/.98,6))
+   let X=x*wide,Y=low?y*.36:y*.6;if(low)Y+=mid*mid*(3-2*mid)*.27*run
+   p.setXYZ(i,X,Y,z*(1+.05*(1-Math.abs(x))))
+   let a=[1,.95,.83];if(!low){let k=Math.min(1,Math.max(0,(y-.12)*2.2)),s=n(x,z)>.32?1:0,band=Math.abs(z-.18)<.08?.35:0;a=[1-.2*k-.26*s*k-.1*band*k,.95-.36*k-.3*s*k-.12*band*k,.83-.52*k-.2*s*k]}
+   else if(mid>.62)a=[.33,.15,.08];else if(Math.abs(x)<.44&&Math.abs(z)<.86&&Math.sin(z*30)>.25)a=[.72,.42,.22]
+   c.push(...a)}
+  g.setAttribute('color',new T.Float32BufferAttribute(c,3));g.computeVertexNormals();return cow=g}
+ function glowMap(){if(halo)return halo;let c=document.createElement('canvas');c.width=c.height=128;let g=c.getContext('2d'),q=g.createRadialGradient(64,64,0,64,64,64);[[0,1],[.12,.62],[.3,.24],[.6,.06],[1,0]].forEach(([a,b])=>q.addColorStop(a,'rgba(255,255,255,'+b+')'));g.fillStyle=q;g.fillRect(0,0,128,128);return halo=new T.CanvasTexture(c)}
+ const aura=(p,color,size,y=0)=>{let o=new T.Sprite(new T.SpriteMaterial({map:glowMap(),color,transparent:true,depthWrite:false,blending:T.AdditiveBlending,opacity:.6,fog:false}));p.add(o);o.position.y=y;o.scale.setScalar(size);o.raycast=()=>{};return o}
+ // kind 0 = แสงวาบบนเปลือกหอย  1 = สะเก็ดไฟพุ่งแบบดอกไม้ไฟ  2 = ระเบิดครั้งเดียวตอนเก็บ
+ function sparks(p,kind,color,y=0){
+  let rays=[22,46,60][kind],tail=kind?5:1,dir=[],info=[]
+  for(let i=0;i<rays;i++){let a=Math.random()*TAU,b=kind===1?.15+Math.random()*1.25:Math.acos(1-2*Math.random()),r=kind?.45+Math.random()*.75:.2+Math.random()*.16,s=Math.random(),v=.75+Math.random()*.6
+   for(let k=0;k<tail;k++){dir.push(Math.sin(b)*Math.cos(a)*r,Math.cos(b)*r,Math.sin(b)*Math.sin(a)*r);info.push(s,v,k/tail)}}
+  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(dir,3));g.setAttribute('info',new T.Float32BufferAttribute(info,3))
+  let m=new T.ShaderMaterial({transparent:true,depthWrite:false,blending:T.AdditiveBlending,uniforms:{t:U.t,h:U.h,tint:{value:new T.Color(color)},kind:{value:kind},from:{value:0}},
+   vertexShader:`attribute vec3 info;uniform float t,h,kind,from;varying float vA,vK;void main(){vec3 p;float a;float s;
+if(kind<.5){a=fract(t*.45*info.y+info.x);p=position;float w=pow(max(0.,sin(a*3.1416)),10.);vA=w;s=.24*w;vK=0.;}
+else{float q=kind<1.5?fract(t*info.y+info.x):clamp((t-from)/1.1*info.y,0.,1.);a=max(0.,q-info.z*.09);p=position*(1.-exp(-3.2*a))*1.05;p.y-=a*a*.62;vA=(1.-a)*(1.-info.z*.75)*step(.001,q)*step(q,.995);vA*=.65+.35*sin(t*40.+info.x*90.);s=mix(.062,.02,a)*(1.-info.z*.5);vK=a;}
+vec4 v=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*v;gl_PointSize=clamp(s*h*1.9/max(.1,-v.z),0.,64.);}`,
+   fragmentShader:`uniform vec3 tint;uniform float kind;varying float vA,vK;void main(){vec2 q=gl_PointCoord-.5;float d=length(q);float a;
+if(kind<.5)a=max(exp(-d*d*90.),.75*max(exp(-abs(q.x)*46.-abs(q.y)*7.),exp(-abs(q.y)*46.-abs(q.x)*7.)))*smoothstep(.5,.3,d);else a=smoothstep(.5,.05,d);
+vec3 c=mix(vec3(1.,.97,.82),tint,smoothstep(0.,.55,vK));gl_FragColor=vec4(c*1.5,a*vA);}`})
+  let o=new T.Points(g,m);o.frustumCulled=false;o.raycast=()=>{};o.position.y=y;p.add(o);return o}
+ // ดอกไม้จริง มีก้าน ใบ กลีบซ้อน และเกสรเรืองแสง
+ function flower(p,i){
+  let col=[0xff8fb0,0xffb347,0xf6f0ff,0xc79bff][i%4],core=0xffd45a,leaf=0x3f8f4c
+  cyl(p,leaf,0,.27,0,.014,.54,.02,7);for(let h of [-1,1]){let l=ball(p,leaf,h*.13,.2,h*.03,.14,.014,.05);l.rotation.z=h*.55}
+  batch(p)
+  let head=group(p,0,.56,0),mat=(c,e)=>new T.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:e,roughness:.45,side:T.DoubleSide})
+  let petal=new T.SphereGeometry(1,12,8),outer=mat(col,.55),inner=mat(blend(col,0xffffff,.4),.8)
+  for(let r=0;r<2;r++)around(r?6:8,(j,a)=>{let u=group(head);u.rotation.y=a+r*.4;let v=mesh(u,petal,r?inner:outer,0,r?.06:.025,r?.095:.16);v.scale.set(r?.05:.066,.014,r?.09:.14);v.rotation.x=r?-.75:-.28})
+  let c=mesh(head,new T.SphereGeometry(.052,12,10),new T.MeshStandardMaterial({color:core,emissive:0xffa01e,emissiveIntensity:1.6}),0,.055,0)
+  around(7,(j,a)=>ball(head,0xfff0b0,Math.sin(a)*.04,.11,Math.cos(a)*.04,.011))
+  return head}
+ function build(w){
+  let L=w.life;L.fx=[]
+  L.shells.forEach((g,i)=>{free(g);g.clear();let m=mesh(g,cowrie(),new T.MeshStandardMaterial({vertexColors:true,roughness:.16,metalness:.05,emissive:0xff9d2e,emissiveIntensity:.3}));m.scale.setScalar(.27);m.rotation.set(-PI/2,0,0);m.castShadow=true;g.userData.hue=0xffc561;g.userData.halo=aura(g,0xffb038,1.9);g.userData.pt=sparks(g,0,0xffe0a0);L.fx.push(g)})
+  L.flowers.forEach((g,i)=>{let v=g.visible;free(g);g.clear();flower(g,i);g.visible=v;g.scale.setScalar(1.25);g.userData.hue=[0xff8fb0,0xffb347,0xe8dcff,0xc79bff][i%4];g.userData.halo=aura(g,g.userData.hue,1.5,.62);g.userData.pt=sparks(g,1,[0xff5f8f,0xff8a2a,0xffd98a,0xb06bff][i%4],.62);g.userData.up=.75;L.fx.push(g)})
+  L.lights=[0,1,2].map(()=>put(w.s,new T.PointLight(0xffc561,0,6,1.7),0,-5,0));L.bursts=[]
+  L.fx.forEach(g=>g.userData.was=g.visible)
+  // ลูกศรใบ้ดอกแรก แสดงครั้งเดียว
+  let m=L.firstArrow=group(w.s),y=new T.MeshBasicMaterial({color:0xffc62e});mesh(m,new T.ConeGeometry(.24,.42,4),y).rotation.x=PI;mesh(m,new T.CylinderGeometry(.08,.08,.4,8),y,0,.4,0);m.visible=false}
+ function step(w,t){
+  let L=w.life;if(!L)return;if(!L.fx)build(w)
+  U.t.value=still?.35:t*.001;U.h.value=w.r.domElement.height;let list=[]
+  for(let g of L.fx){let d=Math.hypot(g.position.x-w.x,g.position.z-w.z),u=g.userData
+   if(u.was&&!g.visible&&d<1.6&&!still){let b=group(w.s,g.position.x,g.position.y+(u.up||0),g.position.z),o=sparks(b,2,u.hue);o.material.uniforms.from.value=U.t.value;L.bursts.push([b,U.t.value])}
+   u.was=g.visible;if(!g.visible)continue
+   u.pt.visible=d<26;u.halo.material.opacity=(u.up?.75:.85)*(still?1:.82+.18*Math.sin(t*.006+g.position.x));if(d<20)list.push([d,g])}
+  L.bursts=L.bursts.filter(([b,a])=>{if(U.t.value-a<1.6)return true;w.s.remove(b);free(b);return false})
+  list.sort((a,b)=>a[0]-b[0]);L.near=list.slice(0,3).map(v=>v[1])}
+ function lights(w){let L=w.life;if(!L?.lights)return;let t=still?0:performance.now()*.001;L.lights.forEach((o,i)=>{let g=L.near?.[i];if(!g){o.intensity=0;return}o.color.set(g.userData.hue);o.position.set(g.position.x,g.position.y+(g.userData.up||0)+.25,g.position.z);o.intensity=(g.userData.up?7:6.5)*(.85+.1*Math.sin(t*9+i*2)+.07*Math.sin(t*23+i))})}
+ return {step,lights,cowrie}
+})()
+{let old=townLife;townLife=function(w,t){
+ old(w,t);Glow.step(w,t)
+ let f=visitor.flags,L=w.life
+ // ใบ้ดอกไม้ดอกแรกครั้งเดียว
+ if(f.pick?.length&&!f.flowerHint){f.flowerHint=true;save()}
+ let g=active('garland')&&!f.flowerHint&&!story?L.flowers.filter(g=>g.visible).sort((a,b)=>Math.hypot(a.position.x-w.x,a.position.z-w.z)-Math.hypot(b.position.x-w.x,b.position.z-w.z))[0]:null,m=L.firstArrow
+ m.visible=!!g;if(g){let k=still?0:t*.003;m.position.set(g.position.x,1.75+Math.sin(k)*.12,g.position.z);m.rotation.y=k*.5}
+ // ใบ้โคมดวงแรกครั้งเดียว
+ if(f.lit?.length&&!f.lampHint){f.lampHint=true;save()}
+ if(f.lampHint)w.beams?.forEach(p=>p.visible=false);else{let n=active('lamp')?nextLamp():-1;w.beams?.forEach((p,i)=>{if(i!==n)p.visible=false})}
+}}
+{let old=playerTag;playerTag=function(w){old(w);if(w?.town&&w===world)Glow.lights(w)}}
+{let old=nextAim;nextAim=function(){
+ let f=visitor.flags,n=old()
+ if(n.lamp&&f.lampHint)return {label:'🏮 จุดโคมให้ครบ',why:'จุดแล้ว '+(6-lampLeft().length)+' จาก 6 ดวง มองหาโคมที่ยังมืด',at:n.at,seek:true,go:()=>notify('โคมที่เหลืออยู่ริมถนนสายเดียวกัน เดินหาโคมที่ยังมืด ถ้าหลงทางกลับไปถามลุงโคมได้')}
+ if(active('garland')&&hasGear('basket')&&(f.pick?.length||0)<5)return {label:'🌸 เก็บดอกไม้เรืองแสง',why:'เก็บแล้ว '+(f.pick?.length||0)+' จาก 5 ดอก',at:n.at,seek:true,go:()=>notify('มองหาดอกไม้ที่มีประกายไฟพุ่ง อยู่บนสนามหญ้าข้างถนนแถวทางเข้าเมือง')}
+ return n}}
+{let old=townHint;townHint=function(w){let n=nextAim();return n.seek?n.label+' • '+n.why:old(w)}}
 
 </script><script>start()</script></body></html>
