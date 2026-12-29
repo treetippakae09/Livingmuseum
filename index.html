@@ -836,6 +836,13 @@ dialog .pickWay{justify-content:flex-start}
 #deskStage:has(>svg.deskArt):not(.reading){max-width:calc(56svh*600/340);margin-inline:auto}
 @media(max-height:720px) and (min-width:741px){#deskStage:has(>svg.deskArt):not(.reading){max-width:calc(47svh*600/340)}#playmat{padding-top:14px;padding-bottom:12px}#playmat .matGoal,#playmat .matHead+*{margin-block:2px}}
 
+.insTick{animation:insPop .42s cubic-bezier(.2,1.7,.4,1)}.insShake{animation:insShake .4s}
+.insWave{transform-origin:300px 70px;animation:insWave 1.05s linear infinite;opacity:0}
+@keyframes insPop{0%{transform:scale(.55)}100%{transform:scale(1)}}
+@keyframes insShake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes insWave{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+@media(prefers-reduced-motion:reduce){.insTick,.insShake,.insWave{animation:none}}
+
 </style></head>
 <body>
 <div id="sky"></div><div id="sparkles" aria-hidden="true"></div>
@@ -4734,7 +4741,7 @@ function giftOf(k){let g=missions[k].gift;giveGift('m'+k,g[1],g[2],'จากภ
 function resultCard(k,detail){
  let m=missions[k],z=Math.floor(k/4),n=counts(visitor.done)[z],full=n===4,exit=needsExit()
  giftOf(k)
- openBox(full?(exit?'ครบ 4 ภารกิจ • เหลือเช็กเอาต์':'ประทับตราในสมุดแล้ว'):'ภารกิจสำเร็จ','<div id="missionResult" class="resultCard"><div class="giftPop"><i>'+m.gift[1]+'</i><small>ได้รับ</small><b>'+m.gift[2]+'</b></div><div><p><b>สิ่งที่ลงมือทำ</b>'+m.goal+'</p><p><b>ได้รู้ว่า</b>'+m.learn+'</p>'+(detail?'<p><b>จำไว้เล่าต่อ</b>'+detail+'</p>':'')+'</div></div><div class="dots4">'+[0,1,2,3].map(i=>'<i class="'+(visitor.done.includes(z*4+i)?'on':'')+'">'+(i+1)+'</i>').join('')+'<span>'+(full?'เรื่องนี้ครบแล้ว':'ยังมีเรื่องให้เรียนรู้ที่จุดถัดไป')+'</span></div>'+row((exit?exitLink(z):full?btn('นำของไปวางที่ลานจารึกรัก','toAltar()','main'):btn('จุดถัดไป',z===2?'closeBox();P.next()':'nextPoint()','main'))+btn('เดินชมต่อ','closeBox()')+btn('กลับเมือง','lobby()')))
+ openBox(full?(exit?'ครบ 4 ภารกิจ • เหลือเช็กเอาต์':'ประทับตราในสมุดแล้ว'):'ภารกิจสำเร็จ','<div id="missionResult" class="resultCard"><div class="giftPop"><i>'+chingIcon(m.gift[1])+'</i><small>ได้รับ</small><b>'+m.gift[2]+'</b></div><div><p><b>สิ่งที่ลงมือทำ</b>'+m.goal+'</p><p><b>ได้รู้ว่า</b>'+m.learn+'</p>'+(detail?'<p><b>จำไว้เล่าต่อ</b>'+detail+'</p>':'')+'</div></div><div class="dots4">'+[0,1,2,3].map(i=>'<i class="'+(visitor.done.includes(z*4+i)?'on':'')+'">'+(i+1)+'</i>').join('')+'<span>'+(full?'เรื่องนี้ครบแล้ว':'ยังมีเรื่องให้เรียนรู้ที่จุดถัดไป')+'</span></div>'+row((exit?exitLink(z):full?btn('นำของไปวางที่ลานจารึกรัก','toAltar()','main'):btn('จุดถัดไป',z===2?'closeBox();P.next()':'nextPoint()','main'))+btn('เดินชมต่อ','closeBox()')+btn('กลับเมือง','lobby()')))
 }
 finish=function(i,detail){
  if(!visitor.done.includes(i)){win(i);visitor.done.push(i);eventLog('ผ่านกิจกรรม');refreshHUD()}
@@ -4996,17 +5003,31 @@ const Hands=(()=>{
 
  // ---------- โซน 2 ----------
  const kit=[['ระนาดเอก','🎶',0,true],['ฆ้องวงใหญ่','🟡',1,true],['กลองทัด','🥁',2,true],['ฉิ่ง','🔔',3,true],['ปี่ชวา','🎺',5,true],['ตะโพน','🪘',4,false,'ตะโพนอยู่วงปี่พาทย์พิธี วงนางหงส์ใช้กลองทัด'],['สังข์','🐚',6,false,'สังข์อยู่วงแตรสังข์'],['เปียโน','🎹',7,false,'เปียโนอยู่บนเวทีดนตรีสากล']]
- function sound(i){if(i<5)return hit(i,1);if(i===5){[0,1,2,3].forEach(k=>setTimeout(()=>tone([587,659,587,523][k],.3,.12,'sawtooth'),k*150));return}if(i===6)return tone(233,1.5,.2,'triangle');tone(523,.6,.16);tone(659,.6,.1)}
+ const voices=['ranat','gong','drum','ching','taphon','pi','sang','piano']
+ const sound=i=>Inst.phrase(voices[i])
  function tuneIn(){
-  let list=[0,1,3,2],st={n:0,heard:false,stage:0,seat:[]}
-  let pic=(n,x,y,on)=>{let i=kit[n][2],g=[()=>L('M-52 8Q0 34 52 8L44 26Q0 48 -44 26Z','#8a3f22','#5a2413',2)+range(9).map(k=>R(-46+k*10.4,-6+Math.sin(k/8*PI)*12,8.6,20,'#e0a35a','stroke="#7a4a24"')).join(''),()=>L('M-40 26A44 40 0 1 1 40 26','none','#8a3f22',9)+range(7).map(k=>{let a=(-130+k*43)*PI/180;return C(Math.sin(a)*42,-2-Math.cos(a)*34,9,'#e8b444','stroke="#8a5a1f" stroke-width="2"')+C(Math.sin(a)*42,-2-Math.cos(a)*34,3,'#a5721f')}).join(''),()=>[-24,24].map(d=>R(d-20,-14,40,38,'#a13e28','rx="8" stroke="#5a2413" stroke-width="2"')+E(d,-14,20,8,'#fff0d2','stroke="#5a2413" stroke-width="2"')).join(''),()=>[-18,18].map(d=>L('M'+(d-18)+' 12Q'+d+' -26 '+(d+18)+' 12Z','#e8b444','#8a5a1f',2)).join('')+L('M-18 -10Q0 -34 18 -10','none','#c23b22',3),()=>E(0,4,44,24,'#a95a2e','stroke="#5a2413" stroke-width="3"')+E(-38,4,9,20,'#fff0d2','stroke="#5a2413"')+E(38,4,9,20,'#fff0d2','stroke="#5a2413"'),()=>L('M0 -34L-5 18H5Z','#6d3820','#3d1c0e',2)+L('M-14 32L-5 16H5L14 32Z','#e8b444','#8a5a1f',2),()=>L('M-30 20Q-46 -18 0 -24Q42 -22 30 14Q18 34 -2 14Q-10 30 -30 20Z','#fff8ec','#a08a6a',3)+L('M-6 -20Q10 0 4 18','none','#d0b894',3),()=>L('M-40 24V-14Q-20 -34 40 -14V24Z','#2f3142','#15161f',2)+R(-38,6,76,12,'#fff')][i];return at(x,y,R(-62,-46,124,96,on?'#ffe7a8':'#fff6de','rx="14" stroke="'+(on?'#e0912b':'#b98a55')+'" stroke-width="'+(on?4:2)+'"')+g())}
-  Desk.run({k:4,st,title:'ตามหาเสียงให้วงปี่พาทย์',goal:'เตร๊งเตรงต้องรวบรวมเพื่อนให้ครบก่อนบรรเลงถวาย ฟังเสียงให้ออก แล้วพาเพื่อนที่อยู่ในวงปี่พาทย์นางหงส์ขึ้นเวที',tip:'ลูกไม้เสียงพราว คือระนาด โลหะกังวานยาว คือฆ้อง เสียงแหลมสั้น คือฉิ่ง เสียงทุ้มหนัก คือกลอง',keysText:'คลิกลำโพงเพื่อฟัง แล้วคลิกเครื่องดนตรีที่ได้ยิน',
+  let list=[0,1,3,2],st={n:0,heard:false,stage:0,seat:[],mark:null,busy:false,play:false,ok:[]}
+  InstArt.all();Inst.warm([['ching',0],['ching',1],['drum',0],['drum',1],...range(8).map(i=>['ranat',i]),...[0,1,2,4].map(i=>['gong',i])])
+  let here=()=>Desk.o?.st===st,redraw=()=>{if(here())Desk.draw()}
+  // ฟังซ้ำได้เสมอ คลื่นเสียงรอบลำโพงขยับตลอดที่เสียงยังเล่น
+  let speak=i=>{let d=sound(i);st.play=true;clearTimeout(st.pt);st.pt=setTimeout(()=>{st.play=false;redraw()},d*1000)}
+  // บอกผลด้วยเสียงและเครื่องหมายก่อน แล้วจึงให้ฟังเสียงเครื่องที่เลือก
+  let judge=(id,ok,i,then)=>{Inst.hush();clearTimeout(st.pt);st.play=false;st.busy=true;st.mark={id,ok};ok?Inst.right():Inst.wrong();setTimeout(()=>{if(here())sound(i)},620);setTimeout(()=>{if(!here())return;st.busy=false;st.mark=null;then?.();redraw()},ok?1900:1700)}
+  let card=(id,i,x,y,w,h,name)=>{let m=st.mark?.id===id?st.mark:null,k=w/132;return Q(id,'<g'+(m&&!m.ok?' class="insShake"':'')+'>'+R(x-w/2,y,w,h,m?m.ok?'#dff3d3':'#ffdcd2':'url(#insCard)','rx="13" stroke="'+(m?m.ok?'#1f8a3b':'#c62f22':'#c79a52')+'" stroke-width="'+(m?5:2)+'"')+E(x,y+h-31*k-8,w*.33,6*k,'#3a1c0a26')+InstArt.img(voices[i],x,y+(h-24)/2+1,Math.min(w-8,(h-28)*11/8))+X(x,y+h-9,name,h>120?18:15)+'</g>'+(m?Tick(m.ok,x,y+h*.36,h*.27):''),false,name)}
+  let defs='<defs><linearGradient id="insCard" x2="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f0dcb4"/></linearGradient><radialGradient id="insBg" cx=".5" cy=".2" r=".95"><stop stop-color="#8a3b32"/><stop offset=".6" stop-color="#5a2025"/><stop offset="1" stop-color="#2f1015"/></radialGradient><linearGradient id="insFloor" x2="0" y2="1"><stop stop-color="#a9683a"/><stop offset="1" stop-color="#6d3a1c"/></linearGradient></defs>'
+  let bg=y=>defs+R(0,0,600,340,'url(#insBg)')+R(0,y,600,340-y,'url(#insFloor)')+range(5).map(i=>L('M0 '+(y+12+i*i*5)+'H600','none','#4b230f55',1.5)).join('')+L('M0 '+y+'H600','none','#e8b444',3)
+  Desk.run({k:4,st,plain:true,title:'ตามหาเสียงให้วงปี่พาทย์',goal:'เตร๊งเตรงต้องรวบรวมเพื่อนให้ครบก่อนบรรเลงถวาย ฟังเสียงให้ออก แล้วพาเพื่อนที่อยู่ในวงปี่พาทย์นางหงส์ขึ้นเวที',tip:'ลูกไม้เสียงพราว คือระนาด โลหะกังวานทุ้มยาว คือฆ้อง โลหะเล็กเสียงใสสลับเสียงสั้น คือฉิ่ง เสียงหนักสะเทือน คือกลอง',keysText:'คลิกลำโพงเพื่อฟัง ฟังซ้ำได้ แล้วคลิกเครื่องดนตรีที่ได้ยิน',
    say:s=>s.stage===0?'<b>ฟังเสียงที่ '+(s.n+1)+'/4</b> '+(s.heard?'เสียงนี้มาจากเครื่องใด':'กดลำโพงเพื่อฟังก่อน'):'<b>จัดวงปี่พาทย์นางหงส์</b> เลือก 5 เครื่องขึ้นเวที <em>'+s.seat.length+'/5</em>',
-   draw:s=>s.stage===0?table+Q('play',C(300,72,42,'#17645b')+L('M282 62h10l14 -12v44l-14 -12h-10zM314 60q10 12 0 24M322 52q18 20 0 40','#fff3d3','#fff3d3',3)+(s.heard?'':halo(300,72,50)),!s.heard,'ฟังเสียง')+[0,1,2,3].map(i=>Q('i'+i,pic(i,92+i*139,190,false)+X(92+i*139,258,kit[i][0],17,'#fff5dd'),false,kit[i][0])).join(''):
-    R(0,0,600,340,'#6d2a2a')+R(0,120,600,220,'#d9a35c')+R(30,18,540,96,'#8f3a34','rx="10"')+range(5).map(k=>R(48+k*103,26,92,80,'#fff2',' rx="10" stroke="#ffdf9d" stroke-dasharray="5 5"')).join('')+s.seat.map((i,k)=>'<g transform="translate('+(94+k*103)+' 66) scale(.68)">'+pic(i,0,0,true)+'</g>').join('')+kit.map((v,i)=>{let x=82+(i%4)*145,y=174+Math.floor(i/4)*106;return s.seat.includes(i)?'':Q('s'+i,'<g transform="translate('+x+' '+y+') scale(.82)">'+pic(i,0,0,false)+'</g>'+X(x,y+53,v[0],15),false,v[0])}).join(''),
+   draw:s=>s.stage===0?bg(236)+Q('play',(s.play?range(3).map(i=>C(300,70,48,'none','class="insWave" style="animation-delay:'+i*.35+'s" stroke="#ffd45c" stroke-width="3"')).join(''):'')+C(300,70,46,'#e8b444')+C(300,70,40,'#17645b')+L('M280 60h11l15 -13v46l-15 -13h-11z','#fff3d3','#fff3d3',3)+L('M314 59q9 11 0 22M322 51q17 19 0 38','none','#fff3d3',4)+(s.heard?'':halo(300,70,54)),!s.heard,s.heard?'ฟังเสียงอีกครั้ง':'ฟังเสียง')+X(300,136,s.heard?'ฟังซ้ำได้':'',14,'#ffe9bd')+range(4).map(i=>C(438+i*32,70,11,i<s.n?'#1f8a3b':'#0004','stroke="#e8b444" stroke-width="2"')+(i<s.n?L('M'+(432+i*32)+' 70l4 5l8 -10','none','#fff',3):X(438+i*32,75,i+1,13,'#ffe9bd'))).join('')+[0,1,2,3].map(i=>card('i'+i,i,83+i*144.7,150,136,176,kit[i][0])).join(''):
+    bg(112)+range(5).map(k=>R(30+k*110,14,100,84,'#0003','rx="11" stroke="#ffdf9d" stroke-width="1.5" stroke-dasharray="5 5"')).join('')+s.seat.map((i,k)=>R(30+k*110,14,100,84,'url(#insCard)','rx="11" stroke="#1f8a3b" stroke-width="3"')+InstArt.img(voices[kit[i][2]===5?5:kit[i][2]],80+k*110,50,88)+X(80+k*110,92,kit[i][0],12)).join('')+kit.map((v,i)=>s.seat.includes(i)?'':card('s'+i,v[2],81+(i%4)*146,122+Math.floor(i/4)*108,136,102,v[0])).join(''),
    hit:(id,s)=>{
-    if(s.stage===0){if(id==='play'){s.heard=true;sound(list[s.n]);return}let i=+id[1];if(!s.heard)return Mat.msg('กดลำโพงฟังเสียงปริศนาก่อน');sound(i);if(i!==list[s.n])return Desk.oops('นี่คือเสียง'+kit[i][0]+' ลองกดลำโพงฟังเทียบอีกครั้ง');Mat.msg('ใช่แล้ว นี่คือ'+kit[i][0]);if(++s.n===4){s.stage=1;Mat.msg('หูดีมาก ทีนี้พาเพื่อนขึ้นเวที')}else s.heard=false;return}
-    let i=+id.slice(1),v=kit[i];if(id[0]!=='s')return;sound(v[2]);if(!v[3])return Desk.oops(v[4]);s.seat.push(i);Mat.msg(v[0]+' ขึ้นเวทีแล้ว');if(s.seat.length===5)setTimeout(()=>{if(Desk.o?.st===s)Desk.end(()=>finish(4,'วงปี่พาทย์นางหงส์ใช้ปี่ชวาและกลองทัด ต่างจากวงปี่พาทย์พิธีที่ใช้ปี่ในและตะโพน'))},900)}
+    if(s.busy)return
+    if(s.stage===0){if(id==='play'){s.heard=true;speak(list[s.n]);return}let i=+id[1];if(!s.heard)return Mat.msg('กดลำโพงฟังเสียงปริศนาก่อน')
+     if(i!==list[s.n]){penalty(false,4);Mat.msg('✗ ยังไม่ใช่ ที่ได้ยินต่อไปนี้คือเสียง'+kit[i][0]+' กดลำโพงฟังเทียบอีกครั้ง');return judge(id,false,i)}
+     Mat.msg('✓ ถูกต้อง นี่คือเสียง'+kit[i][0]);return judge(id,true,i,()=>{s.heard=false;if(++s.n===4){s.stage=1;Mat.msg('หูดีมาก ทีนี้พาเพื่อนขึ้นเวที')}else Mat.msg('')})}
+    let i=+id.slice(1),v=kit[i];if(id[0]!=='s'||!v||s.seat.includes(i))return
+    if(!v[3]){penalty(false,4);Mat.msg('✗ '+v[4]);return judge(id,false,v[2])}
+    Mat.msg('✓ '+v[0]+' ขึ้นเวทีแล้ว');judge(id,true,v[2],()=>{s.seat.push(i);if(s.seat.length===5){Inst.phrase('nang');s.busy=true;setTimeout(()=>{if(here())Desk.end(()=>finish(4,'วงปี่พาทย์นางหงส์ใช้ปี่ชวาและกลองทัด ต่างจากวงปี่พาทย์พิธีที่ใช้ปี่ในและตะโพน'))},2300)}})}
   })
  }
  function drumClock(){
@@ -5020,8 +5041,8 @@ const Hands=(()=>{
    down:(x,y,s)=>{if(s.n<6&&Math.hypot(x-cx,y-cy)<145){s.drag=true;s.h=(24+Math.round(Math.atan2(x-cx,cy-y)*12/PI))%24}},move:(x,y,s)=>{if(s.drag)s.h=(24+Math.round(Math.atan2(x-cx,cy-y)*12/PI))%24},up:(x,y,s)=>{s.drag=false},miss(){Desk.draw()},
    keys:(c,s)=>{if(s.n<6)s.h=(s.h+(/Right|Up|KeyD|KeyW/.test(c)?1:23))%24},
    hit:(id,s)=>{
-    if(s.n<6){if(id!=='drum')return;tone(110,1,.3);tone(228,.7,.12);if(s.h!==6+3*s.n){s.miss=(s.miss||0)+1;return Desk.oops(s.miss<3?'ยังไม่ใช่เวลานี้ แบ่งช่วงเวลาให้เท่ากันทั้ง ๖ รอบ':'ลองนับทีละ ๓ ชั่วโมงจากรอบก่อน')};Mat.msg(String(s.h).padStart(2,'0')+'.00 น. เจ้าพนักงานได้ยินสัญญาณแล้ว');s.n++;return}
-    let i=+id[1];if(id[0]!=='b'||s.order.includes(i))return;if(i!==s.order.length)return Desk.oops(['วงแตรสังข์ของสำนักพระราชวังเริ่มก่อน','ต่อจากแตรสังข์คือวงปี่ไฉนกลองชนะ มีมโหระทึกประกอบ','วงปี่พาทย์นางหงส์เล่นปิดท้าย'][s.order.length]);sound([6,2,0][i]);s.order.push(i);Mat.msg(music[i]);if(s.order.length===3)setTimeout(()=>{if(Desk.o?.st===s)Desk.end(()=>finish(5,'ประโคมวันละ ๖ รอบ แต่ละรอบเริ่มด้วยแตรสังข์ ต่อด้วยปี่ไฉนกลองชนะ ปิดด้วยปี่พาทย์นางหงส์'))},1000)}
+    if(s.n<6){if(id!=='drum')return;Inst.play('mahora');if(s.h!==6+3*s.n){s.miss=(s.miss||0)+1;return Desk.oops(s.miss<3?'ยังไม่ใช่เวลานี้ แบ่งช่วงเวลาให้เท่ากันทั้ง ๖ รอบ':'ลองนับทีละ ๓ ชั่วโมงจากรอบก่อน')};Mat.msg(String(s.h).padStart(2,'0')+'.00 น. เจ้าพนักงานได้ยินสัญญาณแล้ว');s.n++;return}
+    let i=+id[1];if(id[0]!=='b'||s.order.includes(i))return;if(i!==s.order.length)return Desk.oops(['วงแตรสังข์ของสำนักพระราชวังเริ่มก่อน','ต่อจากแตรสังข์คือวงปี่ไฉนกลองชนะ มีมโหระทึกประกอบ','วงปี่พาทย์นางหงส์เล่นปิดท้าย'][s.order.length]);Inst.phrase(['trae','chana','nang'][i]);s.order.push(i);Mat.msg(music[i]);if(s.order.length===3)setTimeout(()=>{if(Desk.o?.st===s)Desk.end(()=>finish(5,'ประโคมวันละ ๖ รอบ แต่ละรอบเริ่มด้วยแตรสังข์ ต่อด้วยปี่ไฉนกลองชนะ ปิดด้วยปี่พาทย์นางหงส์'))},1000)}
   })
  }
  function stages(){shadow()}
@@ -5053,7 +5074,7 @@ const Hands=(()=>{
    draw:s=>{let v=o.notes[Math.min(s.n,o.notes.length-1)],lab=s.n<half||s.show,done=s.n>=o.notes.length;return R(0,0,600,340,'#24324a')+R(24,20,390,92,'#fff9e6','rx="8"')+range(5).map(i=>L('M40 '+(44+i*11)+'H400','none','#b79a70',1.5)).join('')+o.notes.map((v,i)=>{let x=66+i*(312/(o.notes.length-1)),y=90-v*6;return C(x,y,7,i<s.n?'#17645b':i===s.n?'#e0912b':'#4a2412')+L('M'+(x+6)+' '+y+'V'+(y-28),'none',i<s.n?'#17645b':'#4a2412',2.5)}).join('')+
     '<g transform="translate('+r1(506+(s.shake>0?Math.sin(s.t*60)*7:0))+' '+r1(66+(still?0:Math.sin(s.t*3)*4))+')">'+R(-66,-48,132,96,s.shake>0?'#ffd3c4':'#fff8e2','rx="16" stroke="#e0912b" stroke-width="4"')+X(0,-24,done?'':'กดเสียง',14,'#8a5a35')+X(0,18,done?'♪':names[v],names[v].length>4?28:36,'#8b2a1c')+'</g>'+
     R(32,126,536,200,'#14100f','rx="12"')+range(8).map(i=>Q('k'+i,R(44+i*64.2,140,61,s.flash===i?176:172,s.flash===i?'#ffe7a8':'#fffdf5','rx="6" stroke="#6b5a4a" stroke-width="2"')+(lab?X(74+i*64.2,296,names[i].replace('สูง','’'),17):''),false,'คีย์ที่ '+(i+1))).join('')+[0,1,3,4,5].map(i=>R(88+i*64.2,140,34,96,'#1b1614','rx="4" pointer-events="none"')).join('')},
-   hit:(id,s)=>{let i=+id.slice(1);if(!hz[i])return;s.flash=i;s.off=s.t+.25;tone(hz[i],.8,.2);tone(hz[i]*2,.4,.04);if(s.n>=o.notes.length)return;let v=o.notes[s.n];if(i!==v){s.shake=.35;if(++s.wrong%3===0)penalty(false,o.k);return Mat.msg('ได้ยินเสียง'+names[i]+' โน้ตบนการ์ดเสียง'+(v>i?'สูงกว่า':'ต่ำกว่า'))}Mat.msg('');s.show=false;if(++s.n===o.notes.length){o.notes.forEach((v,q)=>setTimeout(()=>{if(Desk.o?.st===s){tone(hz[v],.6,.18);s.flash=v;s.off=s.t+.18}},500+q*240));setTimeout(()=>{if(Desk.o?.st===s)Desk.end(o.done)},900+o.notes.length*240)}}
+   hit:(id,s)=>{let i=+id.slice(1);if(!hz[i])return;s.flash=i;s.off=s.t+.25;Inst.play('piano',i);if(s.n>=o.notes.length)return;let v=o.notes[s.n];if(i!==v){s.shake=.35;if(++s.wrong%3===0)penalty(false,o.k);return Mat.msg('ได้ยินเสียง'+names[i]+' โน้ตบนการ์ดเสียง'+(v>i?'สูงกว่า':'ต่ำกว่า'))}Mat.msg('');s.show=false;if(++s.n===o.notes.length){o.notes.forEach((v,q)=>setTimeout(()=>{if(Desk.o?.st===s){Inst.play('piano',v);s.flash=v;s.off=s.t+.18}},500+q*240));setTimeout(()=>{if(Desk.o?.st===s)Desk.end(o.done)},900+o.notes.length*240)}}
   })
   st.wrong=0
  }
@@ -5346,7 +5367,7 @@ refreshHUD=function(){
 function myItems(tab=0){
  let b=purse(),body
  if(tab===0)body=b.gear.length||b.owned.length?'<div class="itemGrid">'+b.gear.map(id=>{let g=gearOf(id);return g?'<div class="itemTile"><i>'+g.icon+'</i><b>'+g.name+'</b><small>'+g.desc+'</small></div>':''}).join('')+b.owned.map(i=>'<div class="itemTile"><i>👘</i><b>'+stock[i][0]+'</b><small>'+shopDetails[i]+'</small></div>').join('')+'</div>':info('ยังไม่มีไอเทมจากร้านค้า ภารกิจระหว่างทางหลายงานต้องใช้เครื่องมือ เช่น กรรไกรสำหรับตัดกลีบดอกไม้จันทน์')
- else body=b.gifts.length?'<div class="itemGrid">'+b.gifts.map(([id,icon,name,from])=>'<div class="itemTile gift"><i>'+icon+'</i><b>'+esc(name)+'</b><small>'+esc(from)+'</small></div>').join('')+'</div>':info('ทำภารกิจสำเร็จแล้ว ผลงานที่ทำเองจะเก็บไว้ที่นี่')
+ else body=b.gifts.length?'<div class="itemGrid">'+b.gifts.map(([id,icon,name,from])=>'<div class="itemTile gift"><i>'+chingIcon(icon)+'</i><b>'+esc(name)+'</b><small>'+esc(from)+'</small></div>').join('')+'</div>':info('ทำภารกิจสำเร็จแล้ว ผลงานที่ทำเองจะเก็บไว้ที่นี่')
  openBox('กระเป๋าของ '+esc(visitor.nick),'<div class="waresTop">'+shellMoney(b.coins)+btn('ของจากร้านค้า','myItems(0)',tab?'sm':'sm on')+btn('ผลงานของฉัน','myItems(1)',tab?'sm on':'sm')+'</div>'+body+row((zone===-2?'':btn('ไปร้านค้า','toShop()'))+btn('เดินต่อ','closeBox()','main')),true)
 }
 bag=function(){myItems(1)}
@@ -5621,6 +5642,189 @@ Boutique.greet=function(){
  notify('แม่ค้าพิกุล: '+text);if(autoVoice())say(text)
 }
 
+</script><script>/* sound.js */
+// เสียงเครื่องดนตรี: คำนวณการสั่นของวัสดุแต่ละชนิด (โลหะ ไม้ หนัง ลิ้นปี่) แล้วเก็บเป็นคลื่นเสียงไว้ใช้ซ้ำ
+const Inst=(()=>{
+ const cache={},live=new Set(),SR=44100
+ const step=n=>2**(n/7) // บันไดเสียงไทย 7 เสียงห่างเท่ากัน
+ const noiseSeed=()=>{let s=48271;return()=>{s=s*48271%2147483647;return s/1073741823.5-1}}
+ const blank=t=>new Float32Array(Math.ceil(t*SR))
+ // โหมดการสั่น [ความถี่, ความดัง, เวลาที่เสียงจาง 60 dB]
+ function modes(out,list,at=0,gain=1){
+  let o=Math.floor(at*SR)
+  for(let [f,a,t] of list){if(f>SR*.45)continue;let w=TAU*f/SR,d=10**(-3/(t*SR)),c=2*d*Math.cos(w),d2=d*d,y1=0,y2=-a*gain*Math.sin(w)/d,n=Math.min(out.length-o,Math.ceil(t*1.25*SR))
+   y1=0;y2=-a*gain*Math.sin(w)/d
+   for(let i=0;i<n;i++){let y=c*y1-d2*y2;y2=y1;y1=y;out[o+i]+=y}}
+ }
+ // เสียงกระทบสั้น ๆ กรองช่วงความถี่
+ function click(out,f,q,dur,gain,at=0){
+  let r=noiseSeed(),o=Math.floor(at*SR),w=TAU*f/SR,al=Math.sin(w)/(2*q),a0=1+al,b=al/a0,a1=-2*Math.cos(w)/a0,a2=(1-al)/a0,x1=0,x2=0,y1=0,y2=0,n=Math.min(out.length-o,Math.ceil(dur*5*SR))
+  for(let i=0;i<n;i++){let x=r()*Math.exp(-i/(dur*SR)),y=b*(x-x2)-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=y;out[o+i]+=y*gain*Math.min(1,i/12)}
+ }
+ const make={
+  // ฉิ่ง: ฝาสำริดหนาสองฝา เสียงไม่เท่ากันสนิทจึงกังวานเป็นคลื่น
+  ching(i){
+   let bell=[[2705,1,2.9],[2716,.8,2.7],[5890,.42,1.7],[5921,.34,1.6],[9640,.36,.95],[9702,.28,.85],[13900,.17,.45],[4180,.1,.8]]
+   if(i===0){let o=blank(2.9);modes(o,bell);modes(o,bell.map(([f,a,t])=>[f*1.0007,a*.35,t]),.009);click(o,7800,.8,.006,.9);click(o,3300,1.2,.004,.5);return o}
+   let o=blank(.42);modes(o,bell.map(([f,a,t])=>[f*.985,a*.75,Math.min(.13,t*.06)]));modes(o,[[1240,.3,.05],[1830,.35,.06],[690,.16,.04]]);click(o,5200,.7,.013,1.5);click(o,2100,.9,.018,.9);return o},
+  // ระนาด: ลูกไม้เนื้อแข็ง เสียงสั้นพราว มีเสียงไม้แข็งกระทบและรางช่วยขยาย
+  ranat(i){let f=523*step(i),o=blank(.9),k=1-i*.05;modes(o,[[f,1,.62*k],[f*2.83,.3,.2],[f*5.55,.2,.085],[f*8.9,.1,.045],[f*.5,.05,.2],[210,.13,.07]]);click(o,2900,.9,.0035,1.2);click(o,950,1.2,.006,.5);return o},
+  // ฆ้อง: ปุ่มกลางทำให้เสียงหลักชัดและยาว มีเสียงโลหะซ้อน
+  gong(i){let f=262*step(i),o=blank(3.1);modes(o,[[f,1,2.9],[f*1.0042,.55,2.7],[f*2.005,.42,1.7],[f*2.71,.26,1.1],[f*3.02,.2,.95],[f*4.13,.15,.6],[f*5.38,.1,.4],[f*6.9,.06,.25]]);click(o,620,.8,.012,.7);let n=.006*SR;for(let j=0;j<n;j++)o[j]*=j/n;return o},
+  // กลองทัด: หนังหน้ากลองใหญ่ เสียงตกต่ำลงหลังตี
+  drum(i){let f=i?71:102,o=blank(1.3),ph=0;for(let j=0;j<o.length;j++){let t=j/SR;ph+=TAU*f*(1+.55*Math.exp(-t/.028))/SR;o[j]=Math.sin(ph)*Math.exp(-t/(i?.24:.19))*1.1}
+   modes(o,[[f*1.59,.5,.55],[f*2.14,.42,.42],[f*2.65,.32,.32],[f*3.5,.24,.2],[f*4.6,.14,.13]]);click(o,i?240:330,.8,.022,2);click(o,1500,.7,.005,.9);return o},
+  // ตะโพน: หน้าเท่งทุ้ม หน้ามัดใส ถ่วงหน้าด้วยข้าวสุก เสียงจึงมีระดับชัด
+  taphon(i){let f=i?236:112,o=blank(.8);modes(o,i?[[f,1,.34],[f*2,.6,.24],[f*3.01,.34,.15],[f*4.05,.18,.09]]:[[f,1.2,.5],[f*1.98,.5,.26],[f*2.95,.24,.15],[f*1.5,.12,.12]]);click(o,i?1500:520,.8,.008,1.3);return o},
+  // มโหระทึก: กลองสำริดทั้งใบ
+  mahora(){let o=blank(2.6);modes(o,[[128,1,1.7],[129.4,.5,1.6],[214,.6,1.4],[327,.5,1.2],[463,.4,1],[641,.3,.75],[905,.22,.5],[1380,.16,.32],[2210,.1,.18]]);click(o,900,.7,.012,1.6);click(o,3200,.8,.005,.7);return o},
+  // ปี่ชวา: ลิ้นปี่สั่น เสียงแหลมจ้า เอื้อนเข้าโน้ต
+  pi(i,len=.72){let f=523*step([4,5,6,9,8][i]??i-20);return reed(f,len,.055,1)},
+  // ปี่ไฉน เล็กและแหลมกว่าปี่ชวา
+  pinai(i,len=.6){return reed(784*step(i),len,.03,1.1)},
+  // สังข์: เป่าลมผ่านเปลือกหอย เสียงกลมกว้าง ค่อย ๆ เปิด
+  sang(){let o=blank(2.2),ph=0,r=noiseSeed(),lp=0;for(let j=0;j<o.length;j++){let t=j/SR,f=246*(1-.07*Math.exp(-t/.12))*(1+.004*Math.sin(TAU*4.6*t)),open=Math.min(1,t/.35)*Math.min(1,(2.2-t)/.4);ph+=TAU*f/SR;lp+=.12*(r()-lp);let y=0;for(let h=1;h<9;h++)y+=Math.sin(ph*h)*Math.exp(-(h-1)*(1.05-.6*open));o[j]=(y*.8+lp*.22)*open}return o},
+  // แตรงอน
+  horn(i){let o=blank(1.1),ph=0,f=[294,392,440,392][i];for(let j=0;j<o.length;j++){let t=j/SR,e=Math.min(1,t/.05)*Math.min(1,(1.1-t)/.25);ph+=TAU*f/SR;let y=0;for(let h=1;h<13;h++)y+=Math.sin(ph*h)*Math.exp(-(h-1)*(.75-.45*e));o[j]=y*e*.6}return o},
+  // เปียโน: สายเหล็กสามเส้นต่อโน้ต ค้อนสักหลาด
+  piano(i){let f=[262,294,330,349,392,440,494,523][i],o=blank(2.2),l=[];for(let h=1;h<13;h++){let q=f*h*Math.sqrt(1+.00042*h*h),a=Math.exp(-(h-1)*.42)*(h===7?.4:1);for(let d of [0,.0006,-.0008])l.push([q*(1+d),a*.4,2.8/(1+h*.32)])}modes(o,l);click(o,420,.7,.01,.8);let n=.002*SR;for(let j=0;j<n;j++)o[j]*=j/n;return o}
+ }
+ function reed(f,len,scoop,bright){
+  let o=blank(len+.06),ph=0,r=noiseSeed(),H=Math.min(18,Math.floor(SR*.42/f)),amp=[];for(let h=1;h<=H;h++){let q=f*h;amp.push((.35+1.5*Math.exp(-(((q-1500)/750)**2))+1.1*Math.exp(-(((q-3300)/900)**2)))*Math.exp(-q/(5200*bright))/Math.sqrt(h))}
+  for(let j=0;j<o.length;j++){let t=j/SR,v=Math.min(1,Math.max(0,(t-.16)/.18)),q=f*(1-.09*Math.exp(-t/scoop))*(1+.011*v*Math.sin(TAU*5.7*t))*(1+.0016*r()),e=Math.min(1,t/.022)*Math.min(1,Math.max(0,(len+.05-t)/.05))*(1-.12*v*Math.sin(TAU*5.7*t));ph+=TAU*q/SR;let y=0;for(let h=0;h<H;h++)y+=amp[h]*Math.sin(ph*(h+1)+h*h*.6);o[j]=y*e+r()*.018*e}return o}
+ const level={ching:.44,ranat:.62,gong:.58,drum:.95,taphon:.8,mahora:.72,pi:.34,pinai:.3,sang:.5,horn:.42,piano:.6}
+ function wave(kind,i,len){
+  let key=kind+i+(len||'');if(cache[key])return cache[key]
+  let o=make[kind](i,len),m=0;for(let v of o)m=Math.max(m,Math.abs(v));let k=1/(m||1),n=o.length,f=Math.min(n,.02*SR);for(let j=0;j<n;j++)o[j]*=k*(j>n-f?(n-j)/f:1)
+  return cache[key]=o}
+ const bufs={};let bus=null
+ function out(){
+  let a=audioCtx??=new AudioContext();if(a.state==='suspended')a.resume();if(bus?.context===a)return bus
+  // เสียงสะท้อนเบา ๆ เหมือนเล่นในศาลาไม้
+  let b=a.createGain(),c=a.createDynamicsCompressor(),v=a.createConvolver(),w=a.createGain(),ir=a.createBuffer(2,a.sampleRate*.7,a.sampleRate);for(let ch of [0,1]){let d=ir.getChannelData(ch),r=noiseSeed();for(let j=0;j<ch*37;j++)r();let lp=0;for(let j=0;j<d.length;j++){lp+=.35*(r()-lp);d[j]=lp*Math.exp(-j/(a.sampleRate*.13))}}v.buffer=ir;w.gain.value=.16;c.threshold.value=-10;c.ratio.value=5;b.connect(c);b.connect(v);v.connect(w);w.connect(c);c.connect(a.destination);return bus=b}
+ function play(kind,i=0,o={}){
+  if(muted||!window.AudioContext||!make[kind]||$('iframe'))return
+  try{let b=out(),a=audioCtx,key=kind+i+(o.len||''),d=wave(kind,i,o.len),q=bufs[key]??=(()=>{let x=a.createBuffer(1,d.length,SR);x.copyToChannel(d,0);return x})()
+   let s=a.createBufferSource(),g=a.createGain();s.buffer=q;g.gain.value=level[kind]*practiceVol*1.15*(o.vol??1);s.connect(g);g.connect(b);let t=a.currentTime+.005+(o.at||0);s.start(t)
+   // ประกบ “ฉับ” แล้วเสียงฉิ่งที่ค้างอยู่ต้องหยุด
+   if(kind==='ching')for(let x of live)if(x.kind==='ching'){x.g.gain.setTargetAtTime(0,t,.012)}
+   let it={s,g,kind,t};live.add(it);s.onended=()=>live.delete(it)}catch(e){console.warn(e)}
+ }
+ function hush(){for(let x of live)try{x.g.gain.setTargetAtTime(0,audioCtx.currentTime,.03);x.s.stop(audioCtx.currentTime+.2)}catch{}}
+ // วลีสั้นประจำเครื่อง [เวลา, เครื่อง, โน้ต, ความยาว] ให้ได้ยินนิสัยของเสียงจริง
+ const phrases={
+  ranat:[[0,0],[.13,1],[.26,2],[.39,4],[.52,5],[.65,4],[.78,5],[.91,7],...Array.from({length:9},(_,k)=>[1.12+k*.075,k%2?7:0])].map(([t,n])=>[t,'ranat',n]),
+  gong:[[0,'gong',0],[.55,'gong',2],[1.1,'gong',4],[1.65,'gong',1]],
+  drum:[[0,'drum',0],[.42,'drum',1],[.84,'drum',0],[1.05,'drum',0],[1.38,'drum',1]],
+  ching:[[0,'ching',0],[.62,'ching',1],[1.24,'ching',0],[1.86,'ching',1]],
+  taphon:[[0,'taphon',0],[.3,'taphon',1],[.5,'taphon',1],[.78,'taphon',0],[1.05,'taphon',1]],
+  pi:[[0,'pi',0,.4],[.36,'pi',1,.3],[.6,'pi',2,.34],[.88,'pi',1,.26],[1.08,'pi',0,.85]],
+  sang:[[0,'sang',0]],piano:[[0,'piano',0],[.26,'piano',2],[.52,'piano',4],[.78,'piano',7]],
+  trae:[[0,'sang',0],[.9,'horn',1],[1.5,'horn',2]],
+  chana:[[0,'drum',0],[.3,'pinai',2,.5],[.45,'drum',1],[.8,'pinai',4,.8],[.95,'drum',0],[1.4,'drum',1]],
+  nang:[[0,'ching',0],[0,'gong',0],[0,'ranat',0],[.15,'ranat',2],[.3,'ranat',4],[.3,'pi',0,.6],[.6,'ching',1],[.6,'drum',0],[.6,'ranat',5],[.75,'ranat',4],[.9,'pi',1,.8],[.9,'gong',2],[1.2,'drum',1],[1.2,'ching',0]]}
+ function phrase(k){hush();let p=phrases[k];if(!p)return 0;let end=0;p.forEach(([at,kind,n,len])=>{play(kind,n,{at:at+.04,len});end=Math.max(end,at)});return end+.7}
+ // เสียงถูก ผิด แยกจากเสียงเครื่องดนตรีชัดเจน
+ function right(){tone(784,.3,.48,'triangle');setTimeout(()=>tone(1175,.55,.48,'triangle'),120)}
+ function wrong(){tone(185,.2,.3,'square');setTimeout(()=>tone(147,.36,.3,'square'),190)}
+ const warm=l=>l.forEach(([k,i,len],n)=>setTimeout(()=>wave(k,i,len),30+n*25))
+ return {play,phrase,phrases,hush,right,wrong,wave,warm,SR}
+})()
+hit=function(i,j=0){
+ let k=['ranat','gong','drum','ching','taphon'][i];if(!k)return
+ Inst.play(k,i<2?[0,2,4,7][j%4]:j%2)}
+// เรือนดนตรีต้องใช้หูฟัง เพลงพื้นหลังจึงเงียบตลอดที่อยู่ในเรือน
+const musicHouse=()=>zone===1
+mixTune=(old=>function(){if(tune&&musicHouse()){tune.bus.gain.setTargetAtTime(0,audioCtx.currentTime,.08);return}old()})(mixTune)
+toggleTune=(old=>function(){old();if(musicHouse()&&musicOn)notify('ในเรือนดนตรี เพลงพื้นหลังจะเงียบไว้ให้ฟังเครื่องดนตรี')})(toggleTune)
+
+</script><script>/* insart.js */
+// ภาพเครื่องดนตรี 3 มิติ ถ่ายครั้งเดียวเก็บเป็นภาพนิ่ง ใช้ในด่านฟังเสียงและด่านฉิ่ง
+const InstArt=(()=>{
+ let shots=null
+ const V=(...a)=>new T.Vector2(...a)
+ // ฝาฉิ่ง: ถ้วยสำริดหนา ปากผาย เจาะรูกลางไว้ร้อยเชือก ปากอยู่ที่ y=0
+ function cupGeo(){
+  let out=[],inn=[];for(let i=0;i<=22;i++){let a=i/22*PI/2,s=Math.sin(a),c=Math.cos(a);out.push(V(.075+.925*s**.86,.66*c**.82+.02));inn.push(V(.07+.80*s**.9,.55*c**.85+.02))}
+  let p=[...out,V(1.012,.012),V(.995,-.004),V(.9,-.004),...inn.reverse(),V(.07,.6),V(.075,.68)];return new T.LatheGeometry(p,72)}
+ function lathed(){let c=document.createElement('canvas');c.width=512;c.height=512;let g=c.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,512,512);for(let y=0;y<512;y+=2){let v=128+Math.sin(y*.9)*20+(Math.random()-.5)*46;g.fillStyle='rgb('+v+','+v+','+v+')';g.fillRect(0,y,512,2)}for(let i=0;i<260;i++){g.fillStyle='rgba(40,40,40,'+Math.random()*.35+')';g.beginPath();g.arc(Math.random()*512,Math.random()*512,Math.random()*2.4,0,7);g.fill()}let t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
+ function patina(){let c=document.createElement('canvas');c.width=c.height=512;let g=c.getContext('2d'),d=g.createLinearGradient(0,0,0,512);[[0,'#b98238'],[.12,'#cf9a4a'],[.36,'#e9b965'],[.47,'#fff0c0'],[.53,'#fff3cc'],[.6,'#dba551'],[1,'#a87434']].forEach(v=>d.addColorStop(...v));g.fillStyle=d;g.fillRect(0,0,512,512);for(let i=0;i<150;i++){let x=Math.random()*512,y=Math.random()*512,r=8+Math.random()*44,q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,i%3?'rgba(86,52,18,.2)':'rgba(255,226,150,.2)');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(x-r,y-r,r*2,r*2)}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;return t}
+ const bronze=()=>new T.MeshPhysicalMaterial({map:patina(),bumpMap:lathed(),bumpScale:.35,metalness:.86,roughness:.27,clearcoat:.25,clearcoatRoughness:.4,side:T.DoubleSide})
+ const tube=(pts,r,m,p)=>{let o=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v))),60,r,8),m);p.add(o);return o}
+ // เชือกร้อยผ่านรูทั้งสองฝา
+ function cords(s,A,B,sag){
+  let m=new T.MeshStandardMaterial({color:0xb3261f,roughness:.95});s.updateMatrixWorld(true);let a=A.localToWorld(new T.Vector3(0,.66,0)),a2=A.localToWorld(new T.Vector3(0,.95,0)),b=B.localToWorld(new T.Vector3(0,.66,0)),b2=B.localToWorld(new T.Vector3(0,.95,0)),x=Math.min(a.x,b.x)-sag
+  tube([a,a2,new T.Vector3(x+.15,a2.y-.05,.35),new T.Vector3(x-.15,(a.y+b.y)/2,.5),new T.Vector3(x+.15,b2.y+.05,.35),b2,b].map(v=>v.toArray()),.055,m,s)
+  for(let c of [A,B]){let k=new T.Mesh(new T.SphereGeometry(.12,14,10),m);k.position.set(0,.74,0);k.scale.y=.7;c.add(k)}}
+ function ching(s,mode){
+  let g=cupGeo(),m=bronze(),lo=group(s,0,-.62,0),up=group(s),A=new T.Mesh(g,m),B=new T.Mesh(g,m);A.rotation.x=PI;lo.add(A);up.add(B);lo.rotation.z=.05
+  if(mode==='open'){up.position.set(.3,.42,-.05);up.rotation.set(-.16,0,-.5)}
+  if(mode==='touch'){up.position.set(.22,-.12,0);up.rotation.set(-.1,0,-.46)}
+  if(mode==='near'){up.position.set(0,-.22,0);up.rotation.set(0,0,-.05)}
+  if(mode==='shut'){up.position.set(0,-.612,0);up.rotation.set(0,0,.05)}
+  cords(s,up,A,mode==='shut'||mode==='near'?1.35:1.25);s.rotation.x=mode==='shut'||mode==='near'?.12:.3;s.scale.setScalar(.92)}
+ function wood(c1,c2){let c=document.createElement('canvas');c.width=128;c.height=256;let g=c.getContext('2d');g.fillStyle=c1;g.fillRect(0,0,128,256);for(let i=0;i<70;i++){g.strokeStyle=c2;g.globalAlpha=.08+Math.random()*.25;g.lineWidth=.6+Math.random()*1.8;g.beginPath();let x=Math.random()*128;g.moveTo(x,0);g.bezierCurveTo(x+9,80,x-9,170,x+4,256);g.stroke()}let t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return new T.MeshStandardMaterial({map:t,roughness:.45})}
+ const std=(c,r=.5,m=0)=>new T.MeshStandardMaterial({color:c,roughness:r,metalness:m,side:T.DoubleSide})
+ const add=(p,g,m,x=0,y=0,z=0)=>{let o=new T.Mesh(g,m);o.position.set(x,y,z);p.add(o);return o}
+ const build={
+  ranat(s){let bar=wood('#a9622c','#4f2408'),lac=std(0x6e1f16,.3),gold=std(0xe3ae48,.3,.8),curve=x=>.13*x*x
+   let sh=new T.Shape();for(let i=0;i<=24;i++){let x=-1.95+i*3.9/24;i?sh.lineTo(x,curve(x)-.02):sh.moveTo(x,curve(x)-.02)}sh.bezierCurveTo(1.75,-.28,.9,-.56,0,-.56);sh.bezierCurveTo(-.9,-.56,-1.75,-.28,-1.95,curve(1.95)-.02)
+   for(let z of [-.42,.42]){let b=add(s,new T.ExtrudeGeometry(sh,{depth:.06,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:2}),lac,0,0,z-.03);tube(Array.from({length:13},(_,i)=>{let x=-1.95+i*.325;return [x,curve(x)-.01,z]}),.025,gold,s)}
+   for(let e of [-1,1]){let p=add(s,new T.BoxGeometry(.07,.62,.98),lac,e*1.98,.38,0);p.rotation.z=-e*.3;let q=add(s,new T.BoxGeometry(.085,.05,1),gold,e*2.08,.7,0);q.rotation.z=-e*.3}
+   for(let i=0;i<21;i++){let x=(i-10)*.18,b=add(s,new T.BoxGeometry(.158,.07,1.32-i*.022),bar,x,curve(x)+.07,0);b.rotation.z=Math.atan(.26*x);for(let z of [-.36,.36]){let c=add(b,new T.CylinderGeometry(.018,.018,.075,8),std(0xf2e6c8),0,.003,z)}}
+   add(s,new T.CylinderGeometry(.2,.42,.34,24),lac,0,-.7,0);add(s,new T.BoxGeometry(1.1,.1,.9),lac,0,-.9,0);add(s,new T.BoxGeometry(1.12,.03,.92),gold,0,-.85,0)
+   for(let e of [-1,1]){let h=group(s,e*.55,.55,.35);h.rotation.set(-.95,0,e*.35);add(h,new T.CylinderGeometry(.022,.028,1.15,10),wood('#c98f55','#6b3a14'),0,.5,0);let b=add(h,new T.CylinderGeometry(.12,.12,.13,20),std(0x1d1413,.8),0,-.06,0);b.rotation.x=0}
+   s.rotation.set(.62,-.25,0);s.position.y=-.05},
+  gong(s){let red=wood('#8c3f1c','#3b1405'),m=bronze(),prof=[[0,.1],[.05,.1],[.075,.075],[.09,.03],[.21,.012],[.235,-.02],[.225,-.13],[.2,-.13],[.2,-.03]].map(p=>V(...p)),a0=-PI*.83,a1=PI*.83
+   let arc=(r,y,t)=>tube(Array.from({length:40},(_,i)=>{let a=a0+(a1-a0)*i/39;return [Math.sin(a)*r,y,-Math.cos(a)*r]}),t,red,s);for(let r of [1.12,1.72]){arc(r,0,.045);arc(r,-.34,.055)}
+   for(let i=0;i<16;i++){let a=a0+.12+(a1-a0-.24)*i/15,k=1.12-i*.022,u=group(s,Math.sin(a)*1.42,.05,-Math.cos(a)*1.42);u.rotation.y=-a;let g=add(u,new T.LatheGeometry(prof,36),m);g.scale.setScalar(k);for(let r of [-.3,.3])add(u,new T.CylinderGeometry(.03,.035,.36,8),red,0,-.2,r)}
+   for(let e of [a0,a1]){let u=group(s,Math.sin(e)*1.42,0,-Math.cos(e)*1.42);u.rotation.y=-e;let b=add(u,new T.BoxGeometry(.06,.62,.72),red,0,.02,0)}
+   s.rotation.x=.82;s.scale.setScalar(.98);s.position.y=.05},
+  barrel(s,r0,r1,h,red){let p=[];for(let i=0;i<=20;i++){let t=i/20*2-1;p.push(V(r0+(r1-r0)*(1-t*t),t*h/2))}let b=add(s,new T.LatheGeometry(p,64),red),skin=std(0xe9d8b4,.85),stud=std(0xd9a441,.35,.75)
+   for(let e of [-1,1]){add(s,new T.CylinderGeometry(r0+.005,r0+.03,.07,64),skin,0,e*(h/2+.01),0);add(s,new T.CylinderGeometry(r0*.42,r0*.42,.012,40),std(0x2b1a14,.9),0,e*(h/2+.05),0);for(let i=0;i<34;i++){let a=i/34*TAU;for(let q of [0,1])add(s,new T.SphereGeometry(.026,8,6),stud,Math.sin(a+q*.09)*(r0+.035+q*.012),e*(h/2-.07-q*.075),Math.cos(a+q*.09)*(r0+.035+q*.012))}}return b},
+  drum(s){for(let e of [-1,1]){let g=group(s,e*.92,e>0?.08:-.02,0);build.barrel(g,.66,.8,1.3,wood('#8e2a1b','#3a0b05'));g.rotation.set(.62,0,-e*.16);let k=wood('#b0702f','#56290a');for(let x of [-.52,.52]){let l=add(s,new T.CylinderGeometry(.035,.04,1.5,8),k,e*.92+x,-.45,-.45);l.rotation.x=-.2}}
+   for(let e of [-1,1]){let l=add(s,new T.CylinderGeometry(.04,.055,1.7,10),wood('#d8a868','#8a5726'),e*.25,.62,.72);l.rotation.set(.7,0,e*1.05)}s.scale.setScalar(.95)},
+  taphon(s){let g=group(s,0,.18,0),b=group(g);build.barrel(b,.52,.74,1.9,wood('#7c4019','#2f1003'));b.rotation.z=PI/2;let l=std(0xcfa46a,.8);for(let i=0;i<44;i++){let a=i/44*TAU,c=add(b,new T.CylinderGeometry(.012,.012,.98,5),l,Math.sin(a)*.665,0,Math.cos(a)*.665);c.scale.y=1.75;c.position.set(Math.sin(a)*.75,0,Math.cos(a)*.75);c.scale.y=1.2}for(let y of [-.12,0,.12]){let q=add(b,new T.TorusGeometry(.76,.03,8,50),l,0,y,0);q.rotation.x=PI/2}
+   let w=wood('#9a5a28','#40190a');add(s,new T.BoxGeometry(1.7,.14,1),w,0,-.95,0);for(let x of [-.55,.55])add(s,new T.BoxGeometry(.14,.4,.8),w,x,-.72,0);s.rotation.set(.25,-.55,0)},
+  pi(s){let g=group(s),dark=wood('#2c1710','#0b0402'),iv=std(0xf3e9cf,.35),br=std(0xd9a441,.3,.85)
+   let body=[[0,-1],[.1,-1],[.115,-.6],[.1,.2],[.085,.9],[.07,1.15],[0,1.15]].map(p=>V(...p));add(g,new T.LatheGeometry(body,36),dark)
+   let bell=[[.1,0],[.13,-.16],[.19,-.4],[.32,-.62],[.44,-.7],[.45,-.72],[.41,-.7],[.29,-.6],[.15,-.38],[.09,-.1]].map(p=>V(...p));add(g,new T.LatheGeometry(bell,48),dark,0,-.95,0)
+   for(let [y,r] of [[-1.62,.44],[-1,.125],[-.86,.12],[1.1,.085]]){let t=add(g,new T.TorusGeometry(r,.022,8,40),y===-1.62?iv:br,0,y,0);t.rotation.x=PI/2}
+   for(let i=0;i<7;i++)add(g,new T.SphereGeometry(.036,12,8),std(0x040202,1),0,.72-i*.21,.082+i*.003)
+   add(g,new T.CylinderGeometry(.17,.17,.025,30),iv,0,1.24,0);add(g,new T.CylinderGeometry(.02,.03,.34,12),br,0,1.34,0);let r=add(g,new T.ConeGeometry(.07,.26,16),std(0xd9b06a,.8),0,1.6,0);r.rotation.x=PI;r.scale.z=.4
+   g.rotation.set(.12,0,-1.02);g.scale.setScalar(1.16);g.position.set(.05,.02,0)},
+  sang(s){let m=new T.MeshPhysicalMaterial({color:0xf6ead6,roughness:.28,clearcoat:.7,side:T.DoubleSide}),gold=std(0xe0a83e,.25,.85),pos=[],id=[],N=230,M=26;for(let i=0;i<=N;i++){let t=i/N,a=t*TAU*4.6,k=Math.exp(t*2.55)/12.8,cx=Math.cos(a)*k*.52,cz=Math.sin(a)*k*.52,y=1.25-k*1.55;for(let j=0;j<=M;j++){let b=j/M*TAU,r=k*.62*(1+.03*Math.sin(a*9)),q=Math.cos(b)*r;pos.push(cx+Math.cos(a)*q,y+Math.sin(b)*r*1.25,cz+Math.sin(a)*q)}}for(let i=0;i<N;i++)for(let j=0;j<M;j++){let a=i*(M+1)+j,b=a+M+1;id.push(a,b,a+1,b,b+1,a+1)}
+   let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setIndex(id);g.computeVertexNormals();let u=group(s);add(u,g,m);let f=add(u,new T.ConeGeometry(.42,1.15,30),m,0,-.95,0);f.rotation.x=PI;add(u,new T.ConeGeometry(.12,.34,20),gold,0,1.32,0);let c=add(u,new T.ConeGeometry(.17,.4,20),gold,0,-1.42,0);c.rotation.x=PI;u.rotation.set(.2,.5,-1.15);u.scale.setScalar(1.12)},
+  piano(s){let b=new T.MeshPhysicalMaterial({color:0x15100f,roughness:.16,clearcoat:1}),iv=std(0xfffbf0,.3),gold=std(0xe0b050,.3,.8),sh=new T.Shape();sh.moveTo(-1.3,0);sh.lineTo(1.3,0);sh.lineTo(1.3,-.5);sh.bezierCurveTo(1.25,-1.2,.5,-1,.35,-1.7);sh.bezierCurveTo(.2,-2.3,-1.25,-2.35,-1.3,-1.6);sh.closePath()
+   let c=add(s,new T.ExtrudeGeometry(sh,{depth:.34,bevelEnabled:true,bevelSize:.02,bevelThickness:.02}),b,0,.28,0);c.rotation.x=PI/2;let soul=add(s,new T.ShapeGeometry(sh),gold,0,.31,0);soul.rotation.x=PI/2;soul.scale.set(.93,.93,1);let l=group(s,-1.3,.32,0);l.rotation.z=.75;let q=add(l,new T.ExtrudeGeometry(sh,{depth:.04,bevelEnabled:false}),b,1.3,0,0);q.rotation.x=PI/2
+   add(s,new T.BoxGeometry(2.62,.16,.5),b,0,-.02,.24);for(let i=0;i<22;i++){add(s,new T.BoxGeometry(.108,.06,.42),iv,-1.18+i*.1125,.09,.26);if([0,1,3,4,5].includes(i%7))add(s,new T.BoxGeometry(.06,.07,.26),b,-1.125+i*.1125,.14,.19)}
+   for(let [x,z] of [[-1.1,.05],[1.1,.05],[-.5,-1.8]])add(s,new T.CylinderGeometry(.09,.06,.95,14),b,x,-.55,z);s.rotation.set(.38,-.42,0);s.position.set(.05,-.1,.35);s.scale.setScalar(.88)}
+ }
+ const frames={open:s=>ching(s,'open'),touch:s=>ching(s,'touch'),near:s=>ching(s,'near'),shut:s=>ching(s,'shut'),}
+ for(let k of ['ranat','gong','drum','taphon','pi','sang','piano'])frames[k]=build[k]
+ let work=null
+ // ถ่ายทีละภาพ จึงทยอยเตรียมล่วงหน้าได้โดยเกมไม่สะดุด
+ function* shoot(){
+  let r
+  try{r=new T.WebGLRenderer({canvas:document.createElement('canvas'),alpha:true,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(440,320,false);r.setClearColor(0,0);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.12
+   let q=new T.PMREMGenerator(r),e=new T.Scene();e.background=new T.Color(0x5c4a3a);for(let [x,y,z,w,h,k,p] of [[-3,5,3,5,2,0xffffff,6],[5,2,3,1.4,5,0xffd9a0,4],[-6,0,1,1.5,5,0xfff2dc,3],[0,-5,2,6,4,0x4a2614,1]]){let b=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k).multiplyScalar(p),side:T.DoubleSide}));b.position.set(x,y,z);b.lookAt(0,0,0);e.add(b)}let env=q.fromScene(e,.03).texture;free(e);q.dispose()
+   for(let k in frames){let s=new T.Scene(),g=group(s);s.environment=env;s.environmentIntensity=.95;let d=new T.DirectionalLight(0xfff0d2,2.1);d.position.set(-2.5,4,4);s.add(d);frames[k](g);let cam=new T.PerspectiveCamera(27,440/320,.1,50);cam.position.set(0,.35,7.1);cam.lookAt(0,0,0)
+    // จัดให้พอดีกรอบทุกเครื่อง
+    g.updateMatrixWorld(true);let bx=new T.Box3().setFromObject(g),c=bx.getCenter(new T.Vector3()),z=bx.getSize(new T.Vector3()),f=['open','touch','near','shut'].includes(k)?1:Math.min(3.95/z.x,2.75/z.y);if(f!==1){let u=group(s);u.add(g);g.position.sub(c);u.scale.setScalar(f)}
+    r.render(s,cam);shots[k]=r.domElement.toDataURL('image/png');free(s);yield}
+   env.dispose()}catch(e){console.warn(e)}
+  r?.dispose();r?.forceContextLoss()}
+ function all(){if(!shots){shots={};work=shoot()}while(work&&!work.next().done);work=null;return shots}
+ function prep(){if(shots)return;shots={};work=shoot();let go=()=>{if(work){if(work.next().done)work=null;else setTimeout(go,140)}};setTimeout(go,500)}
+ const img=(k,x,y,w,a='')=>{let u=all()[k==='ching'?'open':k];return u?'<image href="'+u+'" x="'+(x-w/2)+'" y="'+(y-w*4/11)+'" width="'+w+'" height="'+w*8/11+'" pointer-events="none" '+a+'/>':''}
+ return {all,prep,img,cupGeo,bronze}
+})()
+// เครื่องหมายถูก ผิด
+const Tick=(ok,x,y,r)=>'<g transform="translate('+x+' '+y+')" pointer-events="none"><g class="insTick"><circle r="'+r+'" fill="'+(ok?'#1f8a3b':'#c62f22')+'" stroke="#fff" stroke-width="'+r*.14+'"/><path d="'+(ok?'M'+-r*.45+' 0L'+-r*.12+' '+r*.36+'L'+r*.48+' '+-r*.36:'M'+-r*.36+' '+-r*.36+'L'+r*.36+' '+r*.36+'M'+r*.36+' '+-r*.36+'L'+-r*.36+' '+r*.36)+'" fill="none" stroke="#fff" stroke-width="'+r*.24+'" stroke-linecap="round" stroke-linejoin="round"/></g></g>'
+enter=(old=>function(i,...a){let v=old.call(this,i,...a);if(i===1)InstArt.prep();return v})(enter)
+// ไม่มีอีโมจิฉิ่ง จึงวาดฝาฉิ่งคู่แทนรูประฆัง
+const chingIcon=s=>s==='🔔'?'<svg viewBox="0 0 48 48" style="width:1.15em;height:1.15em;vertical-align:-.15em" aria-hidden="true"><defs><linearGradient id="chG" x2=".7" y2="1"><stop stop-color="#fff0b8"/><stop offset=".45" stop-color="#e2a83c"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient></defs><path d="M31 7C8 0 1 22 9 36q4 7 14 7" fill="none" stroke="#c0291f" stroke-width="2.4" stroke-linecap="round"/><g transform="rotate(24 30 17)"><path d="M15 21Q16 6 30 6T45 21Z" fill="url(#chG)" stroke="#6d4412"/><ellipse cx="30" cy="21" rx="15" ry="3" fill="#7a4d18"/></g><path d="M9 31Q11 45 24 45T39 31Z" fill="url(#chG)" stroke="#6d4412"/><ellipse cx="24" cy="31" rx="15" ry="4.2" fill="#ffe6a0" stroke="#8a5a1c"/><ellipse cx="24" cy="31.5" rx="12" ry="2.9" fill="#9a6420"/></svg>':s
+
 </script><script>/* band.js */
 // ซ้อมครบวง: เล่นเองทั้ง 5 เครื่อง การ์ดลอยบอกโน้ต แล้วตีฉิ่งคุมจังหวะให้ทั้งวง
 const Band=(()=>{
@@ -5632,16 +5836,10 @@ const Band=(()=>{
  const K=(i,html,label)=>'<g data-h="n'+i+'" class="hot" tabindex="0" role="button" aria-label="'+label+'">'+html+'</g>'
  const scale=['โด','เร','มี','ฟา','ซอล','ลา','ที','โดสูง'],hz=[262,294,330,349,392,440,494,523]
  const mallet=(x,y)=>L('M'+(x+52)+' '+(y-84)+'L'+(x+5)+' '+(y-9),'none','#6d3820',5,'pointer-events="none"')+E(x,y-4,11,9,'#2a1710','pointer-events="none"')
- function strike(kind,i){
-  if(kind==='ranat'){tone(hz[i]*2,.32,.2);tone(hz[i]*5.4,.09,.06);tone(hz[i],.2,.08)}
-  if(kind==='gong'){tone(hz[i],1.7,.2);tone(hz[i]*2.76,.9,.06);tone(hz[i]*1.005,1.9,.1)}
-  if(kind==='drum'){tone(i?74:104,.55,.45);tone(i?148:210,.18,.16);tone(i?40:55,.3,.3)}
-  if(kind==='ching'){tone(2350,i?.12:1.5,.13);tone(3570,i?.09:1.1,.06);if(i)tone(1180,.08,.12)}
-  if(kind==='pi'){let f=hz[[4,5,6,2,1][i]]*(i<3?1:2);tone(f,.6,.09,'sawtooth');tone(f*2,.5,.04,'square')}
- }
+ function strike(kind,i){Inst.play(kind,i)}
  const parts=[
   {kind:'ching',name:'ฉิ่ง',role:'เสียงเปิดกังวานเรียก “ฉิ่ง” เสียงประกบเรียก “ฉับ”',notes:['ฉิ่ง','ฉับ'],seq:[[0,1,0,1],[0,0,1,0,1]],
-   draw:(s,lab)=>[0,1].map(i=>{let x=170+i*260,on=s.flash===i,gap=i?on?0:7:on?46:30;return K(i,R(x-112,128,224,196,on?'#ffe7a8':'#fff6de','rx="20" stroke="#b98a55" stroke-width="3"')+[-1,1].map(d=>'<g transform="translate('+(x+d*(gap+(i?0:12)))+' 218) rotate('+d*(i?90:62)+')">'+L('M-46 22Q-40 -24 0 -28Q40 -24 46 22Z','#e8b444','#8a5a1f',3)+E(0,22,46,9,'#c98f2c','stroke="#8a5a1f" stroke-width="2"')+E(0,-28,6,5,'#8a5a1f')+'</g>').join('')+L('M'+(x-26)+' 164Q'+x+' 136 '+(x+26)+' 164','none','#c23b22',4)+(lab?X(x,312,parts[0].notes[i],21):''),parts[0].notes[i])}).join('')},
+   draw:(s,lab)=>[0,1].map(i=>{let x=165+i*270,on=s.flash===i;return K(i,R(x-122,122,244,206,on?'#5b2a1c':'#3d1a17','rx="18" stroke="'+(on?'#ffd45c':'#b98a45')+'" stroke-width="'+(on?4:2.5)+'"')+E(x,268,84,12,'#0005')+(on&&!i?[70,92].map(q=>E(x,212,q,q*.62,'none','stroke="#ffe27a" stroke-width="2" opacity=".5"')).join(''):'')+InstArt.img(i?on?'shut':'near':on?'touch':'open',x,204,236)+(lab?X(x,316,parts[0].notes[i]+(i?' • ประกบ':' • เปิดกังวาน'),19,'#ffe9bd'):''),parts[0].notes[i])}).join('')},
   {kind:'drum',name:'กลองทัด',role:'ใบเสียงสูงเรียกตัวผู้ ตีดัง “ตูม” ใบเสียงต่ำเรียกตัวเมีย ตีดัง “ต้อม”',notes:['ตูม','ต้อม'],seq:[[0,1,0,1],[1,1,0,1,0]],
    draw:(s,lab)=>[0,1].map(i=>{let x=175+i*250,on=s.flash===i,k=i?1.08:.94;return K(i,'<g transform="translate('+x+' 232) scale('+k+')">'+L('M-88 -44Q-106 24 -84 84H84Q106 24 88 -44Z','#8f2f25','#4a150f',4)+range(11).map(q=>E(-80+q*16,-32+Math.sin(q/10*PI)*13,4,4,'#e8b444')).join('')+E(0,-46,90,on?24:29,'#fff0d2','stroke="#4a150f" stroke-width="4"')+E(0,-46,on?46:34,on?12:10,'#3a2018')+'</g>'+(lab?X(x,298,parts[1].notes[i],23,'#fff'):'')+(on?mallet(x,184):''),parts[1].notes[i])}).join('')},
   {kind:'gong',name:'ฆ้องวงใหญ่',role:'ลูกฆ้องล้อมผู้ตี จากซ้ายเสียงต่ำไปขวาเสียงสูง',notes:scale,seq:[[0,2,4,2],[4,5,4,1,0]],
@@ -5656,15 +5854,16 @@ const Band=(()=>{
  function start(){practice(0)}
  function practice(i){
   let p=parts[i],st={r:0,n:0,flash:-1,t:0,shake:0,wrong:0}
-  Desk.run({k:6,st,digits:1,title:'ซ้อมเครื่องที่ '+(i+1)+'/5 • '+p.name,goal:p.role,tip:'กดดูป้ายชื่อเสียงบนเครื่องอีกครั้ง',keysText:'คลิกบนเครื่องดนตรีตามการ์ด หรือกดเลข 1–'+p.notes.length+' จากซ้ายไปขวา',
+  Desk.run({k:6,st,digits:1,plain:p.kind==='ching',title:'ซ้อมเครื่องที่ '+(i+1)+'/5 • '+p.name,goal:p.role,tip:'กดดูป้ายชื่อเสียงบนเครื่องอีกครั้ง',keysText:'คลิกบนเครื่องดนตรีตามการ์ด หรือกดเลข 1–'+p.notes.length+' จากซ้ายไปขวา',
    say:s=>s.r>1?'<b>'+p.name+' เล่นได้แล้ว</b>':'<b>รอบที่ '+(s.r+1)+'/2</b> '+(s.r?'ไม่มีป้ายชื่อเสียงแล้ว จำให้ได้ว่าอยู่ตรงไหน':'ดูการ์ด แล้วหาเสียงนั้นบนเครื่อง')+' <em>'+s.n+'/'+p.seq[s.r].length+'</em>',
    draw:s=>{let bob=still?0:Math.sin(s.t*3)*5,sx=s.shake>0?Math.sin(s.t*60)*7:0,seq=p.seq[Math.min(s.r,1)],now=p.notes[seq[Math.min(s.n,seq.length-1)]]
-    return stageBg+(s.r<2?'<g transform="translate('+r(300+sx)+' '+r(66+bob)+')">'+R(-66,-52,132,96,'#0004','rx="16" transform="translate(5 7)"')+R(-66,-52,132,96,s.shake>0?'#ffd3c4':'#fff8e2','rx="16" stroke="#e0912b" stroke-width="4"')+X(0,-28,'กดเสียง',14,'#8a5a35')+X(0,16,now,now.length>4?30:38,'#8b2a1c')+'</g>'+seq.map((v,q)=>E(396+q*24,68,8,8,q<s.n?'#8fd18a':'#fff5')).join(''):X(300,72,'♪ เก่งมาก ♪',30,'#ffe27a'))+p.draw(s,s.r===0||s.show||s.r>1)+badges(i)},
+    return stageBg+(s.r<2?'<g transform="translate('+r(300+sx)+' '+r(66+bob)+')">'+R(-66,-52,132,96,'#0004','rx="16" transform="translate(5 7)"')+R(-66,-52,132,96,s.shake>0?'#ffd3c4':'#fff8e2','rx="16" stroke="#e0912b" stroke-width="4"')+X(0,-28,'กดเสียง',14,'#8a5a35')+X(0,16,now,now.length>4?30:38,'#8b2a1c')+'</g>'+seq.map((v,q)=>E(396+q*24,68,8,8,q<s.n?'#8fd18a':'#fff5')).join(''):X(300,72,'♪ เก่งมาก ♪',30,'#ffe27a'))+(s.mark&&s.r<2?Tick(s.mark>0,206,66,20):'')+p.draw(s,s.r===0||s.show||s.r>1)+badges(i)},
    tick:(dt,s)=>{s.t+=dt;s.shake=Math.max(0,s.shake-dt);if(s.off&&s.t>s.off){s.flash=-1;s.off=0}},
    key:()=>Mat.msg('อ่านการ์ด แล้วคลิกบนเครื่องดนตรี'),
    hit:(id,s)=>{let j=+id.slice(1);if(id[0]!=='n'||!p.notes[j])return
     strike(p.kind,j);s.flash=j;s.off=s.t+.22;if(s.r>1)return
     let seq=p.seq[s.r],want=seq[s.n]
+    s.mark=j===want?1:-1;clearTimeout(s.mt);s.mt=setTimeout(()=>{s.mark=0},650)
     if(j!==want){s.shake=.35;if(++s.wrong%3===0)penalty(false,6);return Mat.msg(p.notes.length>5?'ได้ยินเสียง'+p.notes[j]+' การ์ดนี้เสียง'+(want>j?'สูงกว่า':'ต่ำกว่า')+' ลองฟังแล้วขยับหา':'ยังไม่ใช่เสียงบนการ์ด ลองฟังความต่างอีกครั้ง')}
     Mat.msg('');s.n++
     if(s.n===seq.length){s.r++;s.n=0;s.show=false;if(s.r===1)Mat.msg('ครบรอบแรก รอบต่อไปต้องจำเสียงเอง')
@@ -6947,11 +7146,11 @@ const coachBook=[
  ['พลิกปฏิทิน',s=>pt('cal','ลากหมุดนี้ไปยังจำนวนวันที่ตรงกับชื่อวัน แล้วกดปักหมุด',50+(s.day-1)/99*500,219,s.i)],
  ['ทำดอกไม้จันทน์',s=>sandal(s)],['ดอกไม้จันทน์',s=>sandal(s)],
  ['ดอกบัวกระดาษ',s=>s.stage<2?cutAt(s):[0,0,pt('lo2','กลีบจะติดกันได้ต้องใช้อะไร เลือกอุปกรณ์จากถาดนี้',300,262),pt('lo3','กดค้างแล้วปาดพู่กันกาวให้ทั่ววงนี้',300,84,s.stage),pt('lo4','คลิกวางกลีบบนรอยกาว',300,84,s.put.length),pt('lo3','ปาดกาวรอบใจกลางอีกครั้ง',300,112,s.stage),pt('lo4','คลิกวางกลีบบนรอยกาว',300,112,s.put.length),s.done?null:pt('lo7','คลิกกลางดอกเพื่อติดเกสร',300,150)][s.stage]],
- ['ตามหาเสียง',s=>s.stage?pt('band5','เลือกเพื่อนในวงปี่พาทย์นางหงส์ขึ้นเวทีนี้ให้ครบ 5 เครื่อง',300,66,s.seat.length):s.heard?pt('tune2','เสียงที่ได้ยินมาจากเครื่องใด คลิกเครื่องที่คิดว่าใช่',300,190,s.n):pt('tune1','กดลำโพงเพื่อฟังเสียงปริศนา',300,72,s.heard?1:0)],
+ ['ตามหาเสียง',s=>s.stage?pt('band5','เลือกเพื่อนในวงปี่พาทย์นางหงส์ขึ้นเวทีนี้ให้ครบ 5 เครื่อง',80+Math.min(4,s.seat.length)*110,56,s.seat.length):s.heard?pt('tune2','เสียงที่ได้ยินมาจากเครื่องใด คลิกเครื่องที่คิดว่าใช่',300,70,s.n):pt('tune1','กดลำโพงเพื่อฟังเสียงปริศนา',300,72,s.heard?1:0)],
  ['ย่ำยาม',s=>s.n<6?pt('clock','ลากเข็มไปยังเวลาที่ต้องตี แล้วกดตีมโหระทึก รอบแรกเริ่ม ๖ โมงเช้า',185+Math.sin(s.h*PI/12)*82,170-Math.cos(s.h*PI/12)*82,s.n):pt('order','คลิกวงที่ต้องบรรเลงก่อน แล้วเรียงต่อกันให้ครบสามวง',300,90,s.order.length)],
  ['หนังใหญ่',s=>pt('shadow','ลากตัวหนังนี้เข้าหาไฟหรือจอ ให้เงาพอดีกรอบแดง แล้วกดเชิด',s.x,170,s.x)],
  ['หุ่นกระบอก',s=>pt('puppet','ดูชื่อท่าบนป้ายครู แล้วกดก้านไม้ท่าเดียวกัน',300,42,s.n)],
- ['ซ้อมเครื่องที่',s=>s.r>1?null:pt('note','อ่านชื่อเสียงบนการ์ดนี้ แล้วกดเสียงเดียวกันบนเครื่องดนตรี',300,96,s.r+'/'+s.n)],
+ ['ซ้อมเครื่องที่',s=>s.r>1?null:pt('note','อ่านชื่อเสียงบนการ์ดนี้ แล้วกดเสียงเดียวกันบนเครื่องดนตรี',366,20,s.r+'/'+s.n)],
  ['บรรเลงทั้งวง',s=>pt('beat','รอให้การ์ดเลื่อนมาถึงเส้นทองนี้ แล้วกดฉิ่งหรือฉับตามการ์ด',131,108,Object.keys(s.hit).length)],
  ['บินทำฝนหลวง',s=>pt('rain','ดูสีเมฆให้ดี คลิกโปรยเมื่อเครื่องบินอยู่เหนือเมฆที่พร้อมเป็นฝน',Math.max(60,Math.min(540,s.x)),62,s.seed.length)],
  ['หมุนกังหัน',s=>pt('spin','คลิกวงล้อนี้ซ้ำ ๆ ให้หมุนต่อเนื่อง',300,166,s.v>200?1:0)],
@@ -8013,9 +8212,9 @@ const Stage3=(()=>{
     let st2=[];if(i<3)for(let h of [0,1]){let q=group(a.elbows[h],0,-.24,.02);cyl(q,0xd8a766,0,0,.14,.01,.32,.01,6).rotation.x=PI/2;ball(q,i===2?0xf4e6cc:0x33201a,0,0,.31,i===2?.045:.034);st2.push(q)}
     g.traverse(q=>{if(q.isMesh)q.castShadow=q.receiveShadow=true});let l=put(s,new T.PointLight(0xffc05a,0,3.2),m.x,1.9,m.z+.9);return {g,a,l,on:0,it}})
    // ฉิ่งคู่ใหญ่ด้านหน้า
-   let prof=[[.05,.3],[.09,.31],[.16,.29],[.3,.22],[.42,.1],[.5,.02],[.6,0],[.61,.02],[.5,.05],[.4,.13],[.28,.25],[.15,.32],[.06,.34]].map(p=>new T.Vector2(...p)),brass=new T.MeshPhysicalMaterial({color:0xe8ae3c,metalness:.95,roughness:.23,clearcoat:.4})
+   let brass=InstArt.bronze(),cupG=InstArt.cupGeo();cupG.scale(.6,.6,.6)
    let ev=new T.PMREMGenerator(w.r),es=new T.Scene();es.background=new T.Color(0x5a3526);for(let [c,x,y,z,a,b] of [[0xfff2d0,0,5,2,6,3],[0xffb45a,-5,1,1,2,5],[0xffd9a0,5,1,2,2,5]]){let q=new T.Mesh(new T.PlaneGeometry(a,b),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(4),side:T.DoubleSide}));q.position.set(x,y,z);q.lookAt(0,0,0);es.add(q)}let env=ev.fromScene(es);brass.envMap=env.texture;ev.dispose();free(es)
-   w.cups=[-1,1].map(h=>{let u=group(s,h*.3,.62,1.75),c=mesh(u,new T.LatheGeometry(prof,56),brass);c.castShadow=true;ring(u,0xfff0b0,0,.012,0,.595,.012);u.scale.setScalar(.66);return u})
+   w.cups=[-1,1].map(h=>{let u=group(s,h*.3,.62,1.75),c=mesh(u,cupG,brass);c.castShadow=true;ball(u,0xb3261f,0,.43,0,.075,.055,.075);u.scale.setScalar(.66);return u})
    let cordG=new T.BufferGeometry();cordG.setAttribute('position',new T.Float32BufferAttribute(33,3));w.cord=new T.Line(cordG,new T.LineBasicMaterial({color:0xe0402f}));s.add(w.cord)
    w.ring=mesh(s,new T.TorusGeometry(1,.014,8,90),new T.MeshBasicMaterial({color:0xffd45c,transparent:true,toneMapped:false}),0,.72,1.8);w.rim=mesh(s,new T.TorusGeometry(.6,.012,8,80),new T.MeshBasicMaterial({color:0xfff6dc,transparent:true,opacity:.8,toneMapped:false}),0,.72,1.8)
    w.waves=[0,1,2,3].map(()=>{let m=mesh(s,new T.RingGeometry(.93,1,80),new T.MeshBasicMaterial({color:0xffc64d,transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide}),0,.03,1.6);m.rotation.x=-PI/2;m.visible=false;return m})
@@ -8084,7 +8283,7 @@ const Why=(()=>{
  function show(o){
   let id=visitor?.id||'';if(owner!==id){owner=id;seen=new Set()}
   let q=find(o.title);if(!q||seen.has(q[0]))return;let host=$('#deskStage');if(!host)return
-  o.paused=true;let el=document.createElement('div');el.id='whyCard';el.innerHTML='<div class="whyIn"><i aria-hidden="true">'+q[1]+'</i><dl><dt>ที่มา</dt><dd>'+q[2]+'</dd><dt class="hot2">สำคัญเพราะ</dt><dd class="hot2">'+q[3]+'</dd><dt>คุณจะได้</dt><dd>'+q[4]+'</dd></dl><button type="button" class="main">เข้าใจแล้ว ลงมือทำ</button></div>';host.append(el);host.classList.add('reading')
+  o.paused=true;let el=document.createElement('div');el.id='whyCard';el.innerHTML='<div class="whyIn"><i aria-hidden="true">'+chingIcon(q[1])+'</i><dl><dt>ที่มา</dt><dd>'+q[2]+'</dd><dt class="hot2">สำคัญเพราะ</dt><dd class="hot2">'+q[3]+'</dd><dt>คุณจะได้</dt><dd>'+q[4]+'</dd></dl><button type="button" class="main">เข้าใจแล้ว ลงมือทำ</button></div>';host.append(el);host.classList.add('reading')
   let go=()=>{if(!el.isConnected)return;seen.add(q[0]);o.paused=false;el.remove();host.classList.remove('reading');tone(587,.2);if(Desk.o===o){Desk.draw();$('#desk')?.focus?.({preventScroll:true})}}
   el.go=go;el.querySelector('button').onclick=e=>{e.stopPropagation();go()};if(autoVoice())say('สำคัญเพราะ '+q[3])
  }
